@@ -1,0 +1,262 @@
+import { motion } from "framer-motion";
+import { Check, ArrowRight, TrendingUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+export function PricingFooter() {
+  return (
+    <>
+      {/* PRICING SECTION */}
+      <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-16 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Simple pricing. Everything you need.
+          </h2>
+        </div>
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="mx-auto mt-12 max-w-md"
+        >
+          <div className="relative overflow-hidden rounded-2xl border border-blue-500/30 bg-slate-900/60 p-8 text-center shadow-2xl shadow-blue-500/10 backdrop-blur-xl">
+            {/* Glow */}
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-blue-500/10"
+              style={{ filter: "blur(60px)" }}
+            />
+            <div className="relative">
+              <h3 className="text-xl font-semibold text-white">ROASify Pro</h3>
+              <div className="mt-4 flex items-baseline justify-center gap-1">
+                <span className="font-serif text-5xl font-bold text-white">$99</span>
+                <span className="text-lg font-medium text-slate-400">/ month</span>
+              </div>
+
+              <div className="mt-8 space-y-3 text-left">
+                {[
+                  "Meta Ads analysis",
+                  "Smart data parsing",
+                  "True ROAS",
+                  "COGS tracking",
+                  "Net Profit analysis",
+                  "Campaign quarantine",
+                  "Scale / Optimize / Kill verdicts",
+                  "Creative fatigue analysis",
+                  "Budget performance analysis",
+                  "Executive PDF reports",
+                ].map((feature) => (
+                  <div key={feature} className="flex items-center gap-3">
+                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-500/15">
+                      <Check className="h-3 w-3 text-blue-300" />
+                    </div>
+                    <span className="text-sm text-slate-300">{feature}</span>
+                  </div>
+                ))}
+              </div>
+
+              <Button
+                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+              >
+                Start 7-Day Free Trial
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+              <p className="mt-4 text-xs text-slate-500">
+                7-day free trial · No credit card required · Cancel anytime
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* FAQ SECTION */}
+      <section id="faq" className="relative mx-auto max-w-3xl px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="mt-12"
+        >
+          <Accordion type="single" collapsible className="w-full space-y-4">
+            {[
+              {
+                q: "Who is ROASify for?",
+                a: "ROASify is built for media buyers, performance marketers, and agencies managing Meta Ads who need to understand true profitability.",
+              },
+              {
+                q: "Does ROASify support Meta Ads data?",
+                a: "Yes, ROASify is specifically designed for Meta Ads data analysis. Simply upload your Meta Ads export to get started.",
+              },
+              {
+                q: "How does ROASify calculate net profit?",
+                a: "ROASify factors in your Cost of Goods Sold (COGS) alongside ad spend to calculate your true net profit, rather than just looking at revenue.",
+              },
+              {
+                q: "What is campaign quarantine?",
+                a: "The quarantine system identifies suspicious, corrupted, or incomplete campaign data and separates it from your reliable performance data to protect your analysis.",
+              },
+              {
+                q: "What does SCALE / OPTIMIZE / KILL mean?",
+                a: "These are actionable verdicts. SCALE for profitable campaigns, OPTIMIZE for campaigns needing improvement, and KILL for campaigns destroying budget.",
+              },
+              {
+                q: "Can I generate PDF reports?",
+                a: "Yes, you can generate professional Executive PDF reports including agency name, date range, strategic notes, and performance summaries.",
+              },
+              {
+                q: "Is there a free trial?",
+                a: "Yes, we offer a 7-day free trial with no credit card required.",
+              },
+              {
+                q: "Can I cancel anytime?",
+                a: "Absolutely. You can cancel your subscription at any time.",
+              },
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="overflow-hidden rounded-xl border border-white/5 bg-slate-900/50 px-6"
+              >
+                <AccordionItem value={`item-${i}`} className="border-b-0">
+                  <AccordionTrigger className="text-left text-base font-medium text-white hover:no-underline">
+                    {item.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-sm leading-relaxed text-slate-400">
+                    {item.a}
+                  </AccordionContent>
+                </AccordionItem>
+              </div>
+            ))}
+          </Accordion>
+        </motion.div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="relative overflow-hidden rounded-3xl border border-blue-500/20 bg-slate-900/60 px-6 py-20 text-center shadow-2xl backdrop-blur-xl"
+        >
+          {/* Glow */}
+          <div
+            className="pointer-events-none absolute inset-0 bg-blue-600/10"
+            style={{ filter: "blur(100px)" }}
+          />
+          <div className="relative mx-auto max-w-2xl">
+            <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+              Stop managing Meta Ads from spreadsheets.
+            </h2>
+            <p className="mt-6 text-lg text-slate-400">
+              Upload your data. Find the winners. Cut the waste. Protect your profit.
+            </p>
+            <div className="mt-10 flex flex-col items-center gap-4">
+              <Button
+                size="lg"
+                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
+                style={{ boxShadow: "0 0 40px rgba(59,130,246,0.5)" }}
+              >
+                Start Your 7-Day Free Trial
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+              <p className="text-sm text-slate-500">$99/month · Cancel anytime</p>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="relative border-t border-white/5 bg-slate-950/50">
+        <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
+            <div className="col-span-1">
+              <a href="#" className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg shadow-blue-500/40">
+                  <TrendingUp className="h-5 w-5 text-white" strokeWidth={2.5} />
+                </div>
+                <span className="font-serif text-xl font-bold tracking-tight text-white">
+                  ROAS<span className="text-blue-400">ify</span>
+                </span>
+              </a>
+              <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                Meta Ads profitability analysis for performance marketers.
+              </p>
+            </div>
+
+            <div>
+              <h4 className="text-sm font-semibold text-white">Product</h4>
+              <ul className="mt-4 space-y-3">
+                {["Features", "How It Works", "Pricing", "FAQ"].map((link) => (
+                  <li key={link}>
+                    <a
+                      href="#"
+                      className="text-sm text-slate-400 transition-colors hover:text-blue-400"
+                    >
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-sm font-semibold text-white">Account</h4>
+              <ul className="mt-4 space-y-3">
+                <li>
+                  <a
+                    href="#"
+                    className="text-sm text-slate-400 transition-colors hover:text-blue-400"
+                  >
+                    Sign In
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-sm font-semibold text-white">Legal</h4>
+              <ul className="mt-4 space-y-3">
+                {["Terms", "Privacy"].map((link) => (
+                  <li key={link}>
+                    <a
+                      href="#"
+                      className="text-sm text-slate-400 transition-colors hover:text-blue-400"
+                    >
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-12 border-t border-white/5 pt-8 text-center">
+            <p className="text-xs text-slate-500">
+              © {new Date().getFullYear()} ROASify. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
