@@ -12,6 +12,8 @@ import {
   Users,
   Target,
   Building,
+  Sparkles,
+  Bot,
 } from "lucide-react";
 
 const fadeUp = {
@@ -26,23 +28,27 @@ export function Features() {
       <section id="features" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              AI Net Margin Engine
+            </span>
+            <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Revenue isn’t profit.
             </h2>
             <p className="mt-4 text-lg text-slate-400">
-              See what your campaigns are actually generating after COGS.
+              See what your Facebook campaigns are actually generating after true COGS with AI accuracy.
             </p>
             <p className="mt-6 text-sm leading-relaxed text-slate-400">
-              ROASify helps media buyers evaluate campaign performance using profitability, not revenue alone.
+              ROASify helps media buyers evaluate Facebook Ads campaign performance using true bottom-line profitability, not surface-level revenue alone.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-4">
               {[
                 { label: "Revenue", icon: DollarSign },
                 { label: "COGS", icon: ShoppingCart },
-                { label: "Net Profit", icon: Gauge },
+                { label: "AI Net Profit", icon: Gauge },
                 { label: "Profit / Order", icon: TrendingUp },
-                { label: "ROAS", icon: Target },
-                { label: "AOV", icon: DollarSign },
+                { label: "Break-even ROAS", icon: Target },
+                { label: "AOV Target", icon: DollarSign },
               ].map((item) => (
                 <div key={item.label} className="flex items-center gap-3 rounded-lg border border-white/5 bg-slate-900/50 px-4 py-3">
                   <item.icon className="h-5 w-5 text-blue-400" />
@@ -70,7 +76,9 @@ export function Features() {
                 <ArrowDown className="h-6 w-6 text-slate-500" />
                 {/* Net Profit */}
                 <div className="w-full rounded-xl border border-blue-500/30 bg-blue-500/10 p-4 text-center shadow-lg shadow-blue-500/10">
-                  <div className="text-xs uppercase tracking-wider text-blue-300">Net Profit</div>
+                  <div className="text-xs uppercase tracking-wider text-blue-300 flex items-center justify-center gap-1.5">
+                    <Sparkles className="h-3.5 w-3.5" /> AI Net Profit
+                  </div>
                   <div className="mt-1 text-2xl font-bold text-blue-300">$48,915</div>
                 </div>
               </div>
@@ -84,8 +92,11 @@ export function Features() {
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="order-2 lg:order-1">
             <div className="overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
-              <div className="border-b border-white/5 px-4 py-3 text-sm font-medium text-white">
-                Multi-Campaign Comparative Matrix
+              <div className="border-b border-white/5 px-4 py-3 text-sm font-medium text-white flex items-center justify-between">
+                <span>Multi-Campaign Comparative Matrix</span>
+                <span className="text-xs font-semibold text-blue-400 flex items-center gap-1">
+                  <Bot className="h-3.5 w-3.5" /> AI Audit Matrix
+                </span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm whitespace-nowrap">
@@ -95,7 +106,7 @@ export function Features() {
                       <th className="px-4 py-3 text-right font-medium">Net Profit</th>
                       <th className="px-4 py-3 text-right font-medium">CPA</th>
                       <th className="px-4 py-3 text-right font-medium">AOV</th>
-                      <th className="px-4 py-3 text-right font-medium">Verdict</th>
+                      <th className="px-4 py-3 text-right font-medium">AI Verdict</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/5">
@@ -128,16 +139,16 @@ export function Features() {
 
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.2 }} className="order-1 lg:order-2">
             <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              See every campaign side by side.
+              See every Facebook campaign side by side with AI insights.
             </h2>
             <p className="mt-4 text-lg text-slate-400">
-              Stop digging through spreadsheets to find your winners.
+              Stop digging through spreadsheets to find your winning ads.
             </p>
             <p className="mt-6 text-sm leading-relaxed text-slate-400">
-              ROASify makes campaign-level decisions easier to understand at a glance.
+              ROASify's AI engine makes campaign-level decisions instant and actionable at a glance.
             </p>
             <div className="mt-8 space-y-3">
-              {["Net Profit", "Profit / Order", "CPA", "AOV", "CTR", "Scaling Boost", "Projected Profit", "Verdict"].map((item) => (
+              {["Net Profit", "Profit / Order", "CPA", "AOV", "CTR", "Scaling Boost", "Projected AI Profit", "Automated Verdict"].map((item) => (
                 <div key={item} className="flex items-center gap-3">
                   <div className="h-1.5 w-1.5 rounded-full bg-blue-400" style={{ boxShadow: "0 0 6px rgba(96,165,250,0.8)" }} />
                   <span className="text-sm font-medium text-slate-300">{item}</span>
@@ -151,15 +162,19 @@ export function Features() {
       {/* SCALE / OPTIMIZE / KILL SECTION */}
       <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            Automated Decision Engine
+          </span>
+          <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Know what to do with every campaign.
           </h2>
         </div>
         <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
           {[
-            { title: "SCALE", desc: "For campaigns that are profitable and showing strong performance.", color: "blue", icon: TrendingUp },
-            { title: "OPTIMIZE", desc: "For campaigns that have potential but need improvement.", color: "amber", icon: Eye },
-            { title: "KILL", desc: "For campaigns that are destroying budget or profitability.", color: "rose", icon: AlertTriangle },
+            { title: "SCALE", desc: "For campaigns that are profitable and showing strong AI performance signals.", color: "blue", icon: TrendingUp },
+            { title: "OPTIMIZE", desc: "For campaigns that have potential but need algorithmic margin improvement.", color: "amber", icon: Eye },
+            { title: "KILL", desc: "For campaigns that are destroying budget or profitability before wasting capital.", color: "rose", icon: AlertTriangle },
           ].map((card, i) => (
             <motion.div
               key={card.title}
@@ -196,8 +211,12 @@ export function Features() {
       <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Catch creative fatigue before it burns your budget.
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              Creative Fatigue Index
+            </span>
+            <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Catch creative fatigue with AI before it burns your budget.
             </h2>
             <p className="mt-4 text-lg text-slate-400">
               Monitor creative performance signals and identify underperforming or fatigued ads before they continue consuming budget.
@@ -206,14 +225,17 @@ export function Features() {
 
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.2 }}>
             <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-6 backdrop-blur-xl">
-              <h3 className="text-sm font-semibold text-white">Creative Performance & Fatigue Analysis</h3>
+              <div className="flex items-center justify-between pb-3 border-b border-white/5">
+                <h3 className="text-sm font-semibold text-white">AI Creative Performance & Fatigue Analysis</h3>
+                <span className="text-xs text-blue-400 font-semibold">Real-Time AI</span>
+              </div>
               <div className="mt-4 space-y-3">
                 {[
                   { label: "CTR", value: "1.8%", status: "Healthy", color: "text-blue-300" },
                   { label: "CVR", value: "2.1%", status: "Healthy", color: "text-blue-300" },
                   { label: "Hook Rate", value: "3.2s", status: "Optimize", color: "text-amber-300" },
                   { label: "Video Retention", value: "42%", status: "Healthy", color: "text-blue-300" },
-                  { label: "Frequency", value: "3.8", status: "Fatigued", color: "text-rose-300" },
+                  { label: "Frequency AI Alert", value: "3.8", status: "Fatigued", color: "text-rose-300" },
                 ].map((metric) => (
                   <div key={metric.label} className="flex items-center justify-between border-b border-white/5 pb-3 last:border-0">
                     <span className="text-sm text-slate-400">{metric.label}</span>
@@ -233,10 +255,10 @@ export function Features() {
       <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Don’t let bad data corrupt your decisions.
+            Don’t let bad data corrupt your AI decisions.
           </h2>
           <p className="mt-4 text-lg text-slate-400">
-            ROASify identifies suspicious, corrupted or incomplete campaign data and separates it from reliable performance data.
+            ROASify identifies suspicious, corrupted or incomplete Facebook campaign data and separates it from reliable performance data.
           </p>
         </div>
         <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="mx-auto mt-16 max-w-4xl">
@@ -246,7 +268,7 @@ export function Features() {
                 <ShieldCheck className="h-6 w-6" />
               </div>
               <h3 className="mt-6 text-xl font-semibold text-white">Valid Campaigns</h3>
-              <p className="mt-2 text-sm text-slate-400">Analyzed and ready for action.</p>
+              <p className="mt-2 text-sm text-slate-400">Analyzed by AI & ready for action.</p>
               <div className="mt-4 text-3xl font-bold text-blue-300">12</div>
             </div>
             <div className="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-8 text-center">
@@ -254,12 +276,12 @@ export function Features() {
                 <AlertTriangle className="h-6 w-6" />
               </div>
               <h3 className="mt-6 text-xl font-semibold text-white">Quarantined Campaigns</h3>
-              <p className="mt-2 text-sm text-slate-400">Separated to protect your analysis.</p>
+              <p className="mt-2 text-sm text-slate-400">Separated to protect your AI analysis.</p>
               <div className="mt-4 text-3xl font-bold text-amber-300">2</div>
             </div>
           </div>
           <p className="mt-8 text-center text-sm font-medium text-slate-300">
-            Protect your analysis from bad inputs.
+            Protect your AI analysis from bad inputs.
           </p>
         </motion.div>
       </section>
@@ -272,7 +294,7 @@ export function Features() {
               <div className="flex items-center justify-between border-b border-white/5 pb-4">
                 <div className="flex items-center gap-2">
                   <FileText className="h-5 w-5 text-blue-400" />
-                  <span className="text-sm font-semibold text-white">Executive PDF Report</span>
+                  <span className="text-sm font-semibold text-white">Executive AI PDF Report</span>
                 </div>
                 <span className="rounded-md bg-blue-500/15 px-2 py-0.5 text-xs font-semibold text-blue-300">PDF Export</span>
               </div>
@@ -283,11 +305,11 @@ export function Features() {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-slate-400">Audit Date Range</span>
-                  <span className="font-medium text-white">Oct 01 - Oct 31, 2023</span>
+                  <span className="font-medium text-white">Oct 01 - Oct 31, 2026</span>
                 </div>
                 <div className="border-t border-white/5 pt-3">
-                  <div className="text-sm text-slate-400">Strategic Notes & Recommendations</div>
-                  <p className="mt-1 text-sm text-slate-300">Scale Lookalike audiences, refresh creatives for Q4 Holiday, pause underperforming retargeting.</p>
+                  <div className="text-sm text-slate-400">AI Strategic Notes & Recommendations</div>
+                  <p className="mt-1 text-sm text-slate-300">Scale Lookalike audiences, refresh creatives for Q4 Holiday, pause underperforming retargeting via AI recommendations.</p>
                 </div>
               </div>
             </div>
@@ -295,13 +317,13 @@ export function Features() {
 
           <motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.2 }} className="order-1 lg:order-2">
             <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Turn your analysis into a client-ready report.
+              Turn your AI analysis into a client-ready report.
             </h2>
             <p className="mt-4 text-lg text-slate-400">
-              Generate a professional performance report you can use for clients, internal reviews or campaign planning.
+              Generate a professional Facebook Ads performance report with AI insights for clients, internal reviews, or campaign planning.
             </p>
             <ul className="mt-8 space-y-3">
-              {["Agency / Auditor Name", "Audit Date Range", "Strategic Notes & Recommendations", "Executive performance summary", "PDF export"].map((item) => (
+              {["Agency / Auditor Name", "Audit Date Range", "AI Strategic Notes & Recommendations", "Executive AI performance summary", "PDF export"].map((item) => (
                 <li key={item} className="flex items-center gap-3">
                   <div className="h-1.5 w-1.5 rounded-full bg-blue-400" style={{ boxShadow: "0 0 6px rgba(96,165,250,0.8)" }} />
                   <span className="text-sm font-medium text-slate-300">{item}</span>
@@ -321,9 +343,9 @@ export function Features() {
         </div>
         <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
           {[
-            { icon: Target, title: "Media Buyers", desc: "Quickly identify where budget should be scaled or reduced." },
-            { icon: TrendingUp, title: "Performance Marketers", desc: "Understand true campaign profitability beyond surface-level ROAS." },
-            { icon: Building, title: "Agencies", desc: "Turn campaign analysis into professional client-ready reports." },
+            { icon: Target, title: "Media Buyers", desc: "Quickly identify where Facebook ad budget should be scaled or reduced using AI verdicts." },
+            { icon: TrendingUp, title: "Performance Marketers", desc: "Understand true Facebook Ads campaign profitability beyond surface-level ROAS." },
+            { icon: Building, title: "Agencies", desc: "Turn Facebook Ads audits into professional AI-backed client-ready reports." },
           ].map((card, i) => (
             <motion.div
               key={card.title}
