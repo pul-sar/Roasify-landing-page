@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Check, ArrowRight, TrendingUp } from "lucide-react";
+import { Check, ArrowRight, TrendingUp, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -19,8 +19,12 @@ export function PricingFooter() {
       {/* PRICING SECTION */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-16 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Simple pricing. Everything you need.
+          <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            AI-Powered Profitability Audit
+          </span>
+          <h2 className="mt-4 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            One Plan. Unlimited Scale.
           </h2>
         </div>
 
@@ -46,16 +50,15 @@ export function PricingFooter() {
 
               <div className="mt-8 space-y-3 text-left">
                 {[
-                  "Meta Ads analysis",
-                  "Smart data parsing",
-                  "True ROAS",
-                  "COGS tracking",
-                  "Net Profit analysis",
-                  "Campaign quarantine",
-                  "Scale / Optimize / Kill verdicts",
-                  "Creative fatigue analysis",
-                  "Budget performance analysis",
-                  "Executive PDF reports",
+                  "Unlimited Facebook Ad Accounts & Client Stores",
+                  "AI-Powered Facebook Ads analysis",
+                  "Smart data parsing & quarantine",
+                  "True ROAS & COGS tracking",
+                  "Net Profit analysis Engine",
+                  "Automated Scale / Optimize / Kill verdicts",
+                  "AI Creative fatigue analysis",
+                  "Real-Time Budget bleed protection",
+                  "Executive PDF & CSV reports",
                 ].map((feature) => (
                   <div key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-500/15">
@@ -100,23 +103,23 @@ export function PricingFooter() {
             {[
               {
                 q: "Who is ROASify for?",
-                a: "ROASify is built for media buyers, performance marketers, and agencies managing Meta Ads who need to understand true profitability.",
+                a: "ROASify is built for media buyers, performance marketers, and agencies managing Facebook Ads who need AI precision to understand true profitability.",
               },
               {
-                q: "Does ROASify support Meta Ads data?",
-                a: "Yes, ROASify is specifically designed for Meta Ads data analysis. Simply upload your Meta Ads export to get started.",
+                q: "Does ROASify support Facebook Ads data?",
+                a: "Yes, ROASify is specifically designed for Facebook Ads data analysis. Simply upload your Facebook Ads export CSV to get started.",
               },
               {
                 q: "How does ROASify calculate net profit?",
-                a: "ROASify factors in your Cost of Goods Sold (COGS) alongside ad spend to calculate your true net profit, rather than just looking at revenue.",
+                a: "Our AI engine factors in your Cost of Goods Sold (COGS) alongside ad spend to calculate your true net profit, rather than just looking at surface-level ROAS.",
               },
               {
                 q: "What is campaign quarantine?",
-                a: "The quarantine system identifies suspicious, corrupted, or incomplete campaign data and separates it from your reliable performance data to protect your analysis.",
+                a: "The quarantine system identifies suspicious, corrupted, or incomplete campaign data and separates it from your reliable performance data to protect your AI analysis.",
               },
               {
                 q: "What does SCALE / OPTIMIZE / KILL mean?",
-                a: "These are actionable verdicts. SCALE for profitable campaigns, OPTIMIZE for campaigns needing improvement, and KILL for campaigns destroying budget.",
+                a: "These are automated AI financial verdicts. SCALE for profitable campaigns, OPTIMIZE for campaigns needing improvement, and KILL for campaigns destroying budget.",
               },
               {
                 q: "Can I generate PDF reports?",
@@ -165,10 +168,10 @@ export function PricingFooter() {
           />
           <div className="relative mx-auto max-w-2xl">
             <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-              Stop managing Meta Ads from spreadsheets.
+              Stop managing Facebook Ads from spreadsheets.
             </h2>
             <p className="mt-6 text-lg text-slate-400">
-              Upload your data. Find the winners. Cut the waste. Protect your profit.
+              Upload your data. Find the winners. Cut the waste with AI precision. Protect your profit.
             </p>
             <div className="mt-10 flex flex-col items-center gap-4">
               <Button
@@ -199,7 +202,7 @@ export function PricingFooter() {
                 </span>
               </a>
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                Meta Ads profitability analysis for performance marketers.
+                AI-Powered Facebook Ads profitability analysis for performance marketers.
               </p>
             </div>
 
