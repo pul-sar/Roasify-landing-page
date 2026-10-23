@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Star, Quote, BadgeCheck } from "lucide-react";
+import { Star, Quote, BadgeCheck, Sparkles } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const fadeUp = {
@@ -10,7 +10,7 @@ const fadeUp = {
 const testimonials = [
   {
     quote:
-      "Managing $1M+ ad spend across 12 clients was spreadsheet hell. ROASify's Net Margin dashboard gave our agency exact COGS clarity to scale profitably.",
+      "Managing $1M+ ad spend across 12 clients was spreadsheet hell. ROASify's AI Net Margin dashboard gave our agency exact COGS clarity and automated verdicts to scale profitably.",
     name: "Marcus Vance",
     title: "Lead Media Buyer at ScaleFlow Agency",
     image:
@@ -19,7 +19,7 @@ const testimonials = [
   },
   {
     quote:
-      "The Budget Bleed Protection caught a fatigued creative and saved us $3,800 in wasted spend over a single weekend. Essential tool.",
+      "The AI Budget Bleed Protection caught a fatigued creative on Facebook Ads and saved us $3,800 in wasted spend over a single weekend. Essential AI tool.",
     name: "Jessica Miller",
     title: "Founder • Lumina Store",
     image:
@@ -28,7 +28,7 @@ const testimonials = [
   },
   {
     quote:
-      "Finally, an app that bypasses surface-level Meta ROAS and shows true bottom-line profit. Setup took less than 2 minutes.",
+      "Finally, an AI-powered app that bypasses surface-level Meta ROAS and gives clear Scale/Kill verdicts based on true bottom-line profit. Setup took less than 2 minutes.",
     name: "David Sterling",
     title: "Growth Lead • Vanguard Media",
     image:
@@ -54,14 +54,14 @@ export function Testimonials() {
         className="mx-auto max-w-2xl text-center"
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
-          <Star className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
-          Trusted by Media Buyers & Agencies
+          <Sparkles className="h-3.5 w-3.5" />
+          AI-Powered Results · Trusted by Media Buyers
         </span>
         <h2 className="mt-6 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Loved by performance marketers worldwide.
         </h2>
         <p className="mt-4 text-lg text-slate-400">
-          See how agencies and e-commerce founders are scaling profitably with ROASify.
+          See how agencies and e-commerce founders are scaling Facebook Ads profitably with ROASify AI.
         </p>
       </motion.div>
 
