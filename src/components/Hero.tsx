@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { SignUpButton } from "@clerk/clerk-react";
 import {
   Sparkles,
   ArrowRight,
@@ -32,11 +33,7 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
-interface HeroProps {
-  onSignUp?: () => void;
-}
-
-export function Hero({ onSignUp }: HeroProps) {
+export function Hero() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -79,15 +76,16 @@ export function Hero({ onSignUp }: HeroProps) {
             transition={{ delay: 0.3 }}
             className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
-            <Button
-              size="lg"
-              onClick={onSignUp}
-              className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-              style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
-            >
-              Start 7-Day Free Trial
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
+            <SignUpButton mode="modal">
+              <Button
+                size="lg"
+                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+              >
+                Start 7-Day Free Trial
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </SignUpButton>
           </motion.div>
 
           <motion.p
@@ -431,12 +429,13 @@ export function Hero({ onSignUp }: HeroProps) {
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
                       <Upload className="h-6 w-6" />
                     </div>
-                    <Button
-                      onClick={onSignUp}
-                      className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                    >
-                      Upload CSV
-                    </Button>
+                    <SignUpButton mode="modal">
+                      <Button
+                        className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                      >
+                        Upload CSV
+                      </Button>
+                    </SignUpButton>
                   </div>
                   <div className="space-y-2 p-4">
                     {["facebook_ads_export_oct.csv", "campaign_data_q3.csv"].map((file) => (
@@ -693,14 +692,15 @@ export function Hero({ onSignUp }: HeroProps) {
                   </li>
                 ))}
               </ul>
-              <Button
-                size="lg"
-                onClick={onSignUp}
-                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
-              >
-                Start 7-Day Free Trial
-              </Button>
+              <SignUpButton mode="modal">
+                <Button
+                  size="lg"
+                  className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                  style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+                >
+                  Start 7-Day Free Trial
+                </Button>
+              </SignUpButton>
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                 <Lock className="h-3 w-3" />
                 Secure checkout powered by Lemon Squeezy
@@ -781,15 +781,16 @@ export function Hero({ onSignUp }: HeroProps) {
               Join media buyers and agencies who stopped guessing and started scaling with AI precision.
             </p>
             <div className="mt-8 flex justify-center">
-              <Button
-                size="lg"
-                onClick={onSignUp}
-                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
-              >
-                Start 7-Day Free Trial
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
+              <SignUpButton mode="modal">
+                <Button
+                  size="lg"
+                  className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                  style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+                >
+                  Start 7-Day Free Trial
+                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Button>
+              </SignUpButton>
             </div>
             <p className="mt-6 text-sm text-slate-500">
               7-day free trial · No credit card required · Cancel anytime
