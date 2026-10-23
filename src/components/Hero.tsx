@@ -32,7 +32,11 @@ const fadeUp = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
-export function Hero() {
+interface HeroProps {
+  onSignUp?: () => void;
+}
+
+export function Hero({ onSignUp }: HeroProps) {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -77,7 +81,8 @@ export function Hero() {
           >
             <Button
               size="lg"
-              className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
+              onClick={onSignUp}
+              className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
               style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
             >
               Start 7-Day Free Trial
@@ -426,7 +431,10 @@ export function Hero() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
                       <Upload className="h-6 w-6" />
                     </div>
-                    <Button className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500">
+                    <Button
+                      onClick={onSignUp}
+                      className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                    >
                       Upload CSV
                     </Button>
                   </div>
@@ -687,7 +695,8 @@ export function Hero() {
               </ul>
               <Button
                 size="lg"
-                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
+                onClick={onSignUp}
+                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
                 Start 7-Day Free Trial
@@ -774,7 +783,8 @@ export function Hero() {
             <div className="mt-8 flex justify-center">
               <Button
                 size="lg"
-                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
+                onClick={onSignUp}
+                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
                 Start 7-Day Free Trial
