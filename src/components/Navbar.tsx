@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TrendingUp, Menu, X, Zap } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "./ui/button";
 import { SignUpButton, SignInButton, SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
 
 export function Navbar() {
