@@ -1,109 +1,29 @@
-import { useState } from "react";
-import { Loader2, UserPlus, Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { SignUp as ClerkSignUp } from "@clerk/clerk-react";
 import { AuthLayout } from "@/components/AuthLayout";
+import { ArrowLeft } from "lucide-react";
 
-export function SignUp() {
-  const [loading, setLoading] = useState(false);
+interface SignUpProps {
+  onBack?: () => void;
+}
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      window.location.href = "/";
-    }, 1500);
-  };
-
+export function SignUp({ onBack }: SignUpProps) {
   return (
     <AuthLayout>
-      <div className="mb-8 text-center">
-        <h1 className="font-serif text-3xl font-bold tracking-tight text-white">
-          Create your account
-        </h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Start your 7-day free trial. No credit card required.
-        </p>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="space-y-2">
-          <Label htmlFor="name" className="text-sm font-medium text-slate-300">
-            Full Name
-          </Label>
-          <Input
-            id="name"
-            type="text"
-            placeholder="John Doe"
-            required
-            className="border-white/10 bg-slate-950/50 text-white placeholder:text-slate-600 focus:border-blue-500/50 focus-visible:ring-blue-500/20"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="email" className="text-sm font-medium text-slate-300">
-            Work Email
-          </Label>
-          <Input
-            id="email"
-            type="email"
-            placeholder="name@company.com"
-            required
-            className="border-white/10 bg-slate-950/50 text-white placeholder:text-slate-600 focus:border-blue-500/50 focus-visible:ring-blue-500/20"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="password" className="text-sm font-medium text-slate-300">
-            Password
-          </Label>
-          <Input
-            id="password"
-            type="password"
-            placeholder="Create a strong password"
-            required
-            className="border-white/10 bg-slate-950/50 text-white placeholder:text-slate-600 focus:border-blue-500/50 focus-visible:ring-blue-500/20"
-          />
-        </div>
-
-        <div className="mt-4 space-y-3 rounded-lg border border-white/5 bg-slate-950/40 p-4">
-          {[
-            "Unlimited Meta Ad Accounts & Client Stores",
-            "Automated Scale, Optimize, & Kill Verdicts",
-            "Real-Time Budget Bleed Protection",
-          ].map((feature) => (
-            <div key={feature} className="flex items-center gap-2">
-              <div className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
-                <Check className="h-2.5 w-2.5 text-blue-300" />
-              </div>
-              <span className="text-xs font-medium text-slate-300">{feature}</span>
-            </div>
-          ))}
-        </div>
-
-        <Button
-          type="submit"
-          disabled={loading}
-          className="group mt-2 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
-          style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+      {onBack && (
+        <button
+          onClick={onBack}
+          className="mb-4 flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
         >
-          {loading ? (
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          ) : (
-            <UserPlus className="mr-2 h-4 w-4" />
-          )}
-          Start 7-Day Free Trial
-        </Button>
-      </form>
-
-      <p className="mt-6 text-center text-sm text-slate-400">
-        Already have an account?{" "}
-        <a href="/login" className="font-semibold text-blue-400 hover:text-blue-300">
-          Sign in
-        </a>
-      </p>
+          <ArrowLeft className="h-4 w-4" />
+          Back to home
+        </button>
+      )}
+      <div className="flex justify-center">
+        <ClerkSignUp 
+          forceRedirectUrl="https://roasify-pulse.vercel.app/"
+          signInUrl="/signin"
+        />
+      </div>
     </AuthLayout>
   );
 }
