@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
+import { Dashboard } from "./components/Dashboard";
 import { ClerkProvider, SignedIn, SignedOut, SignIn, SignUp as ClerkSignUp } from "@clerk/clerk-react";
-import Dashboard from "./components/Dashboard";
 
 const PUBLISHABLE_KEY = "pk_live_Y2xlcmsucm9hc2lmeS1pby52ZXJjZWwuYXBwJA";
 
