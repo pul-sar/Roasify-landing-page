@@ -18,7 +18,7 @@ export default function App() {
   };
 
   return (
-    <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/">
+    <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="https://roasify-pulse.vercel.app">
       <SignedIn>
         <Dashboard />
       </SignedIn>
