@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { Dashboard } from "./components/Dashboard";
-import { ClerkProvider, SignedIn, SignedOut, SignIn, SignUp as ClerkSignUp } from "@clerk/clerk-react";
+import { Navbar } from "./Navbar";
+import { Hero } from "./Hero";
+import { Dashboard } from "./Dashboard";
+import { ClerkProvider, SignedIn, SignedOut, SignUp as ClerkSignUp } from "@clerk/clerk-react";
 
-const PUBLISHABLE_KEY = "pk_live_Y2xlcmsucm9hc2lmeS1pby52ZXJjZWwuYXBwJA";
+const PUBLISHABLE_KEY = "pk_test_ZXF1YWwtc2VhaG9yc2UtNDI0NS5jbGVyay5hY2NvdW50cy5kZXYk";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<"landing" | "signup">("landing");
@@ -37,7 +37,7 @@ export default function App() {
           </div>
         ) : (
           <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
-            {/* Ambient Background Glows - نفس الخلفيات ديالك */}
+            {/* Ambient Background Glows */}
             <div
               className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-blue-600/20"
               style={{ filter: "blur(120px)" }}
