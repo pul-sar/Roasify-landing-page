@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Loader2, LogIn } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { AuthLayout } from "@/components/AuthLayout";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
+import { Label } from "./ui/label";
+import { AuthLayout } from "./AuthLayout";
 
 export function SignIn() {
   const [loading, setLoading] = useState(false);
