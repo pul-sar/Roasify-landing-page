@@ -4,7 +4,7 @@ import { Hero } from "./components/Hero";
 import { Dashboard } from "./components/Dashboard";
 import { ClerkProvider, SignedIn, SignedOut, SignUp as ClerkSignUp } from "@clerk/clerk-react";
 
-const PUBLISHABLE_KEY = "pk_test_ZXF1YWwtc2VhaG9yc2UtNDI0NS5jbGVyay5hY2NvdW50cy5kZXYk";
+const PUBLISHABLE_KEY = "pk_live_Y2xlcmsucm9hc2lmeS1pby52ZXJjZWwuYXBwJA";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<"landing" | "signup">("landing");
@@ -18,7 +18,12 @@ export default function App() {
   };
 
   return (
-    <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/">
+    <ClerkProvider 
+      publishableKey={PUBLISHABLE_KEY} 
+      afterSignOutUrl="https://roasify-pulse.vercel.app/"
+      signInForceRedirectUrl="https://roasify-pulse.vercel.app/"
+      signUpForceRedirectUrl="https://roasify-pulse.vercel.app/"
+    >
       <SignedIn>
         <Dashboard />
       </SignedIn>
