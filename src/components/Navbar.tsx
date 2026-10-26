@@ -61,14 +61,14 @@ export function Navbar() {
         <div className="hidden items-center gap-4 md:flex">
           <SignedOut>
             <SignInButton mode="modal">
-              <button className="text-sm font-medium text-slate-300 transition-colors hover:text-white">
+              <button className="text-sm font-medium text-slate-300 transition-colors hover:text-white cursor-pointer">
                 Sign In
               </button>
             </SignInButton>
 
             <SignUpButton mode="modal">
               <Button
-                className="group relative overflow-hidden bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
+                className="group relative overflow-hidden bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 20px rgba(59,130,246,0.4)" }}
               >
                 <span className="relative z-10 flex items-center">
@@ -88,7 +88,7 @@ export function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/5 hover:text-white md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-300 transition-colors hover:bg-white/5 hover:text-white md:hidden cursor-pointer"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
