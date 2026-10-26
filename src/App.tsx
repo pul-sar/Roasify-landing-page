@@ -3,6 +3,7 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { SignIn } from "@/components/SignIn";
 import { SignUp } from "@/components/SignUp";
+import { ResetPassword } from "@/components/ResetPassword";
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
@@ -30,7 +31,12 @@ export default function App() {
     return <SignUp />;
   }
 
-  // 3. Landing Page
+  // 3. Reset Password Page (Safḥa jdida dyal t-bdil mot de passe)
+  if (currentRoute === "/reset-password") {
+    return <ResetPassword />;
+  }
+
+  // 4. Landing Page
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
