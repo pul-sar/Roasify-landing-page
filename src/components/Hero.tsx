@@ -1,27 +1,21 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SignUpButton } from "@clerk/clerk-react";
 import {
   Sparkles,
   ArrowRight,
   AlertCircle,
-  FileSpreadsheet,
-  Lightbulb,
+  FileText,
   TrendingUp,
   Eye,
   AlertTriangle,
   Check,
   Upload,
-  FileText,
-  Loader2,
   ShieldAlert,
   Lock,
   Image as ImageIcon,
-  BarChart3,
   DollarSign,
   Activity,
   Target,
-  Star,
   ChevronDown,
   BadgeCheck,
 } from "lucide-react";
@@ -36,6 +30,11 @@ const fadeUp = {
 export function Hero() {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const handleStartTrial = () => {
+    window.history.pushState({}, "", "/signup");
+    window.dispatchEvent(new Event("popstate"));
+  };
 
   return (
     <>
@@ -76,16 +75,15 @@ export function Hero() {
             transition={{ delay: 0.3 }}
             className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
-            <SignUpButton mode="modal">
-              <Button
-                size="lg"
-                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
-              >
-                Start 7-Day Free Trial
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </SignUpButton>
+            <Button
+              size="lg"
+              onClick={handleStartTrial}
+              className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+              style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+            >
+              Start 7-Day Free Trial
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
           </motion.div>
 
           <motion.p
@@ -129,7 +127,6 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Glow behind mockup */}
           <div
             className="pointer-events-none absolute inset-0 mx-auto h-64 max-w-3xl rounded-full bg-blue-600/20"
             style={{ filter: "blur(100px)", top: "40px" }}
@@ -137,7 +134,6 @@ export function Hero() {
 
           {/* Dashboard Mockup */}
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
-            {/* Window Chrome */}
             <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
               <div className="flex gap-2">
                 <span className="h-3 w-3 rounded-full bg-rose-400/80" />
@@ -149,7 +145,6 @@ export function Hero() {
               </span>
             </div>
 
-            {/* Dashboard Content */}
             <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
               <div className="rounded-xl border border-white/5 bg-blue-500/5 p-4">
                 <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Net Profit</div>
@@ -255,157 +250,6 @@ export function Hero() {
             </motion.div>
           ))}
         </div>
-
-        {/* Creative Fatigue Analysis Mockup */}
-        <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
-          <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
-            <div className="flex gap-2">
-              <span className="h-3 w-3 rounded-full bg-rose-400/80" />
-              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
-              <span className="h-3 w-3 rounded-full bg-blue-400/80" />
-            </div>
-            <span className="text-[11px] font-medium text-indigo-400 flex items-center gap-1">
-              <Sparkles className="h-3 w-3" /> AI Creative Fatigue Analysis
-            </span>
-          </div>
-          <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
-            {[
-              { name: "Ad #412 - Video A", status: "Fatigue", color: "rose", cpa: "$24.80", trueRoas: "0.9x", fatigueScore: "High" },
-              { name: "Ad #418 - Static B", status: "Optimize", color: "amber", cpa: "$18.50", trueRoas: "2.4x", fatigueScore: "Medium" },
-              { name: "Ad #421 - Video C", status: "Healthy", color: "blue", cpa: "$12.10", trueRoas: "4.2x", fatigueScore: "Low" },
-            ].map((ad) => (
-              <div key={ad.name} className="rounded-xl border border-white/5 bg-slate-950/40 p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-500">
-                      <ImageIcon className="h-5 w-5" />
-                    </div>
-                    <span className="text-sm font-medium text-white">{ad.name}</span>
-                  </div>
-                  <span
-                    className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
-                      ad.color === "rose"
-                        ? "bg-rose-500/15 text-rose-300"
-                        : ad.color === "amber"
-                        ? "bg-amber-500/15 text-amber-300"
-                        : "bg-blue-500/15 text-blue-300"
-                    }`}
-                  >
-                    {ad.status}
-                  </span>
-                </div>
-                <div className="mt-4 flex items-end gap-1">
-                  {[40, 65, 50, 80, 60, 30, 20].map((h, idx) => (
-                    <div
-                      key={idx}
-                      style={{ height: `${h}%` }}
-                      className={`w-full rounded-t-sm ${
-                        ad.color === "rose"
-                          ? "bg-rose-500/40"
-                          : ad.color === "amber"
-                          ? "bg-amber-500/40"
-                          : "bg-blue-500/40"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                  <div>
-                    <div className="text-xs text-slate-500">CPA</div>
-                    <div className="text-sm font-bold text-white">{ad.cpa}</div>
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-500">True ROAS</div>
-                    <div className="text-sm font-bold text-white">{ad.trueRoas}</div>
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-500">Fatigue Score</div>
-                    <div
-                      className={`text-sm font-bold ${
-                        ad.color === "rose"
-                          ? "text-rose-300"
-                          : ad.color === "amber"
-                          ? "text-amber-300"
-                          : "text-blue-300"
-                      }`}
-                    >
-                      {ad.fatigueScore}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Budget Bleed Protection Mockup */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
-          <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
-            <div className="flex gap-2">
-              <span className="h-3 w-3 rounded-full bg-rose-400/80" />
-              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
-              <span className="h-3 w-3 rounded-full bg-blue-400/80" />
-            </div>
-            <span className="text-[11px] font-medium text-blue-400 flex items-center gap-1">
-              <Sparkles className="h-3 w-3" /> AI Predictive Protection
-            </span>
-          </div>
-          <div className="p-6">
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold text-white">AI Budget Bleed Protection</h3>
-              <p className="mt-1 text-sm text-slate-400">Detect ad spend draining your net profit before it scales with AI intelligence.</p>
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {/* Red Alert Card */}
-              <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-500/15 text-rose-300">
-                    <AlertTriangle className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-white">Campaign: Broad Prospecting</div>
-                    <div className="text-xs text-rose-300">Status: AI Budget Bleed Warning</div>
-                  </div>
-                </div>
-                <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
-                  <DollarSign className="h-4 w-4 text-rose-300" />
-                  <span className="text-sm font-medium text-rose-300">Loss: -$1,420 Net Profit (COGS Exceeded)</span>
-                </div>
-              </div>
-              {/* Yellow Warning Card */}
-              <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/15 text-amber-300">
-                    <Activity className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-white">Campaign: Retargeting v2</div>
-                    <div className="text-xs text-amber-300">Status: Margin Compression</div>
-                  </div>
-                </div>
-                <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
-                  <AlertCircle className="h-4 w-4 text-amber-300" />
-                  <span className="text-sm font-medium text-amber-300">Warning: CPA approaching Break-even ROAS</span>
-                </div>
-              </div>
-            </div>
-            {/* Supporting Features */}
-            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-white/5 pt-6 sm:grid-cols-3">
-              {[
-                "Instant AI detection of profit-draining campaigns",
-                "True COGS & MAAC threshold tracking",
-                "Stop burning ad spend on unviable creatives",
-              ].map((feature) => (
-                <div key={feature} className="flex items-center gap-3">
-                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
-                    <Check className="h-3 w-3 text-blue-300" />
-                  </div>
-                  <span className="text-sm font-medium text-slate-300">{feature}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* HOW IT WORKS */}
@@ -416,8 +260,6 @@ export function Hero() {
           </h2>
         </div>
         <div className="relative mt-20 grid grid-cols-1 gap-12 md:grid-cols-3">
-          <div className="absolute left-0 top-8 hidden h-px w-full bg-gradient-to-r from-blue-500/0 via-blue-500/30 to-blue-500/0 md:block" />
-
           {[
             {
               step: "01",
@@ -429,13 +271,12 @@ export function Hero() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
                       <Upload className="h-6 w-6" />
                     </div>
-                    <SignUpButton mode="modal">
-                      <Button
-                        className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                      >
-                        Upload CSV
-                      </Button>
-                    </SignUpButton>
+                    <Button
+                      onClick={handleStartTrial}
+                      className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                    >
+                      Upload CSV
+                    </Button>
                   </div>
                   <div className="space-y-2 p-4">
                     {["facebook_ads_export_oct.csv", "campaign_data_q3.csv"].map((file) => (
@@ -524,108 +365,7 @@ export function Hero() {
         </div>
       </section>
 
-      {/* FINANCIAL VERDICT ENGINE SECTION */}
-      <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            AI-Driven Financial Verdicts For Every Campaign.
-          </h2>
-        </div>
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {[
-            {
-              title: "SCALE",
-              desc: "For campaigns that are profitable and exceed your financial target.",
-              color: "blue",
-              icon: TrendingUp,
-              bullets: ["Net Margin > 20%", "True ROAS > Break-even ROAS", "Positive Profit per Order"],
-            },
-            {
-              title: "OPTIMIZE",
-              desc: "For campaigns that show potential but operate on thin margins.",
-              color: "amber",
-              icon: Eye,
-              bullets: ["Break-even Zone", "High Volume / Thin Margins", "COGS Efficiency Warning"],
-            },
-            {
-              title: "KILL",
-              desc: "For campaigns destroying net profit after accounting for COGS.",
-              color: "rose",
-              icon: AlertTriangle,
-              bullets: ["Negative Net Profit", "Ad Spend > MAAC (Max Acquisition Cost)", "Unsustainable ROAS"],
-            },
-          ].map((card, i) => (
-            <motion.div
-              key={card.title}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className={`rounded-2xl border p-8 backdrop-blur-sm ${
-                card.color === "blue"
-                  ? "border-blue-500/20 bg-blue-500/5"
-                  : card.color === "amber"
-                  ? "border-amber-500/20 bg-amber-500/5"
-                  : "border-rose-500/20 bg-rose-500/5"
-              }`}
-            >
-              <div
-                className={`flex h-12 w-12 items-center justify-center rounded-xl ${
-                  card.color === "blue"
-                    ? "bg-blue-500/15 text-blue-300"
-                    : card.color === "amber"
-                    ? "bg-amber-500/15 text-amber-300"
-                    : "bg-rose-500/15 text-rose-300"
-                }`}
-              >
-                <card.icon className="h-6 w-6" />
-              </div>
-              <h3
-                className={`mt-6 text-2xl font-bold ${
-                  card.color === "blue"
-                    ? "text-blue-300"
-                    : card.color === "amber"
-                    ? "text-amber-300"
-                    : "text-rose-300"
-                }`}
-              >
-                {card.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">{card.desc}</p>
-
-              <div className="mt-6 space-y-3 border-t border-white/5 pt-6">
-                {card.bullets.map((bullet) => (
-                  <div key={bullet} className="flex items-center gap-3">
-                    <div
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                        card.color === "blue"
-                          ? "bg-blue-500/15"
-                          : card.color === "amber"
-                          ? "bg-amber-500/15"
-                          : "bg-rose-500/15"
-                      }`}
-                    >
-                      <Check
-                        className={`h-3 w-3 ${
-                          card.color === "blue"
-                            ? "text-blue-300"
-                            : card.color === "amber"
-                            ? "text-amber-300"
-                            : "text-rose-300"
-                        }`}
-                      />
-                    </div>
-                    <span className="text-sm font-medium text-slate-300">{bullet}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* TESTIMONIALS SECTION — placed AFTER Features, BEFORE Pricing */}
+      {/* TESTIMONIALS SECTION */}
       <Testimonials />
 
       {/* PRICING SECTION */}
@@ -692,15 +432,14 @@ export function Hero() {
                   </li>
                 ))}
               </ul>
-              <SignUpButton mode="modal">
-                <Button
-                  size="lg"
-                  className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                  style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
-                >
-                  Start 7-Day Free Trial
-                </Button>
-              </SignUpButton>
+              <Button
+                size="lg"
+                onClick={handleStartTrial}
+                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+              >
+                Start 7-Day Free Trial
+              </Button>
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                 <Lock className="h-3 w-3" />
                 Secure checkout powered by Lemon Squeezy
@@ -730,7 +469,7 @@ export function Hero() {
             >
               <button
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                className="flex w-full items-center justify-between px-6 py-5 text-left"
+                className="flex w-full items-center justify-between px-6 py-5 text-left cursor-pointer"
               >
                 <h3 className="text-lg font-semibold text-white">{item.q}</h3>
                 <ChevronDown
@@ -754,16 +493,6 @@ export function Hero() {
             </div>
           ))}
         </div>
-
-        {/* Helper Link */}
-        <div className="mt-8 text-center">
-          <p className="text-sm text-slate-400">
-            Have a specific question? Contact our priority support at{" "}
-            <a href="mailto:support@roasify.com" className="font-medium text-blue-400 underline-offset-4 hover:text-blue-300 hover:underline">
-              support@roasify.com
-            </a>
-          </p>
-        </div>
       </section>
 
       {/* FINAL CTA SECTION */}
@@ -781,20 +510,16 @@ export function Hero() {
               Join media buyers and agencies who stopped guessing and started scaling with AI precision.
             </p>
             <div className="mt-8 flex justify-center">
-              <SignUpButton mode="modal">
-                <Button
-                  size="lg"
-                  className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                  style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
-                >
-                  Start 7-Day Free Trial
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Button>
-              </SignUpButton>
+              <Button
+                size="lg"
+                onClick={handleStartTrial}
+                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+              >
+                Start 7-Day Free Trial
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Button>
             </div>
-            <p className="mt-6 text-sm text-slate-500">
-              7-day free trial · No credit card required · Cancel anytime
-            </p>
           </div>
         </div>
       </section>
@@ -819,44 +544,22 @@ export function Hero() {
             <div>
               <h4 className="text-sm font-semibold text-white">Product</h4>
               <ul className="mt-4 space-y-3">
-                <li>
-                  <a href="#features" className="text-sm text-slate-400 transition-colors hover:text-blue-300">
-                    Features
-                  </a>
-                </li>
-                <li>
-                  <a href="#pricing" className="text-sm text-slate-400 transition-colors hover:text-blue-300">
-                    Pricing
-                  </a>
-                </li>
-                <li>
-                  <a href="#faq" className="text-sm text-slate-400 transition-colors hover:text-blue-300">
-                    FAQ
-                  </a>
-                </li>
-                <li>
-                  <a href="mailto:support@roasify.com" className="text-sm text-slate-400 transition-colors hover:text-blue-300">
-                    Support
-                  </a>
-                </li>
+                <li><a href="#features" className="text-sm text-slate-400 hover:text-blue-300">Features</a></li>
+                <li><a href="#pricing" className="text-sm text-slate-400 hover:text-blue-300">Pricing</a></li>
+                <li><a href="#faq" className="text-sm text-slate-400 hover:text-blue-300">FAQ</a></li>
               </ul>
             </div>
             <div>
               <h4 className="text-sm font-semibold text-white">Legal</h4>
               <ul className="mt-4 space-y-3">
-                {["Terms of Service", "Privacy Policy", "Refund Policy"].map((link) => (
-                  <li key={link}>
-                    <a href="#" className="text-sm text-slate-400 transition-colors hover:text-blue-300">
-                      {link}
-                    </a>
-                  </li>
-                ))}
+                <li><a href="#" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
+                <li><a href="#" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
               </ul>
             </div>
           </div>
           <div className="mt-12 border-t border-white/5 pt-8 text-center">
             <p className="text-sm text-slate-500">
-              © {new Date().getFullYear()} ROASify. All rights reserved. Payments securely processed by Lemon Squeezy.
+              © {new Date().getFullYear()} ROASify. All rights reserved.
             </p>
           </div>
         </div>
