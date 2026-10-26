@@ -4,17 +4,38 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { AuthLayout } from "./AuthLayout";
+import { supabase } from "../lib/supabase"; // ربطنا Supabase هنا عود تاني
 
 export function SignUp() {
   const [loading, setLoading] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name,
+          },
+        },
+      });
+
+      if (error) throw error;
+
+      alert("Account created successfully! You can now sign in.");
+      window.location.href = "/login"; // Wla l-dashboard 3la 7sab wach bghiti confirmation wla la
+    } catch (error: any) {
+      alert(error.message || "Failed to sign up");
+    } finally {
       setLoading(false);
-      window.location.href = "/";
-    }, 1500);
+    }
   };
 
   return (
@@ -36,6 +57,8 @@ export function SignUp() {
           <Input
             id="name"
             type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
             placeholder="John Doe"
             required
             className="border-white/10 bg-slate-950/50 text-white placeholder:text-slate-600 focus:border-blue-500/50 focus-visible:ring-blue-500/20"
@@ -49,6 +72,8 @@ export function SignUp() {
           <Input
             id="email"
             type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder="name@company.com"
             required
             className="border-white/10 bg-slate-950/50 text-white placeholder:text-slate-600 focus:border-blue-500/50 focus-visible:ring-blue-500/20"
@@ -62,6 +87,8 @@ export function SignUp() {
           <Input
             id="password"
             type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             placeholder="Create a strong password"
             required
             className="border-white/10 bg-slate-950/50 text-white placeholder:text-slate-600 focus:border-blue-500/50 focus-visible:ring-blue-500/20"
