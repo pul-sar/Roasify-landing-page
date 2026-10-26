@@ -1,7 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Dashboard } from "@/components/Dashboard";
-import { ClerkProvider, SignedIn, SignedOut, SignUp as ClerkSignUp } from "@clerk/clerk-react";
+import { ClerkProvider } from "@clerk/clerk-react";
 
 const PUBLISHABLE_KEY = "pk_live_Y2xlcmsucm9hc2lmeS1pby52ZXJjZWwuYXBwJA";
 const APP_URL = "https://roasify-pulse.vercel.app/";
@@ -25,15 +24,12 @@ export default function App() {
           style={{ filter: "blur(120px)" }}
         />
 
-        {/* Navbar */}
+        {/* Navbar with working Sign In & Free Trial buttons */}
         <Navbar />
         
         <main className="relative z-10">
-          {/* Hero Section */}
+          {/* Hero contains Features, Pricing, Testimonials, FAQ & Footer */}
           <Hero />
-
-          {/* Dashboard Preview / Section */}
-          <Dashboard />
         </main>
       </div>
     </ClerkProvider>
