@@ -14,6 +14,11 @@ const fadeUp = {
 };
 
 export function PricingFooter() {
+  const handleBuyNow = () => {
+    // توجيه المستخدم لزر الشراء المباشر أو صفحة الدفع
+    window.location.href = "/signup";
+  };
+
   return (
     <>
       {/* PRICING SECTION */}
@@ -70,14 +75,15 @@ export function PricingFooter() {
               </div>
 
               <Button
+                onClick={handleBuyNow}
                 className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
-                Start 7-Day Free Trial
+                Buy Now
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <p className="mt-4 text-xs text-slate-500">
-                7-day free trial · No credit card required · Cancel anytime
+                Instant access · Instant setup · Cancel anytime
               </p>
             </div>
           </div>
@@ -126,8 +132,8 @@ export function PricingFooter() {
                 a: "Yes, you can generate professional Executive PDF reports including agency name, date range, strategic notes, and performance summaries.",
               },
               {
-                q: "Is there a free trial?",
-                a: "Yes, we offer a 7-day free trial with no credit card required.",
+                q: "How do I get started?",
+                a: "Simply click 'Buy Now' to choose your plan and access your ROASify Pro dashboard immediately.",
               },
               {
                 q: "Can I cancel anytime?",
@@ -176,10 +182,11 @@ export function PricingFooter() {
             <div className="mt-10 flex flex-col items-center gap-4">
               <Button
                 size="lg"
+                onClick={handleBuyNow}
                 className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
                 style={{ boxShadow: "0 0 40px rgba(59,130,246,0.5)" }}
               >
-                Start Your 7-Day Free Trial
+                Buy Now
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
               <p className="text-sm text-slate-500">$99/month · Cancel anytime</p>
@@ -193,7 +200,7 @@ export function PricingFooter() {
         <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
           <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
             <div className="col-span-1">
-              <a href="#" className="flex items-center gap-2">
+              <a href="/" className="flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg shadow-blue-500/40">
                   <TrendingUp className="h-5 w-5 text-white" strokeWidth={2.5} />
                 </div>
@@ -209,13 +216,18 @@ export function PricingFooter() {
             <div>
               <h4 className="text-sm font-semibold text-white">Product</h4>
               <ul className="mt-4 space-y-3">
-                {["Features", "How It Works", "Pricing", "FAQ"].map((link) => (
-                  <li key={link}>
+                {[
+                  { name: "Features", href: "#features" },
+                  { name: "How It Works", href: "#how-it-works" },
+                  { name: "Pricing", href: "#pricing" },
+                  { name: "FAQ", href: "#faq" },
+                ].map((item) => (
+                  <li key={item.name}>
                     <a
-                      href="#"
+                      href={item.href}
                       className="text-sm text-slate-400 transition-colors hover:text-blue-400"
                     >
-                      {link}
+                      {item.name}
                     </a>
                   </li>
                 ))}
@@ -227,10 +239,18 @@ export function PricingFooter() {
               <ul className="mt-4 space-y-3">
                 <li>
                   <a
-                    href="#"
+                    href="/signin"
                     className="text-sm text-slate-400 transition-colors hover:text-blue-400"
                   >
                     Sign In
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/signup"
+                    className="text-sm text-slate-400 transition-colors hover:text-blue-400"
+                  >
+                    Sign Up
                   </a>
                 </li>
               </ul>
@@ -239,13 +259,19 @@ export function PricingFooter() {
             <div>
               <h4 className="text-sm font-semibold text-white">Legal</h4>
               <ul className="mt-4 space-y-3">
-                {["Terms", "Privacy"].map((link) => (
-                  <li key={link}>
+                {[
+                  { name: "Terms of Service", href: "https://roasify-pulse.vercel.app/terms" },
+                  { name: "Privacy Policy", href: "https://roasify-pulse.vercel.app/privacy" },
+                  { name: "Refund Policy", href: "https://roasify-pulse.vercel.app/refund" },
+                ].map((item) => (
+                  <li key={item.name}>
                     <a
-                      href="#"
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="text-sm text-slate-400 transition-colors hover:text-blue-400"
                     >
-                      {link}
+                      {item.name}
                     </a>
                   </li>
                 ))}
