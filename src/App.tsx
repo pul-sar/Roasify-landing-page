@@ -1,28 +1,17 @@
-import { useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
-import { ClerkProvider, SignedIn, SignedOut, SignUp as ClerkSignUp, SignInButton, UserButton } from "@clerk/clerk-react";
+import { ClerkProvider, SignedIn, SignedOut, SignInButton, SignUpButton, UserButton } from "@clerk/clerk-react";
 
 const PUBLISHABLE_KEY = "pk_live_Y2xlcmsucm9hc2lmeS1pby52ZXJjZWwuYXBwJA";
 const APP_URL = "https://roasify-pulse.vercel.app/";
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<"landing" | "signup">("landing");
-
-  const handleStartTrial = () => {
-    setCurrentPage("signup");
-  };
-
-  const handleNavigateHome = () => {
-    setCurrentPage("landing");
-  };
-
   return (
     <ClerkProvider 
       publishableKey={PUBLISHABLE_KEY} 
       signInForceRedirectUrl={APP_URL}
       signUpForceRedirectUrl={APP_URL}
-      afterSignOutUrl={APP_URL}
+      afterSignOutUrl="/"
     >
       <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
         {/* Ambient Background Glows */}
@@ -38,7 +27,7 @@ export default function App() {
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:64px_64px]"
         />
 
-        {/* أزرار الهيدر: Sign In و Start Trial / User Button إيلا كان مسجل */}
+        {/* أزرار Sign In و Start 7-Day Free Trial في الهيدر بـ Modal باش اللاندينج باج تبقى باينة كاملة */}
         <div className="absolute top-4 right-6 z-50 flex items-center gap-3">
           <SignedOut>
             <SignInButton mode="modal" forceRedirectUrl={APP_URL}>
@@ -46,6 +35,12 @@ export default function App() {
                 Sign In
               </button>
             </SignInButton>
+            
+            <SignUpButton mode="modal" forceRedirectUrl={APP_URL}>
+              <button className="text-xs font-semibold px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition-all">
+                Start 7-Day Free Trial
+              </button>
+            </SignUpButton>
           </SignedOut>
 
           <SignedIn>
@@ -55,44 +50,16 @@ export default function App() {
             >
               Go to Dashboard &rarr;
             </a>
-            <UserButton afterSignOutUrl={APP_URL} />
+            <UserButton afterSignOutUrl="/" />
           </SignedIn>
         </div>
 
         {/* Navbar */}
-        <Navbar onStartTrial={handleStartTrial} />
+        <Navbar />
 
+        {/* Mo7tawa dyal l-page kaml bayn w m9ad */}
         <main className="relative z-10">
-          <SignedOut>
-            {currentPage === "signup" ? (
-              <div className="flex min-h-[80vh] items-center justify-center p-4">
-                <div className="w-full max-w-md">
-                  <button 
-                    onClick={handleNavigateHome} 
-                    className="mb-4 text-xs font-semibold text-slate-400 hover:text-white flex items-center gap-1"
-                  >
-                    &larr; Back to Home
-                  </button>
-                  <ClerkSignUp routing="path" path="/sign-up" forceRedirectUrl={APP_URL} />
-                </div>
-              </div>
-            ) : (
-              <Hero onSignUp={handleStartTrial} />
-            )}
-          </SignedOut>
-
-          <SignedIn>
-            <div className="flex min-h-[70vh] flex-col items-center justify-center text-center p-4">
-              <h2 className="text-3xl font-bold mb-4">Welcome back to ROASify!</h2>
-              <p className="text-slate-400 mb-6 max-w-md">You are signed in. Click below to launch your application dashboard.</p>
-              <a 
-                href={APP_URL} 
-                className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition-all"
-              >
-                Launch Dashboard &rarr;
-              </a>
-            </div>
-          </SignedIn>
+          <Hero />
         </main>
       </div>
     </ClerkProvider>
