@@ -22,9 +22,9 @@ export function SignIn() {
 
     try {
       if (resetMode) {
-        // Envoi des instructions de réinitialisation du mot de passe
+        // Envoi des instructions de réinitialisation vers la page ResetPassword du Landing Page
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `https://roasify-pulse.vercel.app/reset-password`,
+          redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
         setSuccessMessage("Password reset instructions have been sent to your email.");
