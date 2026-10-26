@@ -4,7 +4,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { AuthLayout } from "./AuthLayout";
-import { supabase } from "../lib/supabase"; // زيدنا هاد السطر باش نربطو Supabase
+import { supabase } from "../lib/supabase";
 
 export function SignIn() {
   const [loading, setLoading] = useState(false);
@@ -23,8 +23,8 @@ export function SignIn() {
 
       if (error) throw error;
 
-      // Ila d5ol b naja7, kaydih l dashboard
-      window.location.href = "/";
+      // Redirects user straight to your separate Vercel dashboard application upon successful login
+      window.location.href = "https://roasify-pulse.vercel.app/";
     } catch (error: any) {
       alert(error.message || "Failed to sign in");
     } finally {
