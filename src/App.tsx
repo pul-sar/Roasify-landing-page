@@ -4,6 +4,9 @@ import { Hero } from "@/components/Hero";
 import { SignIn } from "@/components/SignIn";
 import { SignUp } from "@/components/SignUp";
 import { ResetPassword } from "@/components/ResetPassword";
+import { Privacy } from "@/components/Privacy";
+import { Terms } from "@/components/Terms";
+import { Refund } from "@/components/Refund";
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
@@ -36,7 +39,18 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Landing Page
+  // 4. Legal Pages (الصفحات القانونية الجديدة)
+  if (currentRoute === "/privacy") {
+    return <Privacy />;
+  }
+  if (currentRoute === "/terms") {
+    return <Terms />;
+  }
+  if (currentRoute === "/refund") {
+    return <Refund />;
+  }
+
+  // 5. Landing Page
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
