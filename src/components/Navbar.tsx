@@ -2,9 +2,13 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TrendingUp, Menu, X, Zap } from "lucide-react";
 import { Button } from "./ui/button";
-import { SignUpButton, SignInButton } from "@clerk/clerk-react";
 
-export function Navbar() {
+interface NavbarProps {
+  onOpenSignIn?: () => void;
+  onOpenSignUp?: () => void;
+}
+
+export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -53,25 +57,25 @@ export function Navbar() {
           ))}
         </div>
 
-        {/* Desktop Actions - Directly visible */}
+        {/* Desktop Actions */}
         <div className="hidden items-center gap-4 md:flex">
-          <SignInButton mode="modal">
-            <button className="text-sm font-medium text-slate-300 transition-colors hover:text-white cursor-pointer">
-              Sign In
-            </button>
-          </SignInButton>
+          <button
+            onClick={onOpenSignIn}
+            className="text-sm font-medium text-slate-300 transition-colors hover:text-white cursor-pointer"
+          >
+            Sign In
+          </button>
 
-          <SignUpButton mode="modal">
-            <Button
-              className="group relative overflow-hidden bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-              style={{ boxShadow: "0 0 20px rgba(59,130,246,0.4)" }}
-            >
-              <span className="relative z-10 flex items-center">
-                <Zap className="mr-2 h-4 w-4 fill-blue-200 text-blue-100" />
-                Start 7-Day Free Trial
-              </span>
-            </Button>
-          </SignUpButton>
+          <Button
+            onClick={onOpenSignUp}
+            className="group relative overflow-hidden bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+            style={{ boxShadow: "0 0 20px rgba(59,130,246,0.4)" }}
+          >
+            <span className="relative z-10 flex items-center">
+              <Zap className="mr-2 h-4 w-4 fill-blue-200 text-blue-100" />
+              Start 7-Day Free Trial
+            </span>
+          </Button>
         </div>
 
         {/* Mobile Menu Button */}
@@ -105,25 +109,27 @@ export function Navbar() {
                 </a>
               ))}
               <div className="space-y-3 border-t border-white/5 pt-4">
-                <SignInButton mode="modal">
-                  <button
-                    onClick={() => setMobileOpen(false)}
-                    className="block w-full text-left text-base font-medium text-slate-300 transition-colors hover:text-blue-300 cursor-pointer"
-                  >
-                    Sign In
-                  </button>
-                </SignInButton>
+                <button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenSignIn?.();
+                  }}
+                  className="block w-full text-left text-base font-medium text-slate-300 transition-colors hover:text-blue-300 cursor-pointer"
+                >
+                  Sign In
+                </button>
 
-                <SignUpButton mode="modal">
-                  <Button
-                    onClick={() => setMobileOpen(false)}
-                    className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
-                    style={{ boxShadow: "0 0 20px rgba(59,130,246,0.4)" }}
-                  >
-                    <Zap className="mr-2 h-4 w-4 fill-blue-200 text-blue-100" />
-                    Start 7-Day Free Trial
-                  </Button>
-                </SignUpButton>
+                <Button
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenSignUp?.();
+                  }}
+                  className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                  style={{ boxShadow: "0 0 20px rgba(59,130,246,0.4)" }}
+                >
+                  <Zap className="mr-2 h-4 w-4 fill-blue-200 text-blue-100" />
+                  Start 7-Day Free Trial
+                </Button>
               </div>
             </div>
           </motion.div>
