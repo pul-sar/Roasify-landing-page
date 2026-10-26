@@ -1,8 +1,6 @@
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { SignIn } from "@/components/SignIn";
-import { SignUp } from "@/components/SignUp";
 import { X } from "lucide-react";
 
 export default function App() {
@@ -30,7 +28,7 @@ export default function App() {
         <Hero />
       </main>
 
-      {/* Auth Modal Overlay for SignIn / SignUp */}
+      {/* Simple Auth Modal Overlay */}
       {authMode !== "none" && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
           <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-slate-900 p-6 shadow-2xl">
@@ -42,7 +40,14 @@ export default function App() {
               <X className="h-5 w-5" />
             </button>
 
-            {authMode === "signin" ? <SignIn /> : <SignUp />}
+            <div className="text-center py-6">
+              <h2 className="text-2xl font-bold mb-2">
+                {authMode === "signin" ? "Sign In" : "Start 7-Day Free Trial"}
+              </h2>
+              <p className="text-sm text-slate-400 mb-6">
+                Le formulaire est en cours de chargement...
+              </p>
+            </div>
           </div>
         </div>
       )}
