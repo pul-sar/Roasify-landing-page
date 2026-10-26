@@ -4,7 +4,7 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { AuthLayout } from "./AuthLayout";
-import { supabase } from "../lib/supabase"; // ربطنا Supabase هنا عود تاني
+import { supabase } from "../lib/supabase";
 
 export function SignUp() {
   const [loading, setLoading] = useState(false);
@@ -29,8 +29,8 @@ export function SignUp() {
 
       if (error) throw error;
 
-      alert("Account created successfully! You can now sign in.");
-      window.location.href = "/login"; // Wla l-dashboard 3la 7sab wach bghiti confirmation wla la
+      // Automatically routes users straight to your dashboard app upon successful sign-up
+      window.location.href = "https://roasify-pulse.vercel.app/";
     } catch (error: any) {
       alert(error.message || "Failed to sign up");
     } finally {
