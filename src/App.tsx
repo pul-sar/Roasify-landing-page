@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { SignIn } from "@/components/SignIn";
-import { SignUp } from "@/components/SignUp";
+import { Button } from "@/components/ui/button";
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
@@ -20,14 +19,26 @@ export default function App() {
     setCurrentRoute(path);
   };
 
-  // 1. صفحة تسجيل الدخول
+  // 1. صفحة تسجيل الدخول المؤقتة الآمنة
   if (currentRoute === "/signin" || currentRoute === "/login") {
-    return <SignIn />;
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 p-6 text-white">
+        <h1 className="text-3xl font-bold mb-4">Sign In to ROASify</h1>
+        <p className="text-slate-400 mb-6">La page de connexion est en cours de chargement...</p>
+        <Button onClick={() => navigateTo("/")}>Back to Home</Button>
+      </div>
+    );
   }
 
-  // 2. صفحة إنشاء الحساب
+  // 2. صفحة إنشاء الحساب المؤقتة الآمنة
   if (currentRoute === "/signup") {
-    return <SignUp />;
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 p-6 text-white">
+        <h1 className="text-3xl font-bold mb-4">Create Account</h1>
+        <p className="text-slate-400 mb-6">Commencez votre essai gratuit de 7 jours.</p>
+        <Button onClick={() => navigateTo("/")}>Back to Home</Button>
+      </div>
+    );
   }
 
   // 3. الصفحة الرئيسية (Landing Page)
