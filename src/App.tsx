@@ -5,7 +5,9 @@ import { SignIn } from "@/components/SignIn";
 import { SignUp } from "@/components/SignUp";
 
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState(window.location.pathname);
+  const [currentRoute, setCurrentRoute] = useState(
+    typeof window !== "undefined" ? window.location.pathname : "/"
+  );
 
   useEffect(() => {
     const handlePopState = () => setCurrentRoute(window.location.pathname);
@@ -31,7 +33,6 @@ export default function App() {
   // 3. الصفحة الرئيسية (Landing Page)
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
-      {/* Background Glows */}
       <div
         className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-blue-600/20"
         style={{ filter: "blur(120px)" }}
@@ -41,7 +42,6 @@ export default function App() {
         style={{ filter: "blur(120px)" }}
       />
 
-      {/* Navbar مع التوجيه السلس */}
       <Navbar
         onOpenSignIn={() => navigateTo("/signin")}
         onOpenSignUp={() => navigateTo("/signup")}
