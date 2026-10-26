@@ -1,37 +1,51 @@
+import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { ClerkProvider } from "@clerk/clerk-react";
-
-const PUBLISHABLE_KEY = "pk_live_Y2xlcmsucm9hc2lmeS1pby52ZXJjZWwuYXBwJA";
-const APP_URL = "https://roasify-pulse.vercel.app/";
+import { SignIn } from "@/components/SignIn";
+import { SignUp } from "@/components/SignUp";
+import { X } from "lucide-react";
 
 export default function App() {
-  return (
-    <ClerkProvider 
-      publishableKey={PUBLISHABLE_KEY} 
-      signInForceRedirectUrl={APP_URL}
-      signUpForceRedirectUrl={APP_URL}
-      afterSignOutUrl="/"
-    >
-      <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
-        {/* Background Glows */}
-        <div
-          className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-blue-600/20"
-          style={{ filter: "blur(120px)" }}
-        />
-        <div
-          className="pointer-events-none absolute -bottom-40 right-1/4 h-96 w-96 rounded-full bg-indigo-600/20"
-          style={{ filter: "blur(120px)" }}
-        />
+  const [authMode, setAuthMode] = useState<"none" | "signin" | "signup">("none");
 
-        {/* Navbar with working Sign In & Free Trial buttons */}
-        <Navbar />
-        
-        <main className="relative z-10">
-          {/* Hero contains Features, Pricing, Testimonials, FAQ & Footer */}
-          <Hero />
-        </main>
-      </div>
-    </ClerkProvider>
+  return (
+    <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
+      {/* Background Glows */}
+      <div
+        className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-blue-600/20"
+        style={{ filter: "blur(120px)" }}
+      />
+      <div
+        className="pointer-events-none absolute -bottom-40 right-1/4 h-96 w-96 rounded-full bg-indigo-600/20"
+        style={{ filter: "blur(120px)" }}
+      />
+
+      {/* Navbar with triggers */}
+      <Navbar
+        onOpenSignIn={() => setAuthMode("signin")}
+        onOpenSignUp={() => setAuthMode("signup")}
+      />
+      
+      <main className="relative z-10">
+        <Hero />
+      </main>
+
+      {/* Auth Modal Overlay for SignIn / SignUp */}
+      {authMode !== "none" && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+          <div className="relative w-full max-w-md rounded-2xl border border-white/10 bg-slate-900 p-6 shadow-2xl">
+            {/* Close Button */}
+            <button
+              onClick={() => setAuthMode("none")}
+              className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-white cursor-pointer"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            {authMode === "signin" ? <SignIn /> : <SignUp />}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
