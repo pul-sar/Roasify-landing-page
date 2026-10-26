@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
+import { Dashboard } from "./components/Dashboard";
 import { ClerkProvider, SignedIn, SignedOut, SignUp as ClerkSignUp } from "@clerk/clerk-react";
 
-const PUBLISHABLE_KEY = "pk_live_Y2xlcmsucm9hc2lmeS1pby52ZXJjZWwuYXBwJA";
-const APP_URL = "https://roasify-pulse.vercel.app/";
+const PUBLISHABLE_KEY = "pk_test_ZXF1YWwtc2VhaG9yc2UtNDI0NS5jbGVyay5hY2NvdW50cy5kZXYk";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<"landing" | "signup">("landing");
@@ -18,14 +18,9 @@ export default function App() {
   };
 
   return (
-    <ClerkProvider 
-      publishableKey={PUBLISHABLE_KEY} 
-      afterSignOutUrl={APP_URL}
-      signInForceRedirectUrl={APP_URL}
-      signUpForceRedirectUrl={APP_URL}
-    >
+    <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/">
       <SignedIn>
-        {window.location.href = APP_URL}
+        <Dashboard />
       </SignedIn>
       <SignedOut>
         {currentPage === "signup" ? (
@@ -56,7 +51,7 @@ export default function App() {
             />
 
             <Navbar onStartTrial={handleStartTrial} />
-            <main className="public z-10">
+            <main className="relative z-10">
               <Hero onSignUp={handleStartTrial} />
             </main>
           </div>
