@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { Button } from "@/components/ui/button";
+import { SignIn } from "@/components/SignIn";
+import { SignUp } from "@/components/SignUp";
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
@@ -19,29 +20,17 @@ export default function App() {
     setCurrentRoute(path);
   };
 
-  // 1. صفحة تسجيل الدخول البسيطة والآمنة
+  // 1. Sign In Page (L-component l-aṣli dyalk b l-English)
   if (currentRoute === "/signin" || currentRoute === "/login") {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 p-6 text-white">
-        <h1 className="text-3xl font-bold mb-4">Sign In to ROASify</h1>
-        <p className="text-slate-400 mb-6">Connectez-vous à votre tableau de bord ROASify</p>
-        <Button onClick={() => navigateTo("/")}>Back to Home</Button>
-      </div>
-    );
+    return <SignIn />;
   }
 
-  // 2. صفحة إنشاء الحساب البسيطة والآمنة
+  // 2. Sign Up Page (L-component l-aṣli dyalk b l-English)
   if (currentRoute === "/signup") {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-slate-950 p-6 text-white">
-        <h1 className="text-3xl font-bold mb-4">Create Account</h1>
-        <p className="text-slate-400 mb-6">Commencez votre essai gratuit de 7 jours.</p>
-        <Button onClick={() => navigateTo("/")}>Back to Home</Button>
-      </div>
-    );
+    return <SignUp />;
   }
 
-  // 3. الصفحة الرئيسية (Landing Page)
+  // 3. Landing Page
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
