@@ -1,7 +1,21 @@
 import { TrendingUp, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function AuthLayout({ children }: { children: React.ReactNode }) {
+interface AuthLayoutProps {
+  children: React.ReactNode;
+  onBackToHome?: () => void;
+}
+
+export function AuthLayout({ children, onBackToHome }: AuthLayoutProps) {
+  const handleBack = () => {
+    if (onBackToHome) {
+      onBackToHome();
+    } else {
+      window.history.pushState({}, "", "/");
+      window.dispatchEvent(new Event("popstate"));
+    }
+  };
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white">
       {/* Ambient Background Glows */}
@@ -21,7 +35,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
       <div className="absolute left-6 top-6 z-20 lg:left-10 lg:top-10">
         <Button
           variant="ghost"
-          onClick={() => (window.location.href = "/")}
+          onClick={handleBack}
           className="gap-2 px-4 text-slate-300 hover:bg-white/5 hover:text-blue-300"
         >
           <ArrowLeft className="h-4 w-4" />
