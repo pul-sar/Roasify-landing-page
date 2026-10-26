@@ -11,10 +11,12 @@ export function SignUp() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState(""); // متغير للخطأ الاحترافي
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMessage("");
 
     try {
       const { data, error } = await supabase.auth.signUp({
@@ -29,10 +31,14 @@ export function SignUp() {
 
       if (error) throw error;
 
-      // Automatically routes users straight to your dashboard app upon successful sign-up
       window.location.href = "https://roasify-pulse.vercel.app/";
     } catch (error: any) {
-      alert(error.message || "Failed to sign up");
+      // تحويل الرسالة إلى نص احترافي إذا كان الإيميل مستخدماً من قبل
+      if (error.message.includes("already registered")) {
+        setErrorMessage("This email is already associated with an account. Please sign in instead.");
+      } else {
+        setErrorMessage(error.message || "Failed to sign up");
+      }
     } finally {
       setLoading(false);
     }
@@ -49,7 +55,7 @@ export function SignUp() {
 
       if (error) throw error;
     } catch (error: any) {
-      alert(error.message || "Failed to sign in with Google");
+      setErrorMessage(error.message || "Failed to sign in with Google");
     }
   };
 
@@ -60,9 +66,16 @@ export function SignUp() {
           Create your account
         </h1>
         <p className="mt-2 text-sm text-slate-400">
-          Start your 7-day free trial. No credit card required.
+          Start your platform access. No credit card required.
         </p>
       </div>
+
+      {/* عرض الخطأ بشكل أنيق واحترافي */}
+      {errorMessage && (
+        <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-sm text-red-400 text-center">
+          {errorMessage}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="space-y-2">
@@ -136,7 +149,7 @@ export function SignUp() {
           ) : (
             <UserPlus className="mr-2 h-4 w-4" />
           )}
-          Start 7-Day Free Trial
+          Create Account
         </Button>
       </form>
 
