@@ -11,22 +11,25 @@ export function SignIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [resetMode, setResetMode] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMessage("");
+    setSuccessMessage("");
 
     try {
       if (resetMode) {
-        // Handle Password Reset Request
+        // Envoi des instructions de réinitialisation du mot de passe
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/reset-password`,
+          redirectTo: `https://roasify-pulse.vercel.app/reset-password`,
         });
         if (error) throw error;
-        alert("Password reset instructions have been sent to your email.");
-        setResetMode(false);
+        setSuccessMessage("Password reset instructions have been sent to your email.");
       } else {
-        // Handle Normal Sign In
+        // Connexion standard
         const { data, error } = await supabase.auth.signInWithPassword({
           email,
           password,
@@ -34,11 +37,15 @@ export function SignIn() {
 
         if (error) throw error;
 
-        // Redirects user straight to your separate Vercel dashboard application upon successful login
+        // Redirection vers le dashboard
         window.location.href = "https://roasify-pulse.vercel.app/";
       }
     } catch (error: any) {
-      alert(error.message || "An error occurred");
+      if (error.message.includes("Invalid login credentials")) {
+        setErrorMessage("Invalid email or password. Please try again.");
+      } else {
+        setErrorMessage(error.message || "An error occurred");
+      }
     } finally {
       setLoading(false);
     }
@@ -55,7 +62,7 @@ export function SignIn() {
 
       if (error) throw error;
     } catch (error: any) {
-      alert(error.message || "Failed to sign in with Google");
+      setErrorMessage(error.message || "Failed to sign in with Google");
     }
   };
 
@@ -71,6 +78,20 @@ export function SignIn() {
             : "Sign in to access your ROASify dashboard"}
         </p>
       </div>
+
+      {/* Message d'erreur professionnel */}
+      {errorMessage && (
+        <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-sm text-red-400 text-center">
+          {errorMessage}
+        </div>
+      )}
+
+      {/* Message de succès (utilisé pour la réinitialisation) */}
+      {successMessage && (
+        <div className="mb-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-3 text-sm text-emerald-400 text-center">
+          {successMessage}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="space-y-2">
@@ -96,7 +117,11 @@ export function SignIn() {
               </Label>
               <button
                 type="button"
-                onClick={() => setResetMode(true)}
+                onClick={() => {
+                  setResetMode(true);
+                  setErrorMessage("");
+                  setSuccessMessage("");
+                }}
                 className="text-xs font-medium text-blue-400 hover:text-blue-300 bg-transparent border-none cursor-pointer p-0"
               >
                 Forgot password?
@@ -132,7 +157,11 @@ export function SignIn() {
           <div className="text-center">
             <button
               type="button"
-              onClick={() => setResetMode(false)}
+              onClick={() => {
+                setResetMode(false);
+                setErrorMessage("");
+                setSuccessMessage("");
+              }}
               className="text-xs text-slate-400 hover:text-white bg-transparent border-none cursor-pointer"
             >
               Back to Sign In
