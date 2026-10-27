@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { 
   Sparkles, Check, ChevronDown, ArrowRight, ShieldAlert, 
-  TrendingUp, BarChart3, Layers, Zap, Star, Lock 
+  TrendingUp, Star, Lock 
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SignIn } from "@/components/SignIn";
@@ -33,24 +33,12 @@ export default function App() {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  if (currentRoute === "/signin" || currentRoute === "/login") {
-    return <SignIn />;
-  }
-  if (currentRoute === "/signup") {
-    return <SignUp />;
-  }
-  if (currentRoute === "/reset-password") {
-    return <ResetPassword />;
-  }
-  if (currentRoute === "/privacy") {
-    return <Privacy />;
-  }
-  if (currentRoute === "/terms") {
-    return <Terms />;
-  }
-  if (currentRoute === "/refund") {
-    return <Refund />;
-  }
+  if (currentRoute === "/signin" || currentRoute === "/login") return <SignIn />;
+  if (currentRoute === "/signup") return <SignUp />;
+  if (currentRoute === "/reset-password") return <ResetPassword />;
+  if (currentRoute === "/privacy") return <Privacy />;
+  if (currentRoute === "/terms") return <Terms />;
+  if (currentRoute === "/refund") return <Refund />;
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
@@ -175,9 +163,13 @@ export default function App() {
             </table>
           </div>
         </div>
+        
+        <div className="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-400 text-xs">
+          <ShieldAlert className="w-3.5 h-3.5 text-indigo-400" /> TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
+        </div>
       </section>
 
-      {/* 2. Features Section (Stop Scaling Losses...) */}
+      {/* 2. Stop Scaling Losses Section (3 Boxes) + Creative Fatigue + Budget Bleed */}
       <section id="features" className="py-16 px-4 max-w-6xl mx-auto text-center border-t border-slate-900">
         <h2 className="text-2xl sm:text-3xl font-black mb-3">Stop Scaling Losses. Start Scaling Net Profit with AI.</h2>
         <p className="text-sm text-slate-400 mb-12">Discover what makes ROASify the ultimate weapon for profitable media buying.</p>
@@ -384,12 +376,13 @@ export default function App() {
         </div>
       </section>
 
-      {/* Testimonials */}
+      {/* Loved by performance marketers worldwide (Testimonials with exact avatar styling from screenshot) */}
       <section className="py-16 px-4 max-w-6xl mx-auto text-center border-t border-slate-900">
         <h2 className="text-2xl sm:text-3xl font-black mb-3">Loved by performance marketers worldwide.</h2>
         <p className="text-sm text-slate-400 mb-12">See how agencies and e-commerce founders are scaling Facebook Ads profitably with ROASify AI.</p>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+          {/* Testimonial 1: Marcus Vance */}
           <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex text-amber-400"><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /></div>
@@ -397,9 +390,14 @@ export default function App() {
             </div>
             <div className="flex items-center justify-between pt-4 border-t border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center font-bold text-white text-xs justify-center">MV</div>
+                <div className="w-9 h-9 rounded-full overflow-hidden border border-slate-700 bg-slate-800 flex items-center justify-center">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="Marcus Vance" className="w-full h-full object-cover" />
+                </div>
                 <div>
-                  <p className="text-xs font-bold text-white">Marcus Vance</p>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-xs font-bold text-white">Marcus Vance</p>
+                    <span className="text-[10px] text-emerald-400 flex items-center gap-0.5">✓ Verified User</span>
+                  </div>
                   <p className="text-[10px] text-slate-400">Lead Media Buyer at ScaleFlow Agency</p>
                 </div>
               </div>
@@ -407,6 +405,7 @@ export default function App() {
             </div>
           </div>
 
+          {/* Testimonial 2: Jessica Miller */}
           <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex text-amber-400"><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /></div>
@@ -414,9 +413,14 @@ export default function App() {
             </div>
             <div className="flex items-center justify-between pt-4 border-t border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center font-bold text-white text-xs justify-center">JM</div>
+                <div className="w-9 h-9 rounded-full overflow-hidden border border-slate-700 bg-slate-800 flex items-center justify-center">
+                  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80" alt="Jessica Miller" className="w-full h-full object-cover" />
+                </div>
                 <div>
-                  <p className="text-xs font-bold text-white">Jessica Miller</p>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-xs font-bold text-white">Jessica Miller</p>
+                    <span className="text-[10px] text-emerald-400 flex items-center gap-0.5">✓ Verified User</span>
+                  </div>
                   <p className="text-[10px] text-slate-400">Founder · Lumina Store</p>
                 </div>
               </div>
@@ -424,6 +428,7 @@ export default function App() {
             </div>
           </div>
 
+          {/* Testimonial 3: David Sterling */}
           <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex text-amber-400"><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /></div>
@@ -431,9 +436,14 @@ export default function App() {
             </div>
             <div className="flex items-center justify-between pt-4 border-t border-slate-800">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center font-bold text-white text-xs justify-center">DS</div>
+                <div className="w-9 h-9 rounded-full overflow-hidden border border-slate-700 bg-slate-800 flex items-center justify-center">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="David Sterling" className="w-full h-full object-cover" />
+                </div>
                 <div>
-                  <p className="text-xs font-bold text-white">David Sterling</p>
+                  <div className="flex items-center gap-1.5">
+                    <p className="text-xs font-bold text-white">David Sterling</p>
+                    <span className="text-[10px] text-emerald-400 flex items-center gap-0.5">✓ Verified User</span>
+                  </div>
                   <p className="text-[10px] text-slate-400">Growth Lead · Vanguard Media</p>
                 </div>
               </div>
@@ -443,7 +453,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Pricing Section */}
+      {/* Pricing Section (One Plan. Unlimited Scale.) */}
       <section id="pricing" className="py-16 px-4 max-w-4xl mx-auto text-center border-t border-slate-900">
         <h2 className="text-3xl font-black mb-4">One Plan. Unlimited Scale.</h2>
         <div className="flex items-center justify-center gap-3 mb-8 text-xs font-semibold">
@@ -522,7 +532,7 @@ export default function App() {
         </p>
       </section>
 
-      {/* Final CTA Box */}
+      {/* Ready to see your true AI profitability? (Final CTA Box) */}
       <section className="py-16 px-4 max-w-4xl mx-auto text-center">
         <div className="bg-gradient-to-b from-indigo-950/80 to-slate-900 border border-indigo-800/50 rounded-2xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
           <h2 className="text-2xl sm:text-3xl font-black text-white mb-3">Ready to see your true AI profitability?</h2>
