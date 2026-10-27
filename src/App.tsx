@@ -15,7 +15,7 @@ export default function App() {
     const urlParams = new URLSearchParams(window.location.search);
     const hash = window.location.hash;
 
-    // فحص شامل واش الـ URL جاي من إيميل الاسترجاع (سواء في الـ Hash أو الـ Query Params)
+    // Comprehensive check to detect if the URL is coming from a Supabase recovery link
     if (
       hash.includes("type=recovery") || 
       hash.includes("access_token") || 
