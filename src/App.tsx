@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { PricingFooter } from "@/components/PricingFooter";
 import { SignIn } from "@/components/SignIn";
 import { SignUp } from "@/components/SignUp";
 import { ResetPassword } from "@/components/ResetPassword";
@@ -83,7 +82,6 @@ export default function App() {
       
       <main className="relative z-10">
         <Hero />
-        <PricingFooter />
       </main>
     </div>
   );
