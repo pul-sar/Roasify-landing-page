@@ -55,7 +55,6 @@ export default function App() {
     <div 
       className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased"
       onClick={(e) => {
-        // Intercept internal links to trigger SPA navigation smoothly
         const target = (e.target as HTMLElement).closest("a");
         if (target && target.getAttribute("href")?.startsWith("/")) {
           const href = target.getAttribute("href");
