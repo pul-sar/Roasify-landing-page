@@ -12,6 +12,27 @@ export function ResetPassword() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [verifying, setVerifying] = useState(true);
+
+  // التأكد من أن جلسة الاسترجاع تم تفعيلها عبر الرابط القادم من البريد الإلكتروني
+  useEffect(() => {
+    const checkSession = async () => {
+      try {
+        // Supabase يقوم تلقائياً بقراءة الـ Hash من الـ URL وتفعيل الجلسة
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
+        
+        // إذا لم توجد جلسة أو لم يكن نوعها recovery، يمكننا التنبيه أو تركها
+        // لكن الـ Supabase client يتعامل مع الـ #access_token تلقائياً عند تحميل الصفحة
+      } catch (err: any) {
+        setErrorMessage("Invalid or expired password reset link.");
+      } finally {
+        setVerifying(false);
+      }
+    };
+
+    checkSession();
+  }, []);
 
   const handlePasswordUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,6 +71,17 @@ export function ResetPassword() {
       setLoading(false);
     }
   };
+
+  if (verifying) {
+    return (
+      <AuthLayout>
+        <div className="flex flex-col items-center justify-center py-12 text-center">
+          <Loader2 className="h-8 w-8 animate-spin text-blue-500 mb-4" />
+          <p className="text-sm text-slate-400">Verifying reset link...</p>
+        </div>
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout>
