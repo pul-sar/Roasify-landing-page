@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
   ArrowRight,
+  FileText,
   TrendingUp,
   Check,
   Upload,
@@ -317,19 +318,12 @@ export function Hero() {
                 </span>
                 <span className="text-lg text-slate-400">/ month</span>
               </div>
-              <p className="mt-1 text-sm text-slate-500">
-                {billingCycle === "monthly" ? "Billed monthly" : "Billed annually at $948/year"}
-              </p>
               <ul className="mt-8 space-y-4">
                 {[
                   "Unlimited Facebook Ad Accounts & Client Stores",
-                  "Unlimited CSV Data Exports",
-                  "True Net Margin & Product COGS Analysis",
                   "AI-Powered Automated Scale, Optimize, & Kill Verdicts",
                   "Real-Time AI Budget Bleed Protection & Alerts",
-                  "Custom Break-even ROAS & MAAC Thresholds",
-                  "AI Creative Fatigue Tracker",
-                  "Priority Email & Chat Support",
+                  "True Net Margin & Product COGS Analysis",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -340,7 +334,7 @@ export function Hero() {
                 ))}
               </ul>
               
-              {/* Le bouton Buy Now uniquement ici */}
+              {/* GHIR HAD L-BUTTON FE PRICING HUWA LI FIH "Buy Now" */}
               <Button
                 size="lg"
                 onClick={handleBuyNow}
@@ -359,7 +353,7 @@ export function Hero() {
         </div>
       </section>
 
-      {/* FAQ SECTION (Toutes les questions incluses) */}
+      {/* FAQ SECTION */}
       <section id="faq" className="relative mx-auto max-w-3xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -368,14 +362,12 @@ export function Hero() {
         </div>
         <div className="mt-12 space-y-4">
           {[
-            { q: "How does ROASify calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
-            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ROASify works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
-            { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
-            { q: "Can I use ROASify for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your single subscription." },
+            { q: "How does ROASify calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign." },
+            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ROASify works directly with Facebook Ads CSV exports." },
           ].map((item, i) => (
             <div
               key={i}
-              className="overflow-hidden rounded-xl border border-white/5 bg-slate-900/50 backdrop-blur-sm transition-colors hover:border-blue-500/20"
+              className="overflow-hidden rounded-xl border border-white/5 bg-slate-900/50 backdrop-blur-sm"
             >
               <button
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
