@@ -15,7 +15,7 @@ const fadeUp = {
 
 export function PricingFooter() {
   const handleBuyNow = () => {
-    // توجيه المستخدم لزر الشراء المباشر أو صفحة الدفع
+    // Redirect user to the direct purchase button or checkout page
     window.location.href = "/signup";
   };
 
