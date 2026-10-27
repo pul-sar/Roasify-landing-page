@@ -97,7 +97,7 @@ export function Hero() {
           </motion.p>
         </div>
 
-        {/* REAL PRODUCT PREVIEW MOKAMAL B 3 DYAL LES CAMPAGNES */}
+        {/* REAL PRODUCT PREVIEW MOKAMAL B 3 DYAL LES CAMPAGNES + JOMLA TAHT T-TABLEAU */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -110,8 +110,8 @@ export function Hero() {
             style={{ filter: "blur(100px)", top: "40px" }}
           />
 
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl p-5 sm:p-8">
+            <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3 -mx-5 -mt-5 sm:-mx-8 sm:-mt-8 mb-6">
               <div className="flex gap-2">
                 <span className="h-3 w-3 rounded-full bg-rose-400/80" />
                 <span className="h-3 w-3 rounded-full bg-amber-400/80" />
@@ -122,84 +122,91 @@ export function Hero() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
-              <div className="rounded-xl border border-white/5 bg-blue-500/5 p-4">
-                <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Net Profit</div>
-                <div className="mt-2 text-2xl font-bold text-white">$48,915</div>
-                <div className="mt-1 text-xs text-blue-300">+18.2% vs prev</div>
-              </div>
-              <div className="rounded-xl border border-white/5 bg-blue-500/5 p-4">
-                <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Break-even ROAS</div>
-                <div className="mt-2 text-2xl font-bold text-blue-300">2.14x</div>
-                <div className="mt-1 text-xs text-slate-400">Target: 3.00x</div>
-              </div>
-              <div className="rounded-xl border border-white/5 bg-blue-500/5 p-4">
-                <div className="text-xs font-medium uppercase tracking-wider text-slate-400">AI Verdict</div>
-                <div className="mt-2 inline-flex items-center gap-1 rounded-md bg-blue-500/15 px-2 py-0.5 text-sm font-semibold text-blue-300">
-                  <TrendingUp className="h-3 w-3" /> SCALE
+            <div className="grid grid-cols-1 gap-4 mb-8 md:grid-cols-3">
+              <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Net Profit</div>
+                <div className="mt-2 text-3xl font-extrabold text-white tracking-tight">$48,915</div>
+                <div className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                  ↑ +18.2% vs prev
                 </div>
-                <div className="mt-1 text-xs text-slate-400">Lookalike · Warm</div>
+              </div>
+              <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Break-even ROAS</div>
+                <div className="mt-2 text-3xl font-extrabold text-blue-400 tracking-tight">2.14x</div>
+                <div className="mt-1.5 text-xs text-slate-400 font-medium">Target: 3.00x</div>
+              </div>
+              <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">AI Verdict</div>
+                <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-3 py-1 text-sm font-bold text-emerald-300 border border-emerald-500/30">
+                  <TrendingUp className="h-4 w-4" /> SCALE
+                </div>
+                <div className="mt-1.5 text-xs text-slate-400 font-medium">Lookalike · Warm</div>
               </div>
             </div>
             
-            <div className="px-6 pb-6">
-              <div className="overflow-hidden rounded-xl border border-white/5 bg-slate-950/40">
-                <table className="w-full text-left text-sm">
-                  <thead className="bg-slate-900/60 text-xs uppercase tracking-wider text-slate-400 border-b border-white/5">
-                    <tr>
-                      <th className="px-5 py-3.5 font-semibold">Campaign</th>
-                      <th className="px-5 py-3.5 text-right font-semibold">Spend</th>
-                      <th className="px-5 py-3.5 text-right font-semibold">Revenue</th>
-                      <th className="px-5 py-3.5 text-right font-semibold">ROAS</th>
-                      <th className="px-5 py-3.5 text-right font-semibold">AI Verdict</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/5 text-slate-300">
-                    <tr className="hover:bg-white/[0.02] transition-colors">
-                      <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        Q4 Holiday Retargeting
-                      </td>
-                      <td className="px-5 py-4 text-right text-slate-400">$4,280</td>
-                      <td className="px-5 py-4 text-right text-slate-200 font-medium">$21,300</td>
-                      <td className="px-5 py-4 text-right font-bold text-emerald-400">4.98x</td>
-                      <td className="px-5 py-4 text-right">
-                        <span className="rounded-md bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 text-xs font-bold text-emerald-300">
-                          SCALE
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-white/[0.02] transition-colors">
-                      <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                        Cart Abandonment v3
-                      </td>
-                      <td className="px-5 py-4 text-right text-slate-400">$3,200</td>
-                      <td className="px-5 py-4 text-right text-slate-200 font-medium">$5,120</td>
-                      <td className="px-5 py-4 text-right font-bold text-amber-400">1.60x</td>
-                      <td className="px-5 py-4 text-right">
-                        <span className="rounded-md bg-amber-500/20 border border-amber-500/30 px-2.5 py-1 text-xs font-bold text-amber-300">
-                          OPTIMIZE
-                        </span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-white/[0.02] transition-colors">
-                      <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-rose-400"></span>
-                        Broad Audience Test
-                      </td>
-                      <td className="px-5 py-4 text-right text-slate-400">$2,100</td>
-                      <td className="px-5 py-4 text-right text-slate-200 font-medium">$1,820</td>
-                      <td className="px-5 py-4 text-right font-bold text-rose-400">0.86x</td>
-                      <td className="px-5 py-4 text-right">
-                        <span className="rounded-md bg-rose-500/20 border border-rose-500/30 px-2.5 py-1 text-xs font-bold text-rose-300">
-                          KILL
-                        </span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+            <div className="overflow-hidden rounded-xl border border-white/5 bg-slate-950/40">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-900/60 text-xs uppercase tracking-wider text-slate-400 border-b border-white/5">
+                  <tr>
+                    <th className="px-5 py-3.5 font-semibold">Campaign</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">Spend</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">Revenue</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">ROAS</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">AI Verdict</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5 text-slate-300">
+                  <tr className="hover:bg-white/[0.02] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                      Q4 Holiday Retargeting
+                    </td>
+                    <td className="px-5 py-4 text-right text-slate-400">$4,280</td>
+                    <td className="px-5 py-4 text-right text-slate-200 font-medium">$21,300</td>
+                    <td className="px-5 py-4 text-right font-bold text-emerald-400">4.98x</td>
+                    <td className="px-5 py-4 text-right">
+                      <span className="rounded-md bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 text-xs font-bold text-emerald-300">
+                        SCALE
+                      </span>
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-white/[0.02] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                      Cart Abandonment v3
+                    </td>
+                    <td className="px-5 py-4 text-right text-slate-400">$3,200</td>
+                    <td className="px-5 py-4 text-right text-slate-200 font-medium">$5,120</td>
+                    <td className="px-5 py-4 text-right font-bold text-amber-400">1.60x</td>
+                    <td className="px-5 py-4 text-right">
+                      <span className="rounded-md bg-amber-500/20 border border-amber-500/30 px-2.5 py-1 text-xs font-bold text-amber-300">
+                        OPTIMIZE
+                      </span>
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-white/[0.02] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-rose-400"></span>
+                      Broad Audience Test
+                    </td>
+                    <td className="px-5 py-4 text-right text-slate-400">$2,100</td>
+                    <td className="px-5 py-4 text-right text-slate-200 font-medium">$1,820</td>
+                    <td className="px-5 py-4 text-right font-bold text-rose-400">0.86x</td>
+                    <td className="px-5 py-4 text-right">
+                      <span className="rounded-md bg-rose-500/20 border border-rose-500/30 px-2.5 py-1 text-xs font-bold text-rose-300">
+                        KILL
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            {/* Jomla li bghiti taht t-tableau */}
+            <div className="mt-6 text-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-300 shadow-sm">
+                🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
+              </span>
             </div>
           </div>
         </motion.div>
