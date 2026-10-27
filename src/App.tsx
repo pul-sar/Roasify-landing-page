@@ -33,22 +33,15 @@ export default function App() {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  // 1. Sign In Page
   if (currentRoute === "/signin" || currentRoute === "/login") {
     return <SignIn />;
   }
-
-  // 2. Sign Up Page
   if (currentRoute === "/signup") {
     return <SignUp />;
   }
-
-  // 3. Reset Password Page
   if (currentRoute === "/reset-password") {
     return <ResetPassword />;
   }
-
-  // 4. Legal Pages
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
@@ -59,7 +52,6 @@ export default function App() {
     return <Refund />;
   }
 
-  // 5. Full Landing Page (مطابقة للصور 100% مع الحفاظ على كل الوظائف والأزرار)
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
       {/* Navbar */}
@@ -87,9 +79,9 @@ export default function App() {
           </Button>
           <Button 
             onClick={() => navigateTo("/signup")}
-            className="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-indigo-600/20 px-4 py-2"
+            className="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-indigo-600/20 px-4 py-2 flex items-center gap-1.5"
           >
-            <Sparkles className="w-3.5 h-3.5 mr-1.5" /> Start 7-Day Free Trial
+            <Sparkles className="w-3.5 h-3.5" /> Start 7-Day Free Trial
           </Button>
         </div>
       </nav>
@@ -115,7 +107,7 @@ export default function App() {
         </div>
         <p className="text-xs text-slate-500">7-day free trial · No credit card required · Cancel anytime</p>
 
-        {/* Dashboard Mockup Preview inside Hero */}
+        {/* Dashboard Mockup 1 (Hero Table) */}
         <div className="mt-12 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-indigo-950/50 text-left">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
             <div className="flex items-center gap-1.5">
@@ -185,12 +177,12 @@ export default function App() {
         </div>
       </section>
 
-      {/* Feature Highlights */}
+      {/* Feature Highlights & Creative Fatigue Section */}
       <section id="features" className="py-16 px-4 max-w-6xl mx-auto text-center">
         <h2 className="text-2xl sm:text-3xl font-black mb-3">Stop Scaling Losses. Start Scaling Net Profit with AI.</h2>
         <p className="text-sm text-slate-400 mb-12">Discover what makes ROASify the ultimate weapon for profitable media buying.</p>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left mb-12">
           <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-3">
             <div className="w-10 h-10 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-bold">$</div>
             <h3 className="text-base font-bold text-white">True Net Margin</h3>
@@ -209,6 +201,99 @@ export default function App() {
             <p className="text-xs text-slate-400 leading-relaxed">Spot underperforming ad sets draining your margin before they waste your weekly budget with automated AI detection.</p>
           </div>
         </div>
+
+        {/* AI Creative Fatigue Analysis Mockup Box (مطابق لـ Screenshot) */}
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl text-left mb-12">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+            <div className="flex items-center gap-1.5">
+              <div className="w-3 h-3 rounded-full bg-rose-500/80" />
+              <div className="w-3 h-3 rounded-full bg-amber-500/80" />
+              <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+            </div>
+            <span className="text-[10px] uppercase tracking-wider text-indigo-400 font-bold flex items-center gap-1">
+              <Sparkles className="w-3 h-3" /> AI Creative Fatigue Analysis
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="bg-slate-950/80 border border-slate-800 p-4 rounded-xl space-y-2">
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-slate-400">Ad #412 - Video A</span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950 text-rose-400 border border-rose-800">Fatigue</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 pt-2 text-[10px] text-slate-400 border-t border-slate-900">
+                <div><span>CPA</span><p className="text-white font-bold mt-0.5">$24.80</p></div>
+                <div><span>True ROAS</span><p className="text-white font-bold mt-0.5">0.9x</p></div>
+                <div><span>Fatigue Score</span><p className="text-rose-400 font-bold mt-0.5">High</p></div>
+              </div>
+            </div>
+
+            <div className="bg-slate-950/80 border border-slate-800 p-4 rounded-xl space-y-2">
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-slate-400">Ad #418 - Static B</span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-950 text-amber-400 border border-amber-800">Optimize</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 pt-2 text-[10px] text-slate-400 border-t border-slate-900">
+                <div><span>CPA</span><p className="text-white font-bold mt-0.5">$18.50</p></div>
+                <div><span>True ROAS</span><p className="text-white font-bold mt-0.5">2.4x</p></div>
+                <div><span>Fatigue Score</span><p className="text-amber-400 font-bold mt-0.5">Medium</p></div>
+              </div>
+            </div>
+
+            <div className="bg-slate-950/80 border border-slate-800 p-4 rounded-xl space-y-2">
+              <div className="flex justify-between items-center text-xs">
+                <span className="text-slate-400">Ad #421 - Video C</span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-800">Healthy</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 pt-2 text-[10px] text-slate-400 border-t border-slate-900">
+                <div><span>CPA</span><p className="text-white font-bold mt-0.5">$12.10</p></div>
+                <div><span>True ROAS</span><p className="text-white font-bold mt-0.5">4.2x</p></div>
+                <div><span>Fatigue Score</span><p className="text-emerald-400 font-bold mt-0.5">Low</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* AI Budget Bleed Protection Mockup Box */}
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl text-left">
+          <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+            <div className="flex items-center gap-1.5">
+              <div className="w-3 h-3 rounded-full bg-rose-500/80" />
+              <div className="w-3 h-3 rounded-full bg-amber-500/80" />
+              <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+            </div>
+            <span className="text-[10px] uppercase tracking-wider text-indigo-400 font-bold flex items-center gap-1">
+              <Sparkles className="w-3 h-3" /> AI Predictive Protection
+            </span>
+          </div>
+
+          <h3 className="text-sm font-bold text-white mb-1">AI Budget Bleed Protection</h3>
+          <p className="text-xs text-slate-400 mb-4">Detect ad spend draining your net profit before it scales with AI intelligence.</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <div className="bg-rose-950/20 border border-rose-900/40 p-4 rounded-xl space-y-2">
+              <div className="flex items-center gap-2 text-rose-400 text-xs font-bold">
+                <ShieldAlert className="w-4 h-4" /> Campaign: Broad Prospecting
+              </div>
+              <p className="text-[11px] text-slate-300">Status: AI Budget Bleed Warning</p>
+              <p className="text-xs font-bold text-rose-400">$ Loss: -$1,420 Net Profit (COGS Exceeded)</p>
+            </div>
+
+            <div className="bg-amber-950/20 border border-amber-900/40 p-4 rounded-xl space-y-2">
+              <div className="flex items-center gap-2 text-amber-400 text-xs font-bold">
+                <TrendingUp className="w-4 h-4" /> Campaign: Retargeting v2
+              </div>
+              <p className="text-[11px] text-slate-300">Status: Margin Compression</p>
+              <p className="text-xs font-bold text-amber-400">⚠️ Warning: CPA approaching Break-even ROAS</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 border-t border-slate-800 text-xs text-slate-400">
+            <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-indigo-400" /> Instant AI detection of profit-draining campaigns</div>
+            <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-indigo-400" /> True COGS & MAAC threshold tracking</div>
+            <div className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 text-indigo-400" /> Stop burning ad spend on unviable creatives</div>
+          </div>
+        </div>
       </section>
 
       {/* 3 Steps Section */}
@@ -222,7 +307,8 @@ export default function App() {
             <p className="text-xs text-slate-400">Import your Facebook Ads export CSV instantly.</p>
             <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-2 mt-4">
               <div className="bg-indigo-600 text-white py-2 rounded text-center font-bold">Upload CSV</div>
-              <div className="text-[10px] text-slate-500">📁 facebook_ads_export_oct.csv</div>
+              <div className="text-[10px] text-slate-400 flex items-center justify-between bg-slate-950 p-2 rounded"><span>📁 facebook_ads_export_oct.csv</span><Check className="w-3 h-3 text-emerald-400" /></div>
+              <div className="text-[10px] text-slate-400 flex items-center justify-between bg-slate-950 p-2 rounded"><span>📁 campaign_data_q3.csv</span><Check className="w-3 h-3 text-emerald-400" /></div>
             </div>
           </div>
 
@@ -230,11 +316,12 @@ export default function App() {
             <div className="text-indigo-500 font-black text-xl">02</div>
             <h3 className="text-base font-bold text-white">AI Analysis</h3>
             <p className="text-xs text-slate-400">Our AI Profit Engine calculates true COGS, Net Margin, and campaign health.</p>
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-1.5 mt-4 font-mono">
+            <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-2 mt-4 font-mono">
               <p className="text-indigo-400 font-bold text-[11px]">AI Net Margin Calculated</p>
-              <div className="flex justify-between text-slate-400 text-[10px]"><span>Revenue</span><span>$21,300</span></div>
-              <div className="flex justify-between text-slate-400 text-[10px]"><span>- COGS</span><span>$8,520</span></div>
-              <div className="flex justify-between text-emerald-400 font-bold text-[10px]"><span>Net Profit</span><span>$8,500</span></div>
+              <div className="flex justify-between text-slate-400 text-[10px] border-b border-slate-800 pb-1"><span>Revenue</span><span>$21,300</span></div>
+              <div className="flex justify-between text-slate-400 text-[10px] border-b border-slate-800 pb-1"><span>- COGS</span><span>$8,520</span></div>
+              <div className="flex justify-between text-slate-400 text-[10px] border-b border-slate-800 pb-1"><span>- Ad Spend</span><span>$4,280</span></div>
+              <div className="flex justify-between text-emerald-400 font-bold text-[11px] pt-1"><span>Net Profit</span><span>$8,500</span></div>
             </div>
           </div>
 
@@ -242,7 +329,7 @@ export default function App() {
             <div className="text-indigo-500 font-black text-xl">03</div>
             <h3 className="text-base font-bold text-white">Automated Verdicts</h3>
             <p className="text-xs text-slate-400">Get instant AI verdicts: SCALE, OPTIMIZE, or KILL.</p>
-            <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-2 mt-4">
+            <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-2.5 mt-4">
               <div className="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800">
                 <span className="text-[11px] text-slate-300">Q4 Retargeting</span>
                 <span className="px-1.5 py-0.5 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded font-bold text-[9px]">SCALE</span>
@@ -250,6 +337,10 @@ export default function App() {
               <div className="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800">
                 <span className="text-[11px] text-slate-300">Cart Abandonment</span>
                 <span className="px-1.5 py-0.5 bg-amber-950 text-amber-400 border border-amber-800 rounded font-bold text-[9px]">OPTIMIZE</span>
+              </div>
+              <div className="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800">
+                <span className="text-[11px] text-slate-300">Broad Audience</span>
+                <span className="px-1.5 py-0.5 bg-rose-950 text-rose-400 border border-rose-800 rounded font-bold text-[9px]">KILL</span>
               </div>
             </div>
           </div>
@@ -304,12 +395,15 @@ export default function App() {
               <div className="flex text-amber-400"><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /></div>
               <p className="text-xs text-slate-300 italic">"Managing $1M+ ad spend across 12 clients was spreadsheet hell. ROASify's AI Net Margin dashboard gave our agency exact COGS clarity and automated verdicts to scale profitably."</p>
             </div>
-            <div className="flex items-center gap-3 pt-4 border-t border-slate-800">
-              <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center font-bold text-white text-xs justify-center">MV</div>
-              <div>
-                <p className="text-xs font-bold text-white">Marcus Vance</p>
-                <p className="text-[10px] text-slate-400">Lead Media Buyer at ScaleFlow Agency</p>
+            <div className="flex items-center justify-between pt-4 border-t border-slate-800">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center font-bold text-white text-xs justify-center">MV</div>
+                <div>
+                  <p className="text-xs font-bold text-white">Marcus Vance</p>
+                  <p className="text-[10px] text-slate-400">Lead Media Buyer at ScaleFlow Agency</p>
+                </div>
               </div>
+              <span className="text-[10px] text-slate-500">Posted 5 days ago</span>
             </div>
           </div>
 
@@ -318,12 +412,15 @@ export default function App() {
               <div className="flex text-amber-400"><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /></div>
               <p className="text-xs text-slate-300 italic">"The AI Budget Bleed Protection caught a fatigued creative on Facebook Ads and saved us $3,800 in wasted spend over a single weekend. Essential AI tool."</p>
             </div>
-            <div className="flex items-center gap-3 pt-4 border-t border-slate-800">
-              <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center font-bold text-white text-xs justify-center">JM</div>
-              <div>
-                <p className="text-xs font-bold text-white">Jessica Miller</p>
-                <p className="text-[10px] text-slate-400">Founder · Lumina Store</p>
+            <div className="flex items-center justify-between pt-4 border-t border-slate-800">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center font-bold text-white text-xs justify-center">JM</div>
+                <div>
+                  <p className="text-xs font-bold text-white">Jessica Miller</p>
+                  <p className="text-[10px] text-slate-400">Founder · Lumina Store</p>
+                </div>
               </div>
+              <span className="text-[10px] text-slate-500">Posted 2 weeks ago</span>
             </div>
           </div>
 
@@ -332,12 +429,15 @@ export default function App() {
               <div className="flex text-amber-400"><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /></div>
               <p className="text-xs text-slate-300 italic">"Finally, an AI-powered app that bypasses surface-level Meta ROAS and gives clear Scale/Kill verdicts based on true bottom-line profit. Setup took less than 2 minutes."</p>
             </div>
-            <div className="flex items-center gap-3 pt-4 border-t border-slate-800">
-              <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center font-bold text-white text-xs justify-center">DS</div>
-              <div>
-                <p className="text-xs font-bold text-white">David Sterling</p>
-                <p className="text-[10px] text-slate-400">Growth Lead · Vanguard Media</p>
+            <div className="flex items-center justify-between pt-4 border-t border-slate-800">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center font-bold text-white text-xs justify-center">DS</div>
+                <div>
+                  <p className="text-xs font-bold text-white">David Sterling</p>
+                  <p className="text-[10px] text-slate-400">Growth Lead · Vanguard Media</p>
+                </div>
               </div>
+              <span className="text-[10px] text-slate-500">Posted 1 month ago</span>
             </div>
           </div>
         </div>
