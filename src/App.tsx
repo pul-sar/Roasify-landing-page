@@ -86,7 +86,7 @@ export default function App() {
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {/* 1. Hero Section + Dashboard Table */}
       <section className="relative pt-20 pb-16 px-4 text-center max-w-5xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950/60 border border-indigo-800/60 text-indigo-300 text-xs font-semibold mb-6">
           <Sparkles className="w-3.5 h-3.5" /> AI-POWERED FACEBOOK ADS AUDIT & PROFIT INTELLIGENCE
@@ -107,7 +107,7 @@ export default function App() {
         </div>
         <p className="text-xs text-slate-500">7-day free trial · No credit card required · Cancel anytime</p>
 
-        {/* Dashboard Mockup 1 (Hero Table) */}
+        {/* Dashboard Mockup Table */}
         <div className="mt-12 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-indigo-950/50 text-left">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
             <div className="flex items-center gap-1.5">
@@ -177,8 +177,8 @@ export default function App() {
         </div>
       </section>
 
-      {/* Feature Highlights & Creative Fatigue Section */}
-      <section id="features" className="py-16 px-4 max-w-6xl mx-auto text-center">
+      {/* 2. Features Section (Stop Scaling Losses...) */}
+      <section id="features" className="py-16 px-4 max-w-6xl mx-auto text-center border-t border-slate-900">
         <h2 className="text-2xl sm:text-3xl font-black mb-3">Stop Scaling Losses. Start Scaling Net Profit with AI.</h2>
         <p className="text-sm text-slate-400 mb-12">Discover what makes ROASify the ultimate weapon for profitable media buying.</p>
         
@@ -202,8 +202,8 @@ export default function App() {
           </div>
         </div>
 
-        {/* AI Creative Fatigue Analysis Mockup Box (مطابق لـ Screenshot) */}
-        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl text-left mb-12">
+        {/* AI Creative Fatigue Analysis */}
+        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl text-left mb-8">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
             <div className="flex items-center gap-1.5">
               <div className="w-3 h-3 rounded-full bg-rose-500/80" />
@@ -254,7 +254,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* AI Budget Bleed Protection Mockup Box */}
+        {/* AI Budget Bleed Protection */}
         <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl text-left">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
             <div className="flex items-center gap-1.5">
