@@ -15,7 +15,6 @@ const fadeUp = {
 
 export function PricingFooter() {
   const handleBuyNow = () => {
-    // Redirect user to the direct purchase button or checkout page
     window.location.href = "/signup";
   };
 
@@ -41,7 +40,6 @@ export function PricingFooter() {
           className="mx-auto mt-12 max-w-md"
         >
           <div className="relative overflow-hidden rounded-2xl border border-blue-500/30 bg-slate-900/60 p-8 text-center shadow-2xl shadow-blue-500/10 backdrop-blur-xl">
-            {/* Glow */}
             <div
               className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-blue-500/10"
               style={{ filter: "blur(60px)" }}
@@ -167,7 +165,6 @@ export function PricingFooter() {
           viewport={{ once: true }}
           className="relative overflow-hidden rounded-3xl border border-blue-500/20 bg-slate-900/60 px-6 py-20 text-center shadow-2xl backdrop-blur-xl"
         >
-          {/* Glow */}
           <div
             className="pointer-events-none absolute inset-0 bg-blue-600/10"
             style={{ filter: "blur(100px)" }}
