@@ -7,16 +7,11 @@ import { ResetPassword } from "@/components/ResetPassword";
 import { Privacy } from "@/components/Privacy";
 import { Terms } from "@/components/Terms";
 import { Refund } from "@/components/Refund";
-import { Check, ChevronDown, ArrowRight, Star, Lock, Sparkles } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
     typeof window !== "undefined" ? window.location.pathname : "/"
   );
-  const [openFaq, setOpenFaq] = useState<number | null>(3);
-  const [isAnnual, setIsAnnual] = useState(false);
 
   useEffect(() => {
     const handlePopState = () => setCurrentRoute(window.location.pathname);
@@ -27,10 +22,6 @@ export default function App() {
   const navigateTo = (path: string) => {
     window.history.pushState({}, "", path);
     setCurrentRoute(path);
-  };
-
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
   };
 
   // 1. Sign In Page
@@ -48,7 +39,7 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages
+  // 4. Legal Pages (مسارات الصفحات القانونية داخل اللاندينج باج)
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
@@ -59,7 +50,7 @@ export default function App() {
     return <Refund />;
   }
 
-  // 5. Landing Page (مع الاحتفاظ بـ Navbar و Hero وإضافة جميع الأقسام والـ Buy Now)
+  // 5. Landing Page
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
@@ -78,300 +69,6 @@ export default function App() {
       
       <main className="relative z-10">
         <Hero />
-
-        {/* --- الأقسام الإضافية المتكاملة مع زر Buy Now و Testimonials و FAQs --- */}
-        
-        {/* Feature Highlights */}
-        <section id="features" className="py-16 px-4 max-w-6xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-black mb-3">Stop Scaling Losses. Start Scaling Net Profit with AI.</h2>
-          <p className="text-sm text-slate-400 mb-12">Discover what makes ROASify the ultimate weapon for profitable media buying.</p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <Card className="bg-slate-900/60 border-slate-800 rounded-2xl p-2">
-              <CardContent className="space-y-3 pt-4">
-                <div className="w-10 h-10 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-bold">$</div>
-                <h3 className="text-base font-bold text-white">True Net Margin</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">Calculate your actual bottom-line profit by factoring in product COGS, shipping, and ad spend using intelligent algorithms.</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-900/60 border-slate-800 rounded-2xl p-2">
-              <CardContent className="space-y-3 pt-4">
-                <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 font-bold">🎯</div>
-                <h3 className="text-base font-bold text-white">Break-even & MAAC Targets</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">Set automatic AI targets for Break-even ROAS and Maximum Allowable Acquisition Cost without manual math.</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-slate-900/60 border-slate-800 rounded-2xl p-2">
-              <CardContent className="space-y-3 pt-4">
-                <div className="w-10 h-10 rounded-xl bg-rose-600/20 border border-rose-500/30 flex items-center justify-center text-rose-400 font-bold">🛡️</div>
-                <h3 className="text-base font-bold text-white">AI Budget Bleed Protection</h3>
-                <p className="text-xs text-slate-400 leading-relaxed">Spot underperforming ad sets draining your margin before they waste your weekly budget with automated AI detection.</p>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
-
-        {/* 3 Steps Section */}
-        <section className="py-16 px-4 max-w-5xl mx-auto text-center border-t border-slate-900">
-          <h2 className="text-2xl sm:text-3xl font-black mb-12">Three steps to complete financial clarity with AI.</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-            <div className="space-y-3">
-              <div className="text-indigo-500 font-black text-xl">01</div>
-              <h3 className="text-base font-bold text-white">Upload Your Data</h3>
-              <p className="text-xs text-slate-400">Import your Facebook Ads export CSV instantly.</p>
-              <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-2 mt-4">
-                <div className="bg-indigo-600 text-white py-2 rounded text-center font-bold">Upload CSV</div>
-                <div className="text-[10px] text-slate-500">📁 facebook_ads_export_oct.csv</div>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-indigo-500 font-black text-xl">02</div>
-              <h3 className="text-base font-bold text-white">AI Analysis</h3>
-              <p className="text-xs text-slate-400">Our AI Profit Engine calculates true COGS, Net Margin, and campaign health.</p>
-              <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-1.5 mt-4 font-mono">
-                <p className="text-indigo-400 font-bold text-[11px]">AI Net Margin Calculated</p>
-                <div className="flex justify-between text-slate-400 text-[10px]"><span>Revenue</span><span>$21,300</span></div>
-                <div className="flex justify-between text-slate-400 text-[10px]"><span>- COGS</span><span>$8,520</span></div>
-                <div className="flex justify-between text-emerald-400 font-bold text-[10px]"><span>Net Profit</span><span>$8,500</span></div>
-              </div>
-            </div>
-
-            <div className="space-y-3">
-              <div className="text-indigo-500 font-black text-xl">03</div>
-              <h3 className="text-base font-bold text-white">Automated Verdicts</h3>
-              <p className="text-xs text-slate-400">Get instant AI verdicts: SCALE, OPTIMIZE, or KILL.</p>
-              <div className="bg-slate-900 border border-slate-800 p-4 rounded-xl text-xs space-y-2 mt-4">
-                <div className="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800">
-                  <span className="text-[11px] text-slate-300">Q4 Retargeting</span>
-                  <span className="px-1.5 py-0.5 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded font-bold text-[9px]">SCALE</span>
-                </div>
-                <div className="flex justify-between items-center bg-slate-950 p-2 rounded border border-slate-800">
-                  <span className="text-[11px] text-slate-300">Cart Abandonment</span>
-                  <span className="px-1.5 py-0.5 bg-amber-950 text-amber-400 border border-amber-800 rounded font-bold text-[9px]">OPTIMIZE</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* AI-Driven Financial Verdicts */}
-        <section className="py-16 px-4 max-w-6xl mx-auto text-center border-t border-slate-900">
-          <h2 className="text-2xl sm:text-3xl font-black mb-12">AI-Driven Financial Verdicts For Every Campaign.</h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="bg-slate-900/40 border border-indigo-900/40 rounded-2xl p-6 space-y-4">
-              <div className="text-indigo-400 font-bold text-sm">🚀 SCALE</div>
-              <p className="text-xs text-slate-400">For campaigns that are profitable and exceed your financial target.</p>
-              <ul className="space-y-2 text-xs text-slate-300">
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald-400" /> Net Margin &gt; 20%</li>
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald-400" /> True ROAS &gt; Break-even ROAS</li>
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-emerald-400" /> Positive Profit per Order</li>
-              </ul>
-            </div>
-
-            <div className="bg-slate-900/40 border border-amber-900/40 rounded-2xl p-6 space-y-4">
-              <div className="text-amber-400 font-bold text-sm">⚖️ OPTIMIZE</div>
-              <p className="text-xs text-slate-400">For campaigns that show potential but operate on thin margins.</p>
-              <ul className="space-y-2 text-xs text-slate-300">
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-amber-400" /> Break-even Zone</li>
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-amber-400" /> High Volume / Thin Margins</li>
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-amber-400" /> COGS Efficiency Warning</li>
-              </ul>
-            </div>
-
-            <div className="bg-slate-900/40 border border-rose-900/40 rounded-2xl p-6 space-y-4">
-              <div className="text-rose-400 font-bold text-sm">❌ KILL</div>
-              <p className="text-xs text-slate-400">For campaigns destroying net profit after accounting for COGS.</p>
-              <ul className="space-y-2 text-xs text-slate-300">
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-rose-400" /> Negative Net Profit</li>
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-rose-400" /> Ad Spend &gt; MAAC</li>
-                <li className="flex items-center gap-2"><Check className="w-3.5 h-3.5 text-rose-400" /> Unsustainable ROAS</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonials */}
-        <section className="py-16 px-4 max-w-6xl mx-auto text-center border-t border-slate-900">
-          <h2 className="text-2xl sm:text-3xl font-black mb-3">Loved by performance marketers worldwide.</h2>
-          <p className="text-sm text-slate-400 mb-12">See how agencies and e-commerce founders are scaling Facebook Ads profitably with ROASify AI.</p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-4 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="flex text-amber-400"><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /></div>
-                <p className="text-xs text-slate-300 italic">"Managing $1M+ ad spend across 12 clients was spreadsheet hell. ROASify's AI Net Margin dashboard gave our agency exact COGS clarity and automated verdicts to scale profitably."</p>
-              </div>
-              <div className="flex items-center gap-3 pt-4 border-t border-slate-800">
-                <div className="w-8 h-8 rounded-full bg-indigo-600 flex items-center font-bold text-white text-xs justify-center">MV</div>
-                <div>
-                  <p className="text-xs font-bold text-white">Marcus Vance</p>
-                  <p className="text-[10px] text-slate-400">Lead Media Buyer at ScaleFlow Agency</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-4 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="flex text-amber-400"><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /></div>
-                <p className="text-xs text-slate-300 italic">"The AI Budget Bleed Protection caught a fatigued creative on Facebook Ads and saved us $3,800 in wasted spend over a single weekend. Essential AI tool."</p>
-              </div>
-              <div className="flex items-center gap-3 pt-4 border-t border-slate-800">
-                <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center font-bold text-white text-xs justify-center">JM</div>
-                <div>
-                  <p className="text-xs font-bold text-white">Jessica Miller</p>
-                  <p className="text-[10px] text-slate-400">Founder · Lumina Store</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl space-y-4 flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="flex text-amber-400"><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /><Star className="w-4 h-4 fill-current" /></div>
-                <p className="text-xs text-slate-300 italic">"Finally, an AI-powered app that bypasses surface-level Meta ROAS and gives clear Scale/Kill verdicts based on true bottom-line profit. Setup took less than 2 minutes."</p>
-              </div>
-              <div className="flex items-center gap-3 pt-4 border-t border-slate-800">
-                <div className="w-8 h-8 rounded-full bg-purple-600 flex items-center font-bold text-white text-xs justify-center">DS</div>
-                <div>
-                  <p className="text-xs font-bold text-white">David Sterling</p>
-                  <p className="text-[10px] text-slate-400">Growth Lead · Vanguard Media</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Pricing Section (with Buy Now) */}
-        <section id="pricing" className="py-16 px-4 max-w-4xl mx-auto text-center border-t border-slate-900">
-          <h2 className="text-3xl font-black mb-4">One Plan. Unlimited Scale.</h2>
-          <div className="flex items-center justify-center gap-3 mb-8 text-xs font-semibold">
-            <span className={!isAnnual ? "text-white" : "text-slate-400"}>Monthly</span>
-            <button 
-              onClick={() => setIsAnnual(!isAnnual)}
-              className="w-10 h-6 bg-indigo-600 rounded-full p-1 transition-colors relative"
-            >
-              <div className={`w-4 h-4 bg-white rounded-full transition-transform ${isAnnual ? 'translate-x-4' : 'translate-x-0'}`} />
-            </button>
-            <span className={isAnnual ? "text-white" : "text-slate-400"}>Annual <span className="text-indigo-400 text-[10px]">Save 20%</span></span>
-          </div>
-
-          <div className="bg-slate-900/80 border border-indigo-500/30 rounded-2xl p-8 max-w-md mx-auto text-left shadow-2xl relative">
-            <div className="mb-6">
-              <h3 className="text-lg font-bold text-white">ROASify Pro</h3>
-              <div className="flex items-baseline gap-1 mt-2">
-                <span className="text-4xl font-black text-white">${isAnnual ? '79' : '99'}</span>
-                <span className="text-slate-400 text-xs">/ month</span>
-              </div>
-              <p className="text-[11px] text-slate-500 mt-1">{isAnnual ? 'Billed annually' : 'Billed monthly'}</p>
-            </div>
-
-            <ul className="space-y-3 mb-8 text-xs text-slate-300">
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-indigo-400" /> Unlimited Facebook Ad Accounts & Client Stores</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-indigo-400" /> Unlimited CSV Data Exports</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-indigo-400" /> True Net Margin & Product COGS Analysis</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-indigo-400" /> AI-Powered Automated Scale, Optimize, & Kill Verdicts</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-indigo-400" /> Real-Time AI Budget Bleed Protection & Alerts</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-indigo-400" /> Custom Break-even ROAS & MAAC Thresholds</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-indigo-400" /> AI Creative Fatigue Tracker</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-indigo-400" /> Priority Email & Chat Support</li>
-            </ul>
-
-            <Button 
-              onClick={() => navigateTo("/signup")}
-              className="w-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold py-3 rounded-xl shadow-lg"
-            >
-              Buy Now / Start 7-Day Free Trial
-            </Button>
-            <p className="text-[10px] text-center text-slate-500 mt-3 flex items-center justify-center gap-1">
-              <Lock className="w-3 h-3" /> Secure checkout powered by Lemon Squeezy
-            </p>
-          </div>
-        </section>
-
-        {/* FAQ Section */}
-        <section id="faq" className="py-16 px-4 max-w-3xl mx-auto border-t border-slate-900">
-          <h2 className="text-2xl sm:text-3xl font-black text-center mb-10">Frequently asked questions</h2>
-
-          <div className="space-y-3">
-            {[
-              { q: "How does ROASify calculate true net margin?", a: "ROASify combines your manual or imported COGS, shipping expenses, and transaction fees directly against your Facebook Ads revenue to reveal true bottom-line profitability." },
-              { q: "Do I need to connect Facebook API or grant account access?", a: "No direct API credentials are required. You simply copy and paste your CSV export from Facebook Ads Manager securely within your browser." },
-              { q: "How does Budget Bleed Protection work?", a: "Our AI algorithm continuously scans your active campaigns for underperforming ad sets or negative net profit margins, alerting you before budget is wasted." },
-              { q: "Can I use ROASify for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your single subscription." }
-            ].map((item, idx) => (
-              <div key={idx} className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
-                <button 
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-4 text-left font-bold text-xs sm:text-sm flex justify-between items-center text-white"
-                >
-                  {item.q}
-                  <ChevronDown className={`w-4 h-4 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`} />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-4 pb-4 text-xs text-slate-400 leading-relaxed">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          <p className="text-center text-xs text-slate-500 mt-6">
-            Have a specific question? Contact our priority support at <a href="mailto:support@roasify.com" className="text-indigo-400 underline">support@roasify.com</a>
-          </p>
-        </section>
-
-        {/* Final CTA Box */}
-        <section className="py-16 px-4 max-w-4xl mx-auto text-center">
-          <div className="bg-gradient-to-b from-indigo-950/80 to-slate-900 border border-indigo-800/50 rounded-2xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
-            <h2 className="text-2xl sm:text-3xl font-black text-white mb-3">Ready to see your true AI profitability?</h2>
-            <p className="text-xs sm:text-sm text-slate-400 mb-6">Join media buyers and agencies who stopped guessing and started scaling with AI precision.</p>
-            <Button 
-              onClick={() => navigateTo("/signup")}
-              className="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold px-8 py-3 rounded-xl shadow-lg"
-            >
-              Start 7-Day Free Trial <ArrowRight className="w-4 h-4 ml-1" />
-            </Button>
-            <p className="text-[10px] text-slate-500 mt-4">7-day free trial · No credit card required · Cancel anytime</p>
-          </div>
-        </section>
-
-        {/* Footer */}
-        <footer className="border-t border-slate-900 py-12 px-4 max-w-7xl mx-auto text-xs text-slate-500 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-indigo-400" />
-              <span className="font-black text-white text-sm">ROASify</span>
-            </div>
-            <p>AI-powered Facebook Ads profitability analysis for performance marketers and agencies.</p>
-          </div>
-          
-          <div className="flex gap-12 text-left">
-            <div>
-              <p className="font-bold text-white mb-2">Product</p>
-              <ul className="space-y-1.5">
-                <li><a href="#features" className="hover:text-white">Features</a></li>
-                <li><a href="#pricing" className="hover:text-white">Pricing</a></li>
-                <li><a href="#faq" className="hover:text-white">FAQ</a></li>
-                <li><button onClick={() => navigateTo("/signup")} className="hover:text-white text-left">Support</button></li>
-              </ul>
-            </div>
-            <div>
-              <p className="font-bold text-white mb-2">Legal</p>
-              <ul className="space-y-1.5">
-                <li><button onClick={() => navigateTo("/terms")} className="hover:text-white text-left">Terms of Service</button></li>
-                <li><button onClick={() => navigateTo("/privacy")} className="hover:text-white text-left">Privacy Policy</button></li>
-                <li><button onClick={() => navigateTo("/refund")} className="hover:text-white text-left">Refund Policy</button></li>
-              </ul>
-            </div>
-          </div>
-        </footer>
-        <div className="text-center pb-8 text-[10px] text-slate-600">
-          © 2026 ROASify. All rights reserved. Payments securely processed by Lemon Squeezy.
-        </div>
       </main>
     </div>
   );
