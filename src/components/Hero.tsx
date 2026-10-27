@@ -38,7 +38,7 @@ export function Hero() {
   return (
     <>
       {/* HERO SECTION */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-20 pb-12 lg:px-8 lg:pt-28">
+      <section className="relative mx-auto max-w-7xl px-6 pt-20 pb-24 lg:px-8 lg:pt-28">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
@@ -96,20 +96,20 @@ export function Hero() {
           </motion.p>
         </div>
 
-        {/* DASHBOARD PREVIEW (الجدول والبطاقات الجديدة التي طلبتها) */}
+        {/* DASHBOARD PREVIEW (Tableau avec les mêmes couleurs, l'éclairage et un espace confortable en bas) */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate="visible"
           transition={{ delay: 0.5 }}
-          className="relative mx-auto mt-20 max-w-5xl"
+          className="relative mx-auto mt-20 max-w-5xl mb-20"
         >
           <div
             className="pointer-events-none absolute inset-0 mx-auto h-64 max-w-3xl rounded-full bg-blue-600/20"
             style={{ filter: "blur(100px)", top: "40px" }}
           />
 
-          <div className="mt-12 bg-slate-900/90 border border-slate-800/80 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-indigo-950/60 text-left relative overflow-hidden backdrop-blur-md">
+          <div className="relative bg-slate-900/90 border border-slate-800/80 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-indigo-950/80 text-left overflow-hidden backdrop-blur-md">
             <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent" />
             
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800/80">
@@ -124,17 +124,17 @@ export function Hero() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-              <div className="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl">
+              <div className="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl shadow-inner">
                 <p className="text-[10px] uppercase font-bold text-slate-500">Net Profit</p>
                 <p className="text-xl font-black text-emerald-400 mt-1">$48,915</p>
                 <p className="text-[10px] text-slate-500 mt-0.5">+18.2% vs prev</p>
               </div>
-              <div className="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl">
+              <div className="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl shadow-inner">
                 <p className="text-[10px] uppercase font-bold text-slate-500">Break-Even ROAS</p>
                 <p className="text-xl font-black text-white mt-1">2.14x</p>
                 <p className="text-[10px] text-slate-500 mt-0.5">Target: 3.00x</p>
               </div>
-              <div className="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl">
+              <div className="bg-slate-950/70 border border-slate-800/80 p-4 rounded-xl shadow-inner">
                 <p className="text-[10px] uppercase font-bold text-slate-500">AI Verdict</p>
                 <div className="mt-1 inline-flex items-center gap-1 bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 px-2 py-0.5 rounded text-xs font-bold">
                   <span>✨</span> SCALE
@@ -189,7 +189,7 @@ export function Hero() {
         </motion.div>
       </section>
 
-      {/* PROBLEM SECTION */}
+      {/* PROBLEM SECTION (Avec un espacement adéquat "mt-16" pour éviter l'effet zénith/mzayra) */}
       <section id="features" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
