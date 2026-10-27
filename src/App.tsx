@@ -9,44 +9,14 @@ import { Terms } from "@/components/Terms";
 import { Refund } from "@/components/Refund";
 
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState(() => {
-    if (typeof window === "undefined") return "/";
-    
-    const urlParams = new URLSearchParams(window.location.search);
-    const hash = window.location.hash;
-
-    // Comprehensive check to detect if the URL is coming from a Supabase recovery link
-    if (
-      hash.includes("type=recovery") || 
-      hash.includes("access_token") || 
-      urlParams.has("code") || 
-      urlParams.has("type")
-    ) {
-      return "/reset-password";
-    }
-    
-    return window.location.pathname;
-  });
+  const [currentRoute, setCurrentRoute] = useState(
+    typeof window !== "undefined" ? window.location.pathname : "/"
+  );
 
   useEffect(() => {
-    const checkAndRedirect = () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const hash = window.location.hash;
-
-      if (
-        hash.includes("type=recovery") || 
-        hash.includes("access_token") || 
-        urlParams.has("code") || 
-        urlParams.has("type")
-      ) {
-        setCurrentRoute("/reset-password");
-      } else {
-        setCurrentRoute(window.location.pathname);
-      }
-    };
-
-    window.addEventListener("popstate", checkAndRedirect);
-    return () => window.removeEventListener("popstate", checkAndRedirect);
+    const handlePopState = () => setCurrentRoute(window.location.pathname);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   const navigateTo = (path: string) => {
@@ -69,7 +39,7 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages
+  // 4. Legal Pages (مسارات الصفحات القانونية داخل اللاندينج باج)
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
