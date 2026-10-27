@@ -12,9 +12,16 @@ export default function App() {
   const [currentRoute, setCurrentRoute] = useState(() => {
     if (typeof window === "undefined") return "/";
     
-    // التحقق مما إذا كان الرابط قادماً من إشعار استعادة كلمة المرور (Supabase Recovery Hash)
+    const urlParams = new URLSearchParams(window.location.search);
     const hash = window.location.hash;
-    if (hash.includes("type=recovery") || hash.includes("access_token")) {
+
+    // فحص شامل واش الـ URL جاي من إيميل الاسترجاع (سواء في الـ Hash أو الـ Query Params)
+    if (
+      hash.includes("type=recovery") || 
+      hash.includes("access_token") || 
+      urlParams.has("code") || 
+      urlParams.has("type")
+    ) {
       return "/reset-password";
     }
     
@@ -22,17 +29,24 @@ export default function App() {
   });
 
   useEffect(() => {
-    const handlePopState = () => {
+    const checkAndRedirect = () => {
+      const urlParams = new URLSearchParams(window.location.search);
       const hash = window.location.hash;
-      if (hash.includes("type=recovery") || hash.includes("access_token")) {
+
+      if (
+        hash.includes("type=recovery") || 
+        hash.includes("access_token") || 
+        urlParams.has("code") || 
+        urlParams.has("type")
+      ) {
         setCurrentRoute("/reset-password");
       } else {
         setCurrentRoute(window.location.pathname);
       }
     };
 
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
+    window.addEventListener("popstate", checkAndRedirect);
+    return () => window.removeEventListener("popstate", checkAndRedirect);
   }, []);
 
   const navigateTo = (path: string) => {
@@ -55,7 +69,7 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages (مسارات الصفحات القانونية داخل اللاندينج باج)
+  // 4. Legal Pages
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
