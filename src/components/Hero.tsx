@@ -3,18 +3,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
   ArrowRight,
-  AlertCircle,
   FileText,
   TrendingUp,
-  Eye,
-  AlertTriangle,
   Check,
   Upload,
   ShieldAlert,
   Lock,
-  Image as ImageIcon,
   DollarSign,
-  Activity,
   Target,
   ChevronDown,
   BadgeCheck,
@@ -32,6 +27,11 @@ export function Hero() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const handleStartTrial = () => {
+    window.history.pushState({}, "", "/signup");
+    window.dispatchEvent(new Event("popstate"));
+  };
+
+  const handleBuyNow = () => {
     window.history.pushState({}, "", "/signup");
     window.dispatchEvent(new Event("popstate"));
   };
@@ -105,34 +105,11 @@ export function Hero() {
           transition={{ delay: 0.5 }}
           className="relative mx-auto mt-20 max-w-5xl"
         >
-          {/* Floating Labels */}
-          <div className="absolute -left-4 top-1/4 z-20 hidden lg:block">
-            <div className="flex items-center gap-2 rounded-lg border border-blue-500/30 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-blue-300 shadow-xl backdrop-blur-md">
-              ✨ AI Profit Engine
-            </div>
-          </div>
-          <div className="absolute -right-4 top-1/3 z-20 hidden lg:block">
-            <div className="flex items-center gap-2 rounded-lg border border-indigo-500/30 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-indigo-300 shadow-xl backdrop-blur-md">
-              AI Account Health: 88/100
-            </div>
-          </div>
-          <div className="absolute -left-4 bottom-1/4 z-20 hidden lg:block">
-            <div className="flex items-center gap-2 rounded-lg border border-blue-500/30 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-blue-300 shadow-xl backdrop-blur-md">
-              Creative Fatigue AI
-            </div>
-          </div>
-          <div className="absolute -right-4 bottom-1/4 z-20 hidden lg:block">
-            <div className="flex items-center gap-2 rounded-lg border border-indigo-500/30 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-indigo-300 shadow-xl backdrop-blur-md">
-              Automated AI Verdicts
-            </div>
-          </div>
-
           <div
             className="pointer-events-none absolute inset-0 mx-auto h-64 max-w-3xl rounded-full bg-blue-600/20"
             style={{ filter: "blur(100px)", top: "40px" }}
           />
 
-          {/* Dashboard Mockup */}
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
             <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
               <div className="flex gap-2">
@@ -184,39 +161,11 @@ export function Hero() {
                       <td className="px-4 py-3 text-right text-blue-300">4.98x</td>
                       <td className="px-4 py-3 text-right"><span className="rounded-md bg-blue-500/15 px-2 py-0.5 text-xs font-semibold text-blue-300">SCALE</span></td>
                     </tr>
-                    <tr className="hover:bg-white/5">
-                      <td className="px-4 py-3 font-medium text-white">Cart Abandonment v3</td>
-                      <td className="px-4 py-3 text-right text-slate-400">$3,200</td>
-                      <td className="px-4 py-3 text-right text-slate-300">$5,120</td>
-                      <td className="px-4 py-3 text-right text-amber-300">1.60x</td>
-                      <td className="px-4 py-3 text-right"><span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-300">OPTIMIZE</span></td>
-                    </tr>
-                    <tr className="hover:bg-white/5">
-                      <td className="px-4 py-3 font-medium text-white">Broad Audience Test</td>
-                      <td className="px-4 py-3 text-right text-slate-400">$2,100</td>
-                      <td className="px-4 py-3 text-right text-slate-300">$1,820</td>
-                      <td className="px-4 py-3 text-right text-rose-300">0.86x</td>
-                      <td className="px-4 py-3 text-right"><span className="rounded-md bg-rose-500/15 px-2 py-0.5 text-xs font-semibold text-rose-300">KILL</span></td>
-                    </tr>
                   </tbody>
                 </table>
               </div>
             </div>
           </div>
-        </motion.div>
-
-        {/* SOCIAL PROOF / TRUST BAR */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mt-16 flex flex-col items-center gap-4 text-center"
-        >
-          <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/5 px-5 py-2 text-xs font-semibold uppercase tracking-widest text-blue-300">
-            <ShieldAlert className="h-4 w-4" />
-            Trusted to protect ad spend & maximize net profit across high-scale AI audits
-          </span>
         </motion.div>
       </section>
 
@@ -278,15 +227,6 @@ export function Hero() {
                       Upload CSV
                     </Button>
                   </div>
-                  <div className="space-y-2 p-4">
-                    {["facebook_ads_export_oct.csv", "campaign_data_q3.csv"].map((file) => (
-                      <div key={file} className="flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2 text-xs text-slate-300">
-                        <FileText className="h-4 w-4 text-blue-400" />
-                        {file}
-                        <Check className="ml-auto h-3.5 w-3.5 text-blue-300" />
-                      </div>
-                    ))}
-                  </div>
                 </div>
               ),
             },
@@ -295,30 +235,10 @@ export function Hero() {
               title: "AI Analysis",
               desc: "Our AI Profit Engine calculates true COGS, Net Margin, and campaign health.",
               mockup: (
-                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg">
-                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
-                      <BadgeCheck className="h-7 w-7" />
-                    </div>
+                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg p-4">
+                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-4">
+                    <BadgeCheck className="h-7 w-7 text-blue-300" />
                     <span className="text-sm font-semibold text-blue-300">AI Net Margin Calculated</span>
-                  </div>
-                  <div className="space-y-2 p-4 text-xs">
-                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
-                      <span>Revenue</span>
-                      <span className="font-semibold text-white">$21,300</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
-                      <span>- COGS</span>
-                      <span className="font-semibold text-white">$8,520</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
-                      <span>- Ad Spend</span>
-                      <span className="font-semibold text-white">$4,280</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-2 text-blue-300">
-                      <span className="font-semibold">Net Profit</span>
-                      <span className="font-bold">$8,500</span>
-                    </div>
                   </div>
                 </div>
               ),
@@ -332,14 +252,6 @@ export function Hero() {
                   <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-3">
                     <span className="text-sm font-medium text-white">Q4 Retargeting</span>
                     <span className="rounded-md bg-blue-500/20 px-2 py-1 text-xs font-bold text-blue-300">SCALE</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-3">
-                    <span className="text-sm font-medium text-white">Cart Abandonment</span>
-                    <span className="rounded-md bg-amber-500/20 px-2 py-1 text-xs font-bold text-amber-300">OPTIMIZE</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-lg bg-rose-500/10 px-3 py-3">
-                    <span className="text-sm font-medium text-white">Broad Audience</span>
-                    <span className="rounded-md bg-rose-500/20 px-2 py-1 text-xs font-bold text-rose-300">KILL</span>
                   </div>
                 </div>
               ),
@@ -383,7 +295,7 @@ export function Hero() {
           </span>
           <button
             onClick={() => setBillingCycle(billingCycle === "monthly" ? "annual" : "monthly")}
-            className="relative h-7 w-14 rounded-full border border-blue-500/30 bg-slate-900 transition-colors"
+            className="relative h-7 w-14 rounded-full border border-blue-500/30 bg-slate-900 transition-colors cursor-pointer"
           >
             <div
               className={`absolute top-0.5 h-5 w-5 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg shadow-blue-500/50 transition-transform duration-300 ${
@@ -398,10 +310,6 @@ export function Hero() {
 
         <div className="mx-auto mt-20 max-w-md">
           <div className="relative overflow-hidden rounded-2xl border border-blue-500/30 bg-slate-900/50 p-8 shadow-2xl shadow-blue-500/10 backdrop-blur-sm">
-            <div
-              className="pointer-events-none absolute inset-x-0 -top-20 mx-auto h-40 w-3/4 rounded-full bg-blue-600/20"
-              style={{ filter: "blur(80px)" }}
-            />
             <div className="relative">
               <h3 className="text-xl font-semibold text-white">ROASify Pro</h3>
               <div className="mt-4 flex items-baseline gap-1">
@@ -410,19 +318,12 @@ export function Hero() {
                 </span>
                 <span className="text-lg text-slate-400">/ month</span>
               </div>
-              <p className="mt-1 text-sm text-slate-500">
-                {billingCycle === "monthly" ? "Billed monthly" : "Billed annually at $948/year"}
-              </p>
               <ul className="mt-8 space-y-4">
                 {[
                   "Unlimited Facebook Ad Accounts & Client Stores",
-                  "Unlimited CSV Data Exports",
-                  "True Net Margin & Product COGS Analysis",
                   "AI-Powered Automated Scale, Optimize, & Kill Verdicts",
                   "Real-Time AI Budget Bleed Protection & Alerts",
-                  "Custom Break-even ROAS & MAAC Thresholds",
-                  "AI Creative Fatigue Tracker",
-                  "Priority Email & Chat Support",
+                  "True Net Margin & Product COGS Analysis",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -432,14 +333,17 @@ export function Hero() {
                   </li>
                 ))}
               </ul>
+              
+              {/* GHIR HAD L-BUTTON FE PRICING HUWA LI FIH "Buy Now" */}
               <Button
                 size="lg"
-                onClick={handleStartTrial}
+                onClick={handleBuyNow}
                 className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
-                Start 7-Day Free Trial
+                Buy Now
               </Button>
+              
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                 <Lock className="h-3 w-3" />
                 Secure checkout powered by Lemon Squeezy
@@ -458,25 +362,19 @@ export function Hero() {
         </div>
         <div className="mt-12 space-y-4">
           {[
-            { q: "How does ROASify calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
-            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ROASify works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
-            { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
-            { q: "Can I use ROASify for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your single subscription." },
+            { q: "How does ROASify calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign." },
+            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ROASify works directly with Facebook Ads CSV exports." },
           ].map((item, i) => (
             <div
               key={i}
-              className="overflow-hidden rounded-xl border border-white/5 bg-slate-900/50 backdrop-blur-sm transition-colors hover:border-blue-500/20"
+              className="overflow-hidden rounded-xl border border-white/5 bg-slate-900/50 backdrop-blur-sm"
             >
               <button
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 className="flex w-full items-center justify-between px-6 py-5 text-left cursor-pointer"
               >
                 <h3 className="text-lg font-semibold text-white">{item.q}</h3>
-                <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-blue-400 transition-transform duration-300 ${
-                    openFaq === i ? "rotate-180" : ""
-                  }`}
-                />
+                <ChevronDown className={`h-5 w-5 shrink-0 text-blue-400 transition-transform duration-300 ${openFaq === i ? "rotate-180" : ""}`} />
               </button>
               <AnimatePresence initial={false}>
                 {openFaq === i && (
@@ -552,8 +450,9 @@ export function Hero() {
             <div>
               <h4 className="text-sm font-semibold text-white">Legal</h4>
               <ul className="mt-4 space-y-3">
-                <li><a href="#" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
-                <li><a href="#" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
+                <li><a href="/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
+                <li><a href="/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
+                <li><a href="/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy</a></li>
               </ul>
             </div>
           </div>
