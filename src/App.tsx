@@ -1,55 +1,37 @@
-import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { SignIn } from "@/components/SignIn";
-import { SignUp } from "@/components/SignUp";
+import { ClerkProvider } from "@clerk/clerk-react";
+
+const PUBLISHABLE_KEY = "pk_live_Y2xlcmsucm9hc2lmeS1pby52ZXJjZWwuYXBwJA";
+const APP_URL = "https://roasify-pulse.vercel.app/";
 
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState(
-    typeof window !== "undefined" ? window.location.pathname : "/"
-  );
-
-  useEffect(() => {
-    const handlePopState = () => setCurrentRoute(window.location.pathname);
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
-  const navigateTo = (path: string) => {
-    window.history.pushState({}, "", path);
-    setCurrentRoute(path);
-  };
-
-  // 1. Sign In Page (L-component l-aṣli dyalk b l-English)
-  if (currentRoute === "/signin" || currentRoute === "/login") {
-    return <SignIn />;
-  }
-
-  // 2. Sign Up Page (L-component l-aṣli dyalk b l-English)
-  if (currentRoute === "/signup") {
-    return <SignUp />;
-  }
-
-  // 3. Landing Page
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
-      <div
-        className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-blue-600/20"
-        style={{ filter: "blur(120px)" }}
-      />
-      <div
-        className="pointer-events-none absolute -bottom-40 right-1/4 h-96 w-96 rounded-full bg-indigo-600/20"
-        style={{ filter: "blur(120px)" }}
-      />
+    <ClerkProvider 
+      publishableKey={PUBLISHABLE_KEY} 
+      signInForceRedirectUrl={APP_URL}
+      signUpForceRedirectUrl={APP_URL}
+      afterSignOutUrl="/"
+    >
+      <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
+        {/* Background Glows */}
+        <div
+          className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-blue-600/20"
+          style={{ filter: "blur(120px)" }}
+        />
+        <div
+          className="pointer-events-none absolute -bottom-40 right-1/4 h-96 w-96 rounded-full bg-indigo-600/20"
+          style={{ filter: "blur(120px)" }}
+        />
 
-      <Navbar
-        onOpenSignIn={() => navigateTo("/signin")}
-        onOpenSignUp={() => navigateTo("/signup")}
-      />
-      
-      <main className="relative z-10">
-        <Hero />
-      </main>
-    </div>
+        {/* Navbar with working Sign In & Free Trial buttons */}
+        <Navbar />
+        
+        <main className="relative z-10">
+          {/* Hero contains Features, Pricing, Testimonials, FAQ & Footer */}
+          <Hero />
+        </main>
+      </div>
+    </ClerkProvider>
   );
 }
