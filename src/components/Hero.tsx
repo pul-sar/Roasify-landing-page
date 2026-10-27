@@ -1,17 +1,17 @@
-import { motion } from "framer-motion";
-import { SignUpButton } from "@clerk/clerk-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
   ArrowRight,
   TrendingUp,
-  Eye,
-  AlertTriangle,
   Check,
   Upload,
-  BadgeCheck,
+  ShieldAlert,
+  Lock,
   DollarSign,
   Target,
-  ShieldAlert,
+  ChevronDown,
+  BadgeCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Testimonials } from "@/components/Testimonials";
@@ -22,10 +22,23 @@ const fadeUp = {
 };
 
 export function Hero() {
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const handleStartTrial = () => {
+    window.history.pushState({}, "", "/signup");
+    window.dispatchEvent(new Event("popstate"));
+  };
+
+  const handleBuyNow = () => {
+    window.history.pushState({}, "", "/signup");
+    window.dispatchEvent(new Event("popstate"));
+  };
+
   return (
     <>
       {/* HERO SECTION */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-20 pb-24 lg:px-8 lg:pt-28">
+      <section className="relative mx-auto max-w-7xl px-6 pt-20 pb-12 lg:px-8 lg:pt-28">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
@@ -61,16 +74,15 @@ export function Hero() {
             transition={{ delay: 0.3 }}
             className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
-            <SignUpButton mode="modal">
-              <Button
-                size="lg"
-                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
-              >
-                Start 7-Day Free Trial
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </SignUpButton>
+            <Button
+              size="lg"
+              onClick={handleStartTrial}
+              className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+              style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+            >
+              Start 7-Day Free Trial
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
           </motion.div>
 
           <motion.p
@@ -84,118 +96,73 @@ export function Hero() {
           </motion.p>
         </div>
 
-        {/* DASHBOARD PREVIEW */}
+        {/* REAL PRODUCT PREVIEW */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate="visible"
           transition={{ delay: 0.5 }}
-          className="relative mx-auto mt-20 max-w-5xl mb-24"
+          className="relative mx-auto mt-20 max-w-5xl"
         >
           <div
-            className="pointer-events-none absolute inset-0 mx-auto h-72 max-w-3xl rounded-full bg-blue-600/15"
-            style={{ filter: "blur(110px)", top: "30px" }}
+            className="pointer-events-none absolute inset-0 mx-auto h-64 max-w-3xl rounded-full bg-blue-600/20"
+            style={{ filter: "blur(100px)", top: "40px" }}
           />
 
-          <div className="relative rounded-2xl border border-blue-500/20 bg-slate-900/80 p-5 sm:p-8 shadow-2xl shadow-blue-950/50 backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
-              <div className="flex items-center gap-2">
-                <span className="h-3 w-3 rounded-full bg-rose-500/80" />
-                <span className="h-3 w-3 rounded-full bg-amber-500/80" />
-                <span className="h-3 w-3 rounded-full bg-emerald-500/80" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
+            <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
+              <div className="flex gap-2">
+                <span className="h-3 w-3 rounded-full bg-rose-400/80" />
+                <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+                <span className="h-3 w-3 rounded-full bg-blue-400/80" />
               </div>
-              <div className="flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-400">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                AI-Powered Audit Active
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-8">
-              <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Net Profit</div>
-                <div className="mt-2 text-3xl font-extrabold text-white tracking-tight">$48,915</div>
-                <div className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
-                  ↑ +18.2% vs prev
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Break-even ROAS</div>
-                <div className="mt-2 text-3xl font-extrabold text-blue-400 tracking-tight">2.14x</div>
-                <div className="mt-1.5 text-xs text-slate-400 font-medium">Target: 3.00x</div>
-              </div>
-
-              <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">AI Verdict</div>
-                <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-3 py-1 text-sm font-bold text-emerald-300 border border-emerald-500/30">
-                  <TrendingUp className="h-4 w-4" /> SCALE
-                </div>
-                <div className="mt-1.5 text-xs text-slate-400 font-medium">Lookalike · Warm</div>
-              </div>
-            </div>
-
-            <div className="overflow-hidden rounded-xl border border-white/5 bg-slate-950/40">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-slate-900/60 text-xs uppercase tracking-wider text-slate-400 border-b border-white/5">
-                  <tr>
-                    <th className="px-5 py-3.5 font-semibold">Campaign</th>
-                    <th className="px-5 py-3.5 text-right font-semibold">Spend</th>
-                    <th className="px-5 py-3.5 text-right font-semibold">Revenue</th>
-                    <th className="px-5 py-3.5 text-right font-semibold">ROAS</th>
-                    <th className="px-5 py-3.5 text-right font-semibold">AI Verdict</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5 text-slate-300">
-                  <tr className="hover:bg-white/[0.02] transition-colors">
-                    <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
-                      Q4 Holiday Retargeting
-                    </td>
-                    <td className="px-5 py-4 text-right text-slate-400">$4,280</td>
-                    <td className="px-5 py-4 text-right text-slate-200 font-medium">$21,300</td>
-                    <td className="px-5 py-4 text-right font-bold text-emerald-400">4.98x</td>
-                    <td className="px-5 py-4 text-right">
-                      <span className="rounded-md bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 text-xs font-bold text-emerald-300">
-                        SCALE
-                      </span>
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-white/[0.02] transition-colors">
-                    <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                      Cart Abandonment v3
-                    </td>
-                    <td className="px-5 py-4 text-right text-slate-400">$3,200</td>
-                    <td className="px-5 py-4 text-right text-slate-200 font-medium">$5,120</td>
-                    <td className="px-5 py-4 text-right font-bold text-amber-400">1.60x</td>
-                    <td className="px-5 py-4 text-right">
-                      <span className="rounded-md bg-amber-500/20 border border-amber-500/30 px-2.5 py-1 text-xs font-bold text-amber-300">
-                        OPTIMIZE
-                      </span>
-                    </td>
-                  </tr>
-                  <tr className="hover:bg-white/[0.02] transition-colors">
-                    <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-rose-400"></span>
-                      Broad Audience Test
-                    </td>
-                    <td className="px-5 py-4 text-right text-slate-400">$2,100</td>
-                    <td className="px-5 py-4 text-right text-slate-200 font-medium">$1,820</td>
-                    <td className="px-5 py-4 text-right font-bold text-rose-400">0.86x</td>
-                    <td className="px-5 py-4 text-right">
-                      <span className="rounded-md bg-rose-500/20 border border-rose-500/30 px-2.5 py-1 text-xs font-bold text-rose-300">
-                        KILL
-                      </span>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div className="mt-6 text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-300 shadow-sm">
-                🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
+              <span className="text-[11px] font-medium text-blue-400 flex items-center gap-1.5">
+                <Sparkles className="h-3 w-3" /> AI-Powered Audit Active
               </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
+              <div className="rounded-xl border border-white/5 bg-blue-500/5 p-4">
+                <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Net Profit</div>
+                <div className="mt-2 text-2xl font-bold text-white">$48,915</div>
+                <div className="mt-1 text-xs text-blue-300">+18.2% vs prev</div>
+              </div>
+              <div className="rounded-xl border border-white/5 bg-blue-500/5 p-4">
+                <div className="text-xs font-medium uppercase tracking-wider text-slate-400">Break-even ROAS</div>
+                <div className="mt-2 text-2xl font-bold text-blue-300">2.14x</div>
+                <div className="mt-1 text-xs text-slate-400">Target: 3.00x</div>
+              </div>
+              <div className="rounded-xl border border-white/5 bg-blue-500/5 p-4">
+                <div className="text-xs font-medium uppercase tracking-wider text-slate-400">AI Verdict</div>
+                <div className="mt-2 inline-flex items-center gap-1 rounded-md bg-blue-500/15 px-2 py-0.5 text-sm font-semibold text-blue-300">
+                  <TrendingUp className="h-3 w-3" /> SCALE
+                </div>
+                <div className="mt-1 text-xs text-slate-400">Lookalike · Warm</div>
+              </div>
+            </div>
+            <div className="px-6 pb-6">
+              <div className="overflow-hidden rounded-xl border border-white/5">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-950/40 text-xs uppercase tracking-wider text-slate-500">
+                    <tr>
+                      <th className="px-4 py-3 font-medium">Campaign</th>
+                      <th className="px-4 py-3 text-right font-medium">Spend</th>
+                      <th className="px-4 py-3 text-right font-medium">Revenue</th>
+                      <th className="px-4 py-3 text-right font-medium">ROAS</th>
+                      <th className="px-4 py-3 text-right font-medium">AI Verdict</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-white/5">
+                    <tr className="hover:bg-white/5">
+                      <td className="px-4 py-3 font-medium text-white">Q4 Holiday Retargeting</td>
+                      <td className="px-4 py-3 text-right text-slate-400">$4,280</td>
+                      <td className="px-4 py-3 text-right text-slate-300">$21,300</td>
+                      <td className="px-4 py-3 text-right text-blue-300">4.98x</td>
+                      <td className="px-4 py-3 text-right"><span className="rounded-md bg-blue-500/15 px-2 py-0.5 text-xs font-semibold text-blue-300">SCALE</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </motion.div>
@@ -252,11 +219,12 @@ export function Hero() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
                       <Upload className="h-6 w-6" />
                     </div>
-                    <SignUpButton mode="modal">
-                      <Button className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer">
-                        Upload CSV
-                      </Button>
-                    </SignUpButton>
+                    <Button
+                      onClick={handleStartTrial}
+                      className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                    >
+                      Upload CSV
+                    </Button>
                   </div>
                 </div>
               ),
@@ -308,109 +276,201 @@ export function Hero() {
         </div>
       </section>
 
-      {/* FINANCIAL VERDICT ENGINE SECTION */}
-      <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
+      {/* TESTIMONIALS SECTION */}
+      <Testimonials />
+
+      {/* PRICING SECTION */}
+      <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            AI-Driven Financial Verdicts For Every Campaign.
+            One Plan. Unlimited Scale.
           </h2>
         </div>
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {[
-            {
-              title: "SCALE",
-              desc: "For campaigns that are profitable and exceed your financial target.",
-              color: "blue",
-              icon: TrendingUp,
-              bullets: ["Net Margin > 20%", "True ROAS > Break-even ROAS", "Positive Profit per Order"],
-            },
-            {
-              title: "OPTIMIZE",
-              desc: "For campaigns that show potential but operate on thin margins.",
-              color: "amber",
-              icon: Eye,
-              bullets: ["Break-even Zone", "High Volume / Thin Margins", "COGS Efficiency Warning"],
-            },
-            {
-              title: "KILL",
-              desc: "For campaigns destroying net profit after accounting for COGS.",
-              color: "rose",
-              icon: AlertTriangle,
-              bullets: ["Negative Net Profit", "Ad Spend > MAAC (Max Acquisition Cost)", "Unsustainable ROAS"],
-            },
-          ].map((card, i) => (
-            <motion.div
-              key={card.title}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className={`rounded-2xl border p-8 backdrop-blur-sm ${
-                card.color === "blue"
-                  ? "border-blue-500/20 bg-blue-500/5"
-                  : card.color === "amber"
-                  ? "border-amber-500/20 bg-amber-500/5"
-                  : "border-rose-500/20 bg-rose-500/5"
-              }`}
-            >
-              <div
-                className={`flex h-12 w-12 items-center justify-center rounded-xl ${
-                  card.color === "blue"
-                    ? "bg-blue-500/15 text-blue-300"
-                    : card.color === "amber"
-                    ? "bg-amber-500/15 text-amber-300"
-                    : "bg-rose-500/15 text-rose-300"
-                }`}
-              >
-                <card.icon className="h-6 w-6" />
-              </div>
-              <h3
-                className={`mt-6 text-2xl font-bold ${
-                  card.color === "blue"
-                    ? "text-blue-300"
-                    : card.color === "amber"
-                    ? "text-amber-300"
-                    : "text-rose-300"
-                }`}
-              >
-                {card.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">{card.desc}</p>
 
-              <div className="mt-6 space-y-3 border-t border-white/5 pt-6">
-                {card.bullets.map((bullet) => (
-                  <div key={bullet} className="flex items-center gap-3">
-                    <div
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                        card.color === "blue"
-                          ? "bg-blue-500/15"
-                          : card.color === "amber"
-                          ? "bg-amber-500/15"
-                          : "bg-rose-500/15"
-                      }`}
-                    >
-                      <Check
-                        className={`h-3 w-3 ${
-                          card.color === "blue"
-                            ? "text-blue-300"
-                            : card.color === "amber"
-                            ? "text-amber-300"
-                            : "text-rose-300"
-                        }`}
-                      />
-                    </div>
-                    <span className="text-sm font-medium text-slate-300">{bullet}</span>
-                  </div>
-                ))}
+        {/* Billing Toggle */}
+        <div className="mt-10 flex items-center justify-center gap-4">
+          <span className={`text-sm font-medium transition-colors ${billingCycle === "monthly" ? "text-white" : "text-slate-500"}`}>
+            Monthly
+          </span>
+          <button
+            onClick={() => setBillingCycle(billingCycle === "monthly" ? "annual" : "monthly")}
+            className="relative h-7 w-14 rounded-full border border-blue-500/30 bg-slate-900 transition-colors cursor-pointer"
+          >
+            <div
+              className={`absolute top-0.5 h-5 w-5 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg shadow-blue-500/50 transition-transform duration-300 ${
+                billingCycle === "annual" ? "translate-x-7" : "translate-x-1"
+              }`}
+            />
+          </button>
+          <span className={`text-sm font-medium transition-colors ${billingCycle === "annual" ? "text-white" : "text-slate-500"}`}>
+            Annual <span className="ml-1 rounded-full bg-blue-500/15 px-2 py-0.5 text-xs font-semibold text-blue-300">Save 20%</span>
+          </span>
+        </div>
+
+        <div className="mx-auto mt-20 max-w-md">
+          <div className="relative overflow-hidden rounded-2xl border border-blue-500/30 bg-slate-900/50 p-8 shadow-2xl shadow-blue-500/10 backdrop-blur-sm">
+            <div className="relative">
+              <h3 className="text-xl font-semibold text-white">ROASify Pro</h3>
+              <div className="mt-4 flex items-baseline gap-1">
+                <span className="font-serif text-5xl font-bold text-white">
+                  ${billingCycle === "monthly" ? "99" : "79"}
+                </span>
+                <span className="text-lg text-slate-400">/ month</span>
               </div>
-            </motion.div>
+              <p className="mt-1 text-sm text-slate-500">
+                {billingCycle === "monthly" ? "Billed monthly" : "Billed annually at $948/year"}
+              </p>
+              <ul className="mt-8 space-y-4">
+                {[
+                  "Unlimited Facebook Ad Accounts & Client Stores",
+                  "Unlimited CSV Data Exports",
+                  "True Net Margin & Product COGS Analysis",
+                  "AI-Powered Automated Scale, Optimize, & Kill Verdicts",
+                  "Real-Time AI Budget Bleed Protection & Alerts",
+                  "Custom Break-even ROAS & MAAC Thresholds",
+                  "AI Creative Fatigue Tracker",
+                  "Priority Email & Chat Support",
+                ].map((feature) => (
+                  <li key={feature} className="flex items-center gap-3">
+                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                      <Check className="h-3 w-3 text-blue-300" />
+                    </div>
+                    <span className="text-sm text-slate-300">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              {/* Le bouton Buy Now uniquement ici */}
+              <Button
+                size="lg"
+                onClick={handleBuyNow}
+                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+              >
+                Buy Now
+              </Button>
+              
+              <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                <Lock className="h-3 w-3" />
+                Secure checkout powered by Lemon Squeezy
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ SECTION (Toutes les questions incluses) */}
+      <section id="faq" className="relative mx-auto max-w-3xl px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Frequently asked questions
+          </h2>
+        </div>
+        <div className="mt-12 space-y-4">
+          {[
+            { q: "How does ROASify calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
+            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ROASify works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
+            { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
+            { q: "Can I use ROASify for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your single subscription." },
+          ].map((item, i) => (
+            <div
+              key={i}
+              className="overflow-hidden rounded-xl border border-white/5 bg-slate-900/50 backdrop-blur-sm transition-colors hover:border-blue-500/20"
+            >
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="flex w-full items-center justify-between px-6 py-5 text-left cursor-pointer"
+              >
+                <h3 className="text-lg font-semibold text-white">{item.q}</h3>
+                <ChevronDown className={`h-5 w-5 shrink-0 text-blue-400 transition-transform duration-300 ${openFaq === i ? "rotate-180" : ""}`} />
+              </button>
+              <AnimatePresence initial={false}>
+                {openFaq === i && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                  >
+                    <p className="px-6 pb-5 text-sm leading-relaxed text-slate-400">{item.a}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* TESTIMONIALS SECTION */}
-      <Testimonials />
+      {/* FINAL CTA SECTION */}
+      <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl border border-blue-500/20 bg-slate-900/40 px-8 py-16 text-center backdrop-blur-sm">
+          <div
+            className="pointer-events-none absolute inset-0 mx-auto h-64 w-1/2 rounded-full bg-blue-600/20"
+            style={{ filter: "blur(120px)" }}
+          />
+          <div className="relative">
+            <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Ready to see your true AI profitability?
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-slate-400">
+              Join media buyers and agencies who stopped guessing and started scaling with AI precision.
+            </p>
+            <div className="mt-8 flex justify-center">
+              <Button
+                size="lg"
+                onClick={handleStartTrial}
+                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+              >
+                Start 7-Day Free Trial
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-white/5 bg-slate-950/50">
+        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+            <div className="md:col-span-2">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg shadow-blue-500/40">
+                  <TrendingUp className="h-5 w-5 text-white" strokeWidth={2.5} />
+                </div>
+                <span className="font-serif text-xl font-bold tracking-tight text-white">
+                  ROAS<span className="text-blue-400">ify</span>
+                </span>
+              </div>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+                AI-powered Facebook Ads profitability analysis for performance marketers and agencies.
+              </p>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-white">Product</h4>
+              <ul className="mt-4 space-y-3">
+                <li><a href="#features" className="text-sm text-slate-400 hover:text-blue-300">Features</a></li>
+                <li><a href="#pricing" className="text-sm text-slate-400 hover:text-blue-300">Pricing</a></li>
+                <li><a href="#faq" className="text-sm text-slate-400 hover:text-blue-300">FAQ</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-white">Legal</h4>
+              <ul className="mt-4 space-y-3">
+                <li><a href="/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
+                <li><a href="/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
+                <li><a href="/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy</a></li>
+              </ul>
+            </div>
+          </div>
+          <div className="mt-12 border-t border-white/5 pt-8 text-center">
+            <p className="text-sm text-slate-500">
+              © {new Date().getFullYear()} ROASify. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
