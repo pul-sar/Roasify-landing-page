@@ -9,12 +9,28 @@ import { Terms } from "@/components/Terms";
 import { Refund } from "@/components/Refund";
 
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState(
-    typeof window !== "undefined" ? window.location.pathname : "/"
-  );
+  const [currentRoute, setCurrentRoute] = useState(() => {
+    if (typeof window === "undefined") return "/";
+    
+    // التحقق مما إذا كان الرابط قادماً من إشعار استعادة كلمة المرور (Supabase Recovery Hash)
+    const hash = window.location.hash;
+    if (hash.includes("type=recovery") || hash.includes("access_token")) {
+      return "/reset-password";
+    }
+    
+    return window.location.pathname;
+  });
 
   useEffect(() => {
-    const handlePopState = () => setCurrentRoute(window.location.pathname);
+    const handlePopState = () => {
+      const hash = window.location.hash;
+      if (hash.includes("type=recovery") || hash.includes("access_token")) {
+        setCurrentRoute("/reset-password");
+      } else {
+        setCurrentRoute(window.location.pathname);
+      }
+    };
+
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
