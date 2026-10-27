@@ -39,7 +39,7 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages (مسارات الصفحات القانونية داخل اللاندينج باج)
+  // 4. Legal Pages
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
@@ -52,7 +52,20 @@ export default function App() {
 
   // 5. Landing Page
   return (
-    <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
+    <div 
+      className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased"
+      onClick={(e) => {
+        // Intercept internal links to trigger SPA navigation smoothly
+        const target = (e.target as HTMLElement).closest("a");
+        if (target && target.getAttribute("href")?.startsWith("/")) {
+          const href = target.getAttribute("href");
+          if (href && !href.startsWith("http")) {
+            e.preventDefault();
+            navigateTo(href);
+          }
+        }
+      }}
+    >
       <div
         className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-blue-600/20"
         style={{ filter: "blur(120px)" }}
