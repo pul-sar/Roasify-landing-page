@@ -259,22 +259,21 @@ export function PricingFooter() {
             <div>
               <h4 className="text-sm font-semibold text-white">Legal</h4>
               <ul className="mt-4 space-y-3">
-                {[
-                  { name: "Terms of Service", href: "https://roasify-pulse.vercel.app/terms" },
-                  { name: "Privacy Policy", href: "https://roasify-pulse.vercel.app/privacy" },
-                  { name: "Refund Policy", href: "https://roasify-pulse.vercel.app/refund" },
-                ].map((item) => (
-                  <li key={item.name}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm text-slate-400 transition-colors hover:text-blue-400"
-                    >
-                      {item.name}
-                    </a>
-                  </li>
-                ))}
+                <li>
+                  <a href="/terms" className="text-sm text-slate-400 transition-colors hover:text-blue-400">
+                    Terms of Service
+                  </a>
+                </li>
+                <li>
+                  <a href="/privacy" className="text-sm text-slate-400 transition-colors hover:text-blue-400">
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a href="/refund" className="text-sm text-slate-400 transition-colors hover:text-blue-400">
+                    Refund Policy
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
