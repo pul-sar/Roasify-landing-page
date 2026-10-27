@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
-import { PricingFooter } from "@/components/PricingFooter";
 import { SignIn } from "@/components/SignIn";
 import { SignUp } from "@/components/SignUp";
 import { ResetPassword } from "@/components/ResetPassword";
@@ -23,7 +22,6 @@ export default function App() {
   const navigateTo = (path: string) => {
     window.history.pushState({}, "", path);
     setCurrentRoute(path);
-    window.scrollTo(0, 0);
   };
 
   // 1. Sign In Page
@@ -83,7 +81,6 @@ export default function App() {
       
       <main className="relative z-10">
         <Hero />
-        <PricingFooter />
       </main>
     </div>
   );
