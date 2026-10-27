@@ -48,7 +48,7 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages
+  // 4. Legal Pages (مسارات الصفحات القانونية داخل اللاندينج باج)
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
@@ -59,7 +59,7 @@ export default function App() {
     return <Refund />;
   }
 
-  // 5. Landing Page (مع الاحتفاظ بـ Navbar و Hero وإضافة جميع الأقسام والـ Buy Now)
+  // 5. Landing Page
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
@@ -77,7 +77,96 @@ export default function App() {
       />
       
       <main className="relative z-10">
-        <Hero />
+        {/* Hero Section مع الجدول الذي يحتوي على الحملات الثلاث */}
+        <section className="relative pt-20 pb-16 px-4 text-center max-w-5xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-950/60 border border-indigo-800/60 text-indigo-300 text-xs font-semibold mb-6">
+            <Sparkles className="w-3.5 h-3.5" /> AI-POWERED FACEBOOK ADS AUDIT & PROFIT INTELLIGENCE
+          </div>
+          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white leading-tight mb-6">
+            Clear Net Profit Verdicts For <br className="hidden sm:inline" /> Media Buyers & Agencies.
+          </h1>
+          <p className="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-8 font-normal">
+            Upload your Facebook Ads exports, let our AI Profit Engine factor in true COGS, and get instant financial verdicts: Scale, Optimize, or Kill.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4">
+            <Button 
+              onClick={() => navigateTo("/signup")}
+              className="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-sm px-8 py-4 rounded-xl shadow-xl shadow-indigo-600/25 flex items-center justify-center gap-2"
+            >
+              Start 7-Day Free Trial <ArrowRight className="w-4 h-4" />
+            </Button>
+          </div>
+          <p className="text-xs text-slate-500">7-day free trial · No credit card required · Cancel anytime</p>
+
+          {/* Dashboard Mockup Preview داخل Hero مع الجدول بـ 3 حملات */}
+          <div className="mt-12 bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl shadow-indigo-950/50 text-left">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+              <div className="flex items-center gap-1.5">
+                <div className="w-3 h-3 rounded-full bg-rose-500/80" />
+                <div className="w-3 h-3 rounded-full bg-amber-500/80" />
+                <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
+              </div>
+              <span className="text-[10px] uppercase tracking-wider text-slate-500 font-bold">AI-Powered Audit Active</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              <div className="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl">
+                <p className="text-[10px] uppercase font-bold text-slate-500">Net Profit</p>
+                <p className="text-xl font-black text-emerald-400 mt-1">$48,915</p>
+                <p className="text-[10px] text-slate-500 mt-0.5">+18.2% vs prev</p>
+              </div>
+              <div className="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl">
+                <p className="text-[10px] uppercase font-bold text-slate-500">Break-Even ROAS</p>
+                <p className="text-xl font-black text-white mt-1">2.14x</p>
+                <p className="text-[10px] text-slate-500 mt-0.5">Target: 3.00x</p>
+              </div>
+              <div className="bg-slate-950/60 border border-slate-800/80 p-4 rounded-xl">
+                <p className="text-[10px] uppercase font-bold text-slate-500">AI Verdict</p>
+                <div className="mt-1 inline-flex items-center gap-1 bg-emerald-950/80 text-emerald-300 border border-emerald-800/60 px-2 py-0.5 rounded text-xs font-bold">
+                  <Sparkles className="w-3 h-3" /> SCALE
+                </div>
+                <p className="text-[10px] text-slate-500 mt-0.5">Lookalike · Warm</p>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="text-slate-500 border-b border-slate-800 font-semibold uppercase text-[10px]">
+                  <tr>
+                    <th className="pb-2">Campaign</th>
+                    <th className="pb-2 text-right">Spend</th>
+                    <th className="pb-2 text-right">Revenue</th>
+                    <th className="pb-2 text-right">ROAS</th>
+                    <th className="pb-2 text-right">AI Verdict</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/50 text-slate-300">
+                  <tr>
+                    <td className="py-3 font-medium text-white">Q4 Holiday Retargeting</td>
+                    <td className="py-3 text-right">$4,280</td>
+                    <td className="py-3 text-right">$21,300</td>
+                    <td className="py-3 text-right font-bold text-emerald-400">4.98x</td>
+                    <td className="py-3 text-right"><span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">SCALE</span></td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 font-medium text-white">Cart Abandonment v3</td>
+                    <td className="py-3 text-right">$3,200</td>
+                    <td className="py-3 text-right">$5,120</td>
+                    <td className="py-3 text-right font-bold text-amber-400">1.60x</td>
+                    <td className="py-3 text-right"><span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-800">OPTIMIZE</span></td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 font-medium text-white">Broad Audience Test</td>
+                    <td className="py-3 text-right">$2,100</td>
+                    <td className="py-3 text-right">$1,820</td>
+                    <td className="py-3 text-right font-bold text-rose-400">0.86x</td>
+                    <td className="py-3 text-right"><span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-950 text-rose-300 border border-rose-800">KILL</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
         {/* --- الأقسام الإضافية المتكاملة مع زر Buy Now و Testimonials و FAQs --- */}
         
