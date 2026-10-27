@@ -24,22 +24,22 @@ export default function App() {
     setCurrentRoute(path);
   };
 
-  // 1. Sign In Page (L-component l-aṣli dyalk b l-English)
+  // 1. Sign In Page
   if (currentRoute === "/signin" || currentRoute === "/login") {
     return <SignIn />;
   }
 
-  // 2. Sign Up Page (L-component l-aṣli dyalk b l-English)
+  // 2. Sign Up Page
   if (currentRoute === "/signup") {
     return <SignUp />;
   }
 
-  // 3. Reset Password Page (Safḥa jdida dyal t-bdil mot de passe)
+  // 3. Reset Password Page
   if (currentRoute === "/reset-password") {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages (الصفحات القانونية الجديدة)
+  // 4. Legal Pages (مسارات الصفحات القانونية داخل اللاندينج باج)
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
