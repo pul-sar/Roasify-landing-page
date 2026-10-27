@@ -12,14 +12,47 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 
 export default function App() {
-  const [currentRoute, setCurrentRoute] = useState(
-    typeof window !== "undefined" ? window.location.pathname : "/"
-  );
+  const [currentRoute, setCurrentRoute] = useState(() => {
+    if (typeof window === "undefined") return "/";
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const hash = window.location.hash;
+
+    // Detection precise pour le lien de recuperation de mot de passe de Supabase
+    if (
+      window.location.pathname === "/reset-password" ||
+      hash.includes("type=recovery") || 
+      hash.includes("access_token") || 
+      urlParams.has("code") || 
+      urlParams.has("type")
+    ) {
+      return "/reset-password";
+    }
+    
+    return window.location.pathname;
+  });
+
   const [openFaq, setOpenFaq] = useState<number | null>(3);
   const [isAnnual, setIsAnnual] = useState(false);
 
   useEffect(() => {
-    const handlePopState = () => setCurrentRoute(window.location.pathname);
+    const handlePopState = () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hash = window.location.hash;
+
+      if (
+        window.location.pathname === "/reset-password" ||
+        hash.includes("type=recovery") || 
+        hash.includes("access_token") || 
+        urlParams.has("code") || 
+        urlParams.has("type")
+      ) {
+        setCurrentRoute("/reset-password");
+      } else {
+        setCurrentRoute(window.location.pathname);
+      }
+    };
+
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
@@ -43,7 +76,7 @@ export default function App() {
     return <SignUp />;
   }
 
-  // 3. Reset Password Page
+  // 3. Reset Password Page (Explicitement gere ici)
   if (currentRoute === "/reset-password") {
     return <ResetPassword />;
   }
@@ -59,7 +92,7 @@ export default function App() {
     return <Refund />;
   }
 
-  // 5. Landing Page (مع الاحتفاظ بـ Navbar و Hero وإضافة جميع الأقسام والـ Buy Now)
+  // 5. Landing Page (Complete avec Navbar, Hero, Sections, Pricing Buy Now, Testimonials & FAQs)
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
@@ -79,9 +112,7 @@ export default function App() {
       <main className="relative z-10">
         <Hero />
 
-        {/* --- الأقسام الإضافية المتكاملة مع زر Buy Now و Testimonials و FAQs --- */}
-        
-        {/* Feature Highlights */}
+        {/* --- Feature Highlights --- */}
         <section id="features" className="py-16 px-4 max-w-6xl mx-auto text-center">
           <h2 className="text-2xl sm:text-3xl font-black mb-3">Stop Scaling Losses. Start Scaling Net Profit with AI.</h2>
           <p className="text-sm text-slate-400 mb-12">Discover what makes ROASify the ultimate weapon for profitable media buying.</p>
@@ -113,7 +144,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 3 Steps Section */}
+        {/* --- 3 Steps Section --- */}
         <section className="py-16 px-4 max-w-5xl mx-auto text-center border-t border-slate-900">
           <h2 className="text-2xl sm:text-3xl font-black mb-12">Three steps to complete financial clarity with AI.</h2>
           
@@ -158,7 +189,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* AI-Driven Financial Verdicts */}
+        {/* --- AI-Driven Financial Verdicts --- */}
         <section className="py-16 px-4 max-w-6xl mx-auto text-center border-t border-slate-900">
           <h2 className="text-2xl sm:text-3xl font-black mb-12">AI-Driven Financial Verdicts For Every Campaign.</h2>
           
@@ -195,7 +226,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Testimonials */}
+        {/* --- Testimonials --- */}
         <section className="py-16 px-4 max-w-6xl mx-auto text-center border-t border-slate-900">
           <h2 className="text-2xl sm:text-3xl font-black mb-3">Loved by performance marketers worldwide.</h2>
           <p className="text-sm text-slate-400 mb-12">See how agencies and e-commerce founders are scaling Facebook Ads profitably with ROASify AI.</p>
@@ -245,7 +276,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Pricing Section (with Buy Now) */}
+        {/* --- Pricing Section (with Buy Now) --- */}
         <section id="pricing" className="py-16 px-4 max-w-4xl mx-auto text-center border-t border-slate-900">
           <h2 className="text-3xl font-black mb-4">One Plan. Unlimited Scale.</h2>
           <div className="flex items-center justify-center gap-3 mb-8 text-xs font-semibold">
@@ -284,7 +315,7 @@ export default function App() {
               onClick={() => navigateTo("/signup")}
               className="w-full bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold py-3 rounded-xl shadow-lg"
             >
-              Buy Now / Start 7-Day Free Trial
+              Buy Now
             </Button>
             <p className="text-[10px] text-center text-slate-500 mt-3 flex items-center justify-center gap-1">
               <Lock className="w-3 h-3" /> Secure checkout powered by Lemon Squeezy
@@ -292,7 +323,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* FAQ Section */}
+        {/* --- FAQ Section --- */}
         <section id="faq" className="py-16 px-4 max-w-3xl mx-auto border-t border-slate-900">
           <h2 className="text-2xl sm:text-3xl font-black text-center mb-10">Frequently asked questions</h2>
 
@@ -324,22 +355,22 @@ export default function App() {
           </p>
         </section>
 
-        {/* Final CTA Box */}
+        {/* --- Final CTA Box --- */}
         <section className="py-16 px-4 max-w-4xl mx-auto text-center">
           <div className="bg-gradient-to-b from-indigo-950/80 to-slate-900 border border-indigo-800/50 rounded-2xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
             <h2 className="text-2xl sm:text-3xl font-black text-white mb-3">Ready to see your true AI profitability?</h2>
             <p className="text-xs sm:text-sm text-slate-400 mb-6">Join media buyers and agencies who stopped guessing and started scaling with AI precision.</p>
             <Button 
               onClick={() => navigateTo("/signup")}
-              className="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold px-8 py-3 rounded-xl shadow-lg"
+              className="bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold px-8 py-3 rounded-xl shadow-lg flex items-center justify-center gap-2 mx-auto"
             >
-              Start 7-Day Free Trial <ArrowRight className="w-4 h-4 ml-1" />
+              Start 7-Day Free Trial <ArrowRight className="w-4 h-4" />
             </Button>
             <p className="text-[10px] text-slate-500 mt-4">7-day free trial · No credit card required · Cancel anytime</p>
           </div>
         </section>
 
-        {/* Footer */}
+        {/* --- Footer --- */}
         <footer className="border-t border-slate-900 py-12 px-4 max-w-7xl mx-auto text-xs text-slate-500 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
