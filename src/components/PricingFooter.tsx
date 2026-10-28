@@ -117,7 +117,6 @@ export function PricingFooter() {
                 <li><a href="/terms" className="text-sm text-slate-400 hover:text-blue-400">Terms of Service</a></li>
                 <li><a href="/privacy" className="text-sm text-slate-400 hover:text-blue-400">Privacy Policy</a></li>
                 <li><a href="/refund" className="text-sm text-slate-400 hover:text-blue-400">Refund Policy</a></li>
-                <li><a href="/contact" className="text-sm text-blue-400 hover:text-blue-300 font-medium">Contact & Support</a></li>
               </ul>
             </div>
           </div>
