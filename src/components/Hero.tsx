@@ -27,7 +27,7 @@ const fadeUp = {
 };
 
 export function Hero() {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("annual");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const handleStartTrial = () => {
@@ -618,12 +618,26 @@ export function Hero() {
             />
           </button>
           <span className={`text-sm font-medium transition-colors ${billingCycle === "annual" ? "text-white" : "text-slate-500"}`}>
-            Annual <span className="ml-1 rounded-full bg-blue-500/15 px-2 py-0.5 text-xs font-semibold text-blue-300">Save 20%</span>
+            Annual <span className="ml-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-300 border border-emerald-500/30">Save $240</span>
           </span>
         </div>
 
         <div className="mx-auto mt-20 max-w-md">
-          <div className="relative overflow-hidden rounded-2xl border border-blue-500/30 bg-slate-900/50 p-8 shadow-2xl shadow-blue-500/10 backdrop-blur-sm">
+          <div className={`relative overflow-hidden rounded-2xl border bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm transition-all duration-300 ${
+            billingCycle === "annual" 
+              ? "border-blue-500/60 shadow-blue-500/20 ring-1 ring-blue-500/50" 
+              : "border-white/10 shadow-none"
+          }`}>
+            
+            {/* BEST VALUE BADGE (ظهر فقط في الخطة السنوية) */}
+            {billingCycle === "annual" && (
+              <div className="absolute top-0 right-0">
+                <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
+                  <Sparkles className="h-3.5 w-3.5" /> BEST VALUE
+                </span>
+              </div>
+            )}
+
             <div className="relative">
               <h3 className="text-xl font-semibold text-white">ROASify Pro</h3>
               <div className="mt-4 flex items-baseline gap-1">
@@ -637,24 +651,45 @@ export function Hero() {
               </p>
               
               <ul className="mt-8 space-y-4">
-                {[
-                  "Unlimited Facebook Ad Accounts & Client Stores",
-                  "Unlimited CSV Data Exports",
-                  "True Net Margin & Product COGS Analysis",
-                  "AI-Powered Automated Scale, Optimize, & Kill Verdicts",
-                  "Real-Time AI Budget Bleed Protection & Alerts",
-                  "Custom Break-even ROAS & MAAC Thresholds",
-                  "AI Creative Fatigue Tracker",
-                  "Priority Email & Chat Support",
-                  "1 User / Seat Access",
-                ].map((feature) => (
-                  <li key={feature} className="flex items-center gap-3">
-                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
-                      <Check className="h-3 w-3 text-blue-300" />
-                    </div>
-                    <span className="text-sm text-slate-300">{feature}</span>
-                  </li>
-                ))}
+                {billingCycle === "monthly" ? (
+                  <>
+                    {[
+                      "Full access to ROASify",
+                      "Facebook Ads Campaign Analysis",
+                      "Unlimited Facebook Ad Accounts & Client Stores",
+                      "Unlimited CSV Data Exports",
+                      "True Net Margin & Product COGS Analysis",
+                      "AI-Powered Automated Scale, Optimize, & Kill Verdicts",
+                      "Real-Time AI Budget Bleed Protection & Alerts",
+                      "Custom Break-even ROAS & MAAC Thresholds",
+                      "Priority Email & Chat Support",
+                      "One Individual Account",
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                          <Check className="h-3 w-3 text-blue-300" />
+                        </div>
+                        <span className="text-sm text-slate-300">{feature}</span>
+                      </li>
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    {[
+                      "Everything included in Monthly",
+                      "One individual account",
+                      "Save $240 compared with monthly billing",
+                      "One annual payment instead of 12 monthly payments",
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                          <Check className="h-3 w-3 text-blue-300" />
+                        </div>
+                        <span className="text-sm text-slate-300">{feature}</span>
+                      </li>
+                    ))}
+                  </>
+                )}
               </ul>
               
               <Button
