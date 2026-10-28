@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Check, ArrowRight, TrendingUp, Sparkles } from "lucide-react";
+import { Check, ArrowRight, TrendingUp, Sparkles, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const fadeUp = {
@@ -8,8 +8,10 @@ const fadeUp = {
 };
 
 export function PricingFooter() {
-  const handleBuyNow = () => {
-    window.location.href = "/signup";
+  const handleBuyNow = (e: React.MouseEvent) => {
+    e.preventDefault();
+    window.history.pushState({}, "", "/signup");
+    window.dispatchEvent(new PopStateEvent("popstate"));
   };
 
   return (
@@ -39,6 +41,12 @@ export function PricingFooter() {
               <div className="mt-4 flex items-baseline justify-center gap-1">
                 <span className="font-serif text-5xl font-bold text-white">$99</span>
                 <span className="text-lg font-medium text-slate-400">/ month</span>
+              </div>
+              
+              {/* Added 1 User indicator */}
+              <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-800/80 px-3 py-1 text-xs font-medium text-blue-300 border border-blue-500/20">
+                <User className="h-3.5 w-3.5 text-blue-400" />
+                <span>For 1 User / Seat</span>
               </div>
 
               <div className="mt-8 space-y-3 text-left">
