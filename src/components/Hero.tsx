@@ -207,7 +207,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Jomla li bghiti tkon fl'espace khawya bin t-tableau w section "AI-Driven Financial Verdicts" */}
+          {/* Jomla li bghiti tkon fl'espace khawya bin t-tableau w section "Three steps" */}
           <div className="mt-10 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-5 py-2 text-xs font-medium text-blue-300 shadow-sm">
               🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
@@ -216,7 +216,120 @@ export function Hero() {
         </motion.div>
       </section>
 
-      {/* PROBLEM SECTION - UPDATED TITLE & CARDS */}
+      {/* HOW IT WORKS (Three steps to complete financial clarity with AI) */}
+      <section id="how-it-works" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Three steps to complete financial clarity with AI.
+          </h2>
+        </div>
+        <div className="relative mt-20 grid grid-cols-1 gap-12 md:grid-cols-3">
+          {[
+            {
+              step: "01",
+              title: "Upload Your Data",
+              desc: "Import your Facebook Ads export CSV.",
+              mockup: (
+                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg">
+                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-6">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
+                      <Upload className="h-6 w-6" />
+                    </div>
+                    <Button
+                      onClick={handleStartTrial}
+                      className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                    >
+                      Upload CSV
+                    </Button>
+                  </div>
+                  <div className="space-y-2 p-4">
+                    {["facebook_ads_export_oct.csv", "campaign_data_q3.csv"].map((file) => (
+                      <div key={file} className="flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2 text-xs text-slate-300">
+                        <FileText className="h-4 w-4 text-blue-400" />
+                        {file}
+                        <Check className="ml-auto h-3.5 w-3.5 text-blue-300" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ),
+            },
+            {
+              step: "02",
+              title: "AI Analysis",
+              desc: "Our AI Profit Engine calculates true COGS, Net Margin, and campaign health.",
+              mockup: (
+                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg">
+                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-6">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
+                      <BadgeCheck className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-semibold text-blue-300">AI Net Margin Calculated</span>
+                  </div>
+                  <div className="space-y-2 p-4 text-xs">
+                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
+                      <span>Revenue</span>
+                      <span className="font-semibold text-white">$21,300</span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
+                      <span>- COGS</span>
+                      <span className="font-semibold text-white">$8,520</span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
+                      <span>- Ad Spend</span>
+                      <span className="font-semibold text-white">$4,280</span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-2 text-blue-300">
+                      <span className="font-semibold">Net Profit</span>
+                      <span className="font-bold">$8,500</span>
+                    </div>
+                  </div>
+                </div>
+              ),
+            },
+            {
+              step: "03",
+              title: "Automated Verdicts",
+              desc: "Get instant AI verdicts: SCALE, OPTIMIZE, or KILL.",
+              mockup: (
+                <div className="mt-6 space-y-2 rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-lg">
+                  <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-3">
+                    <span className="text-sm font-medium text-white">Q4 Retargeting</span>
+                    <span className="rounded-md bg-blue-500/20 px-2 py-1 text-xs font-bold text-blue-300">SCALE</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-3">
+                    <span className="text-sm font-medium text-white">Cart Abandonment</span>
+                    <span className="rounded-md bg-amber-500/20 px-2 py-1 text-xs font-bold text-amber-300">OPTIMIZE</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-lg bg-rose-500/10 px-3 py-3">
+                    <span className="text-sm font-medium text-white">Broad Audience</span>
+                    <span className="rounded-md bg-rose-500/20 px-2 py-1 text-xs font-bold text-rose-300">KILL</span>
+                  </div>
+                </div>
+              ),
+            },
+          ].map((item, i) => (
+            <motion.div
+              key={item.step}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="relative flex flex-col items-center text-center"
+            >
+              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-blue-500/30 bg-slate-950 text-xl font-bold text-blue-400 shadow-lg shadow-blue-500/20">
+                {item.step}
+              </div>
+              <h3 className="mt-6 text-xl font-semibold text-white">{item.title}</h3>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">{item.desc}</p>
+              {item.mockup}
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* PROBLEM SECTION / AI-Driven Financial Verdicts For Every Campaign */}
       <section id="features" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -444,119 +557,6 @@ export function Hero() {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Three steps to complete financial clarity with AI.
-          </h2>
-        </div>
-        <div className="relative mt-20 grid grid-cols-1 gap-12 md:grid-cols-3">
-          {[
-            {
-              step: "01",
-              title: "Upload Your Data",
-              desc: "Import your Facebook Ads export CSV.",
-              mockup: (
-                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg">
-                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
-                      <Upload className="h-6 w-6" />
-                    </div>
-                    <Button
-                      onClick={handleStartTrial}
-                      className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                    >
-                      Upload CSV
-                    </Button>
-                  </div>
-                  <div className="space-y-2 p-4">
-                    {["facebook_ads_export_oct.csv", "campaign_data_q3.csv"].map((file) => (
-                      <div key={file} className="flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2 text-xs text-slate-300">
-                        <FileText className="h-4 w-4 text-blue-400" />
-                        {file}
-                        <Check className="ml-auto h-3.5 w-3.5 text-blue-300" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ),
-            },
-            {
-              step: "02",
-              title: "AI Analysis",
-              desc: "Our AI Profit Engine calculates true COGS, Net Margin, and campaign health.",
-              mockup: (
-                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg">
-                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
-                      <BadgeCheck className="h-7 w-7" />
-                    </div>
-                    <span className="text-sm font-semibold text-blue-300">AI Net Margin Calculated</span>
-                  </div>
-                  <div className="space-y-2 p-4 text-xs">
-                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
-                      <span>Revenue</span>
-                      <span className="font-semibold text-white">$21,300</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
-                      <span>- COGS</span>
-                      <span className="font-semibold text-white">$8,520</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
-                      <span>- Ad Spend</span>
-                      <span className="font-semibold text-white">$4,280</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-2 text-blue-300">
-                      <span className="font-semibold">Net Profit</span>
-                      <span className="font-bold">$8,500</span>
-                    </div>
-                  </div>
-                </div>
-              ),
-            },
-            {
-              step: "03",
-              title: "Automated Verdicts",
-              desc: "Get instant AI verdicts: SCALE, OPTIMIZE, or KILL.",
-              mockup: (
-                <div className="mt-6 space-y-2 rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-lg">
-                  <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-3">
-                    <span className="text-sm font-medium text-white">Q4 Retargeting</span>
-                    <span className="rounded-md bg-blue-500/20 px-2 py-1 text-xs font-bold text-blue-300">SCALE</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-3">
-                    <span className="text-sm font-medium text-white">Cart Abandonment</span>
-                    <span className="rounded-md bg-amber-500/20 px-2 py-1 text-xs font-bold text-amber-300">OPTIMIZE</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-lg bg-rose-500/10 px-3 py-3">
-                    <span className="text-sm font-medium text-white">Broad Audience</span>
-                    <span className="rounded-md bg-rose-500/20 px-2 py-1 text-xs font-bold text-rose-300">KILL</span>
-                  </div>
-                </div>
-              ),
-            },
-          ].map((item, i) => (
-            <motion.div
-              key={item.step}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="relative flex flex-col items-center text-center"
-            >
-              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-blue-500/30 bg-slate-950 text-xl font-bold text-blue-400 shadow-lg shadow-blue-500/20">
-                {item.step}
-              </div>
-              <h3 className="mt-6 text-xl font-semibold text-white">{item.title}</h3>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">{item.desc}</p>
-              {item.mockup}
-            </motion.div>
-          ))}
         </div>
       </section>
 
