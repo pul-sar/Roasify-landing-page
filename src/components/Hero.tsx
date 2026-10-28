@@ -216,7 +216,7 @@ export function Hero() {
         </motion.div>
       </section>
 
-      {/* PROBLEM SECTION / Stop Scaling Losses (Li rddinah taht t-tableau) */}
+      {/* PROBLEM SECTION / Stop Scaling Losses */}
       <section id="features" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -396,7 +396,7 @@ export function Hero() {
         </div>
       </section>
 
-      {/* HOW IT WORKS (Three steps to complete financial clarity with AI) */}
+      {/* HOW IT WORKS */}
       <section id="how-it-works" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -662,8 +662,12 @@ export function Hero() {
                 className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
-                Buy Now
+                Start 7-Day Free Trial
               </Button>
+              
+              <p className="mt-3 text-center text-xs text-slate-500">
+                7-day free trial · No credit card required · Cancel anytime
+              </p>
               
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                 <Lock className="h-3 w-3" />
@@ -714,6 +718,13 @@ export function Hero() {
             </div>
           ))}
         </div>
+
+        {/* Email support line li bghiti taht FAQ */}
+        <div className="mt-8 text-center">
+          <p className="text-sm text-slate-400">
+            Have a specific question? Contact our priority support at <a href="mailto:support@roasify.com" className="text-blue-400 hover:underline">support@roasify.com</a>
+          </p>
+        </div>
       </section>
 
       {/* FINAL CTA SECTION */}
@@ -730,7 +741,7 @@ export function Hero() {
             <p className="mx-auto mt-4 max-w-xl text-lg text-slate-400">
               Join media buyers and agencies who stopped guessing and started scaling with AI precision.
             </p>
-            <div className="mt-8 flex justify-center">
+            <div className="mt-8 flex flex-col items-center justify-center gap-3">
               <Button
                 size="lg"
                 onClick={handleStartTrial}
@@ -740,6 +751,9 @@ export function Hero() {
                 Start 7-Day Free Trial
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
+              <p className="text-xs text-slate-500">
+                7-day free trial · No credit card required · Cancel anytime
+              </p>
             </div>
           </div>
         </div>
