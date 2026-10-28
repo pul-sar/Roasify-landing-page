@@ -7,6 +7,7 @@ import { ResetPassword } from "@/components/ResetPassword";
 import { Privacy } from "@/components/Privacy";
 import { Terms } from "@/components/Terms";
 import { Refund } from "@/components/Refund";
+import { Contact } from "@/components/Contact";
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
@@ -48,6 +49,9 @@ export default function App() {
   }
   if (currentRoute === "/refund") {
     return <Refund />;
+  }
+  if (currentRoute === "/contact" || currentRoute === "/support") {
+    return <Contact />;
   }
 
   // 5. Landing Page
