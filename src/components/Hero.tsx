@@ -13,6 +13,10 @@ import {
   Target,
   ChevronDown,
   BadgeCheck,
+  AlertTriangle,
+  Activity,
+  Image as ImageIcon,
+  AlertCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Testimonials } from "@/components/Testimonials";
@@ -202,6 +206,7 @@ export function Hero() {
               </table>
             </div>
 
+            {/* Jomla li bghiti bin t-tableau w section "Stop Scaling Losses" */}
             <div className="mt-6 text-center">
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-300 shadow-sm">
                 🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
@@ -240,6 +245,154 @@ export function Hero() {
               <p className="mt-3 text-sm leading-relaxed text-slate-400">{card.desc}</p>
             </motion.div>
           ))}
+        </div>
+
+        {/* AI Creative Fatigue Analysis Section (Li kantsa tna lba) */}
+        <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
+          <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
+            <div className="flex gap-2">
+              <span className="h-3 w-3 rounded-full bg-rose-400/80" />
+              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+              <span className="h-3 w-3 rounded-full bg-blue-400/80" />
+            </div>
+            <span className="text-[11px] font-medium text-indigo-400 flex items-center gap-1">
+              <Sparkles className="h-3 w-3" /> AI Creative Fatigue Analysis
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
+            {[
+              { name: "Ad #412 - Video A", status: "Fatigue", color: "rose", cpa: "$24.80", trueRoas: "0.9x", fatigueScore: "High" },
+              { name: "Ad #418 - Static B", status: "Optimize", color: "amber", cpa: "$18.50", trueRoas: "2.4x", fatigueScore: "Medium" },
+              { name: "Ad #421 - Video C", status: "Healthy", color: "blue", cpa: "$12.10", trueRoas: "4.2x", fatigueScore: "Low" },
+            ].map((ad) => (
+              <div key={ad.name} className="rounded-xl border border-white/5 bg-slate-950/40 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-500">
+                      <ImageIcon className="h-5 w-5" />
+                    </div>
+                    <span className="text-sm font-medium text-white">{ad.name}</span>
+                  </div>
+                  <span
+                    className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
+                      ad.color === "rose"
+                        ? "bg-rose-500/15 text-rose-300"
+                        : ad.color === "amber"
+                        ? "bg-amber-500/15 text-amber-300"
+                        : "bg-blue-500/15 text-blue-300"
+                    }`}
+                  >
+                    {ad.status}
+                  </span>
+                </div>
+                <div className="mt-4 flex items-end gap-1">
+                  {[40, 65, 50, 80, 60, 30, 20].map((h, idx) => (
+                    <div
+                      key={idx}
+                      style={{ height: `${h}%` }}
+                      className={`w-full rounded-t-sm ${
+                        ad.color === "rose"
+                          ? "bg-rose-500/40"
+                          : ad.color === "amber"
+                          ? "bg-amber-500/40"
+                          : "bg-blue-500/40"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                  <div>
+                    <div className="text-xs text-slate-500">CPA</div>
+                    <div className="text-sm font-bold text-white">{ad.cpa}</div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-500">True ROAS</div>
+                    <div className="text-sm font-bold text-white">{ad.trueRoas}</div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-500">Fatigue Score</div>
+                    <div
+                      className={`text-sm font-bold ${
+                        ad.color === "rose"
+                          ? "text-rose-300"
+                          : ad.color === "amber"
+                          ? "text-amber-300"
+                          : "text-blue-300"
+                      }`}
+                    >
+                      {ad.fatigueScore}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* AI Budget Bleed Protection Section (Li kantsa tna lba) */}
+        <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
+          <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
+            <div className="flex gap-2">
+              <span className="h-3 w-3 rounded-full bg-rose-400/80" />
+              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+              <span className="h-3 w-3 rounded-full bg-blue-400/80" />
+            </div>
+            <span className="text-[11px] font-medium text-blue-400 flex items-center gap-1">
+              <Sparkles className="h-3 w-3" /> AI Predictive Protection
+            </span>
+          </div>
+          <div className="p-6">
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-white">AI Budget Bleed Protection</h3>
+              <p className="mt-1 text-sm text-slate-400">Detect ad spend draining your net profit before it scales with AI intelligence.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-6">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-500/15 text-rose-300">
+                    <AlertTriangle className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-white">Campaign: Broad Prospecting</div>
+                    <div className="text-xs text-rose-300">Status: AI Budget Bleed Warning</div>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
+                  <DollarSign className="h-4 w-4 text-rose-300" />
+                  <span className="text-sm font-medium text-rose-300">Loss: -$1,420 Net Profit (COGS Exceeded)</span>
+                </div>
+              </div>
+              <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-6">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/15 text-amber-300">
+                    <Activity className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-white">Campaign: Retargeting v2</div>
+                    <div className="text-xs text-amber-300">Status: Margin Compression</div>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
+                  <AlertCircle className="h-4 w-4 text-amber-300" />
+                  <span className="text-sm font-medium text-amber-300">Warning: CPA approaching Break-even ROAS</span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-white/5 pt-6 sm:grid-cols-3">
+              {[
+                "Instant AI detection of profit-draining campaigns",
+                "True COGS & MAAC threshold tracking",
+                "Stop burning ad spend on unviable creatives",
+              ].map((feature) => (
+                <div key={feature} className="flex items-center gap-3">
+                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                    <Check className="h-3 w-3 text-blue-300" />
+                  </div>
+                  <span className="text-sm font-medium text-slate-300">{feature}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
