@@ -205,13 +205,13 @@ export function Hero() {
                 </tbody>
               </table>
             </div>
+          </div>
 
-            {/* Jomla li bghiti bin t-tableau w section "Stop Scaling Losses" */}
-            <div className="mt-6 text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-300 shadow-sm">
-                🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
-              </span>
-            </div>
+          {/* Jomla li bghiti tkon fl'espace khawya bin t-tableau w section "Stop Scaling Losses" */}
+          <div className="mt-10 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-5 py-2 text-xs font-medium text-blue-300 shadow-sm">
+              🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
+            </span>
           </div>
         </motion.div>
       </section>
@@ -247,7 +247,7 @@ export function Hero() {
           ))}
         </div>
 
-        {/* AI Creative Fatigue Analysis Section (Li kantsa tna lba) */}
+        {/* AI Creative Fatigue Analysis Section */}
         <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
             <div className="flex gap-2">
@@ -329,7 +329,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* AI Budget Bleed Protection Section (Li kantsa tna lba) */}
+        {/* AI Budget Bleed Protection Section */}
         <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
             <div className="flex gap-2">
