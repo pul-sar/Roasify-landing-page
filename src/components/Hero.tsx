@@ -207,7 +207,7 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Jomla li bghiti tkon fl'espace khawya bin t-tableau w section "Stop Scaling Losses" */}
+          {/* Jomla li bghiti tkon fl'espace khawya bin t-tableau w section "AI-Driven Financial Verdicts" */}
           <div className="mt-10 text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-5 py-2 text-xs font-medium text-blue-300 shadow-sm">
               🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
@@ -216,18 +216,36 @@ export function Hero() {
         </motion.div>
       </section>
 
-      {/* PROBLEM SECTION */}
+      {/* PROBLEM SECTION - UPDATED TITLE & CARDS */}
       <section id="features" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Stop Scaling Losses. Start Scaling Net Profit with AI.
+            AI-Driven Financial Verdicts For Every Campaign.
           </h2>
         </div>
         <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
           {[
-            { icon: DollarSign, title: "True Net Margin", desc: "Calculate your actual bottom-line profit by factoring in product COGS, shipping, and ad spend using intelligent algorithms." },
-            { icon: Target, title: "Break-even & MAAC Targets", desc: "Set automatic AI targets for Break-even ROAS and Maximum Allowable Acquisition Cost without manual math." },
-            { icon: ShieldAlert, title: "AI Budget Bleed Protection", desc: "Spot underperforming ad sets draining your margin before they waste your weekly budget with automated AI detection." },
+            {
+              icon: TrendingUp,
+              title: "SCALE",
+              desc: "For campaigns that are profitable and exceed your financial target.",
+              color: "blue",
+              points: ["Net Margin > 20%", "True ROAS > Break-even ROAS", "Positive Profit per Order"],
+            },
+            {
+              icon: Target,
+              title: "OPTIMIZE",
+              desc: "For campaigns that show potential but operate on thin margins.",
+              color: "amber",
+              points: ["Break-even Zone", "High Volume / Thin Margins", "COGS Efficiency Warning"],
+            },
+            {
+              icon: AlertTriangle,
+              title: "KILL",
+              desc: "For campaigns destroying net profit after accounting for COGS.",
+              color: "rose",
+              points: ["Negative Net Profit", "Ad Spend > MAAC (Max Acquisition Cost)", "Unsustainable ROAS"],
+            },
           ].map((card, i) => (
             <motion.div
               key={card.title}
@@ -236,13 +254,46 @@ export function Hero() {
               whileInView="visible"
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="rounded-2xl border border-white/5 bg-slate-900/50 p-8 backdrop-blur-sm transition-colors hover:border-blue-500/30"
+              className={`rounded-2xl border p-8 backdrop-blur-sm transition-colors ${
+                card.color === "blue"
+                  ? "border-blue-500/30 bg-blue-950/20"
+                  : card.color === "amber"
+                  ? "border-amber-500/30 bg-amber-950/20"
+                  : "border-rose-500/30 bg-rose-950/20"
+              }`}
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
+              <div
+                className={`flex h-12 w-12 items-center justify-center rounded-xl ${
+                  card.color === "blue"
+                    ? "bg-blue-500/15 text-blue-400"
+                    : card.color === "amber"
+                    ? "bg-amber-500/15 text-amber-400"
+                    : "bg-rose-500/15 text-rose-400"
+                }`}
+              >
                 <card.icon className="h-6 w-6" />
               </div>
-              <h3 className="mt-6 text-xl font-semibold text-white">{card.title}</h3>
+              <h3 className="mt-6 text-xl font-bold text-white tracking-wide">{card.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">{card.desc}</p>
+              
+              <div className="mt-8 space-y-3 border-t border-white/5 pt-6">
+                {card.points.map((point) => (
+                  <div key={point} className="flex items-center gap-3">
+                    <div
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                        card.color === "blue"
+                          ? "bg-blue-500/15 text-blue-300"
+                          : card.color === "amber"
+                          ? "bg-amber-500/15 text-amber-300"
+                          : "bg-rose-500/15 text-rose-300"
+                      }`}
+                    >
+                      <Check className="h-3 w-3" />
+                    </div>
+                    <span className="text-xs font-medium text-slate-300">{point}</span>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>
