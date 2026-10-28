@@ -1,24 +1,258 @@
 export function Privacy() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white p-6 lg:p-16 max-w-4xl mx-auto font-sans leading-relaxed">
+    <div className="min-h-screen bg-slate-950 text-white p-6 lg:p-16 max-w-4xl mx-auto font-sans leading-relaxed selection:bg-blue-500/30">
       <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
-      <p className="text-sm text-slate-400 mb-8">Last updated: October 2026</p>
-      
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">1. Information We Process</h2>
-      <p className="text-slate-300 text-sm mb-4">
-        ROASify ("we", "our", or "us") provides ad performance analysis tools for media buyers. Our platform operates using a manual text payload copy-and-paste method. Users manually copy raw ad performance data from their Facebook/Meta Ads Manager and paste it into ROASify for analysis. We do not require direct API access or credentials to your advertising accounts.
+      <p className="text-sm text-slate-400 mb-8">Last Updated: October 28, 2026</p>
+
+      {/* 1. Introduction */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">1. Introduction</h2>
+      <p className="text-slate-300 text-sm mb-3">
+        Welcome to ROASify (&ldquo;ROASify,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;).
+      </p>
+      <p className="text-slate-300 text-sm mb-3">
+        ROASify is a web-based application designed to help users analyze Facebook Ads campaign data, evaluate advertising performance, identify potential issues, and generate campaign insights and reports.
+      </p>
+      <p className="text-slate-300 text-sm mb-3">
+        This Privacy Policy explains what information we collect, how we use it, how it is processed and protected, and what rights you may have regarding your information when you use our website and services.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        By accessing or using ROASify, you acknowledge that you have read this Privacy Policy.
       </p>
 
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">2. Data Protection</h2>
+      {/* 2. Information We Collect */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">2. Information We Collect</h2>
       <p className="text-slate-300 text-sm mb-4">
-        Data processed through ROASify is strictly used to render analysis results. We do not sell, share, or monetize your advertising metrics.
+        Depending on how you use ROASify, we may collect the following categories of information.
       </p>
 
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">3. Contact Us</h2>
+      <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.1 Account Information</h3>
+      <p className="text-slate-300 text-sm mb-2">
+        When you create an account, we may collect information such as:
+      </p>
+      <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
+        <li>Name</li>
+        <li>Email address</li>
+        <li>Authentication information required to create and access your account</li>
+        <li>Account identifiers and related account information</li>
+      </ul>
       <p className="text-slate-300 text-sm mb-4">
-        If you have questions regarding this Privacy Policy, contact us at: <strong className="text-white">support@roasify.com</strong>
+        If you register or sign in using Google, certain account information may be provided by Google according to your authentication settings and permissions.
       </p>
 
+      <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.2 Subscription and Payment Information</h3>
+      <p className="text-slate-300 text-sm mb-2">
+        If you purchase a paid subscription, payment and billing information is processed by our payment provider, Lemon Squeezy.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        We may receive limited information about your subscription, such as your subscription status, billing plan, transaction status, and customer identifier, to manage your access to ROASify.
+      </p>
+      <p className="text-slate-300 text-sm mb-4">
+        Your payment card details are handled by the payment provider according to its own privacy and security practices. ROASify does not intend to store complete payment card details on its own servers.
+      </p>
+
+      <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.3 Facebook Ads Campaign Data</h3>
+      <p className="text-slate-300 text-sm mb-2">
+        You may provide Facebook Ads campaign data by uploading a supported file or entering or pasting data into the application, depending on the available features.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        This data may contain advertising metrics such as spend, impressions, clicks, purchases, revenue, and other campaign performance information.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        The campaign data you submit for analysis is processed locally within your browser. ROASify does not upload this submitted campaign data to its servers or transmit it to external services for analysis.
+      </p>
+      <p className="text-slate-300 text-sm mb-4">
+        Please ensure that any data you provide is appropriate for your use of ROASify and that you have the necessary rights or permissions to use it.
+      </p>
+
+      <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.4 Technical and Usage Information</h3>
+      <p className="text-slate-300 text-sm mb-2">
+        When you access the website, certain technical information may be processed by the website infrastructure or service providers. Depending on the services and configurations in use, this may include information such as browser type, device information, basic diagnostic data, and security-related logs.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        We use such information only where necessary for purposes such as operating the website, maintaining security, troubleshooting technical issues, and improving service reliability.
+      </p>
+
+      {/* 3. Account Registration and Authentication */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">3. Account Registration and Authentication</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        ROASify uses Supabase Authentication to support account registration and sign-in.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        You may be able to create an account using your name, email address, and password, or sign in using Google if that option is available.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        Authentication information is processed by the authentication provider to verify your identity and maintain your account session. We use the information necessary to manage account access and provide the service.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        Your account information is handled separately from the Facebook Ads campaign data that you submit for local browser-based analysis.
+      </p>
+
+      {/* 4. How We Use Information */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">4. How We Use Information</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        We may use information collected through ROASify to:
+      </p>
+      <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
+        <li>Create and manage user accounts.</li>
+        <li>Authenticate users and maintain secure access.</li>
+        <li>Manage subscriptions and verify subscription status.</li>
+        <li>Provide access to features available under your subscription.</li>
+        <li>Process payments and manage billing-related matters through our payment provider.</li>
+        <li>Respond to support requests and user inquiries.</li>
+        <li>Maintain website functionality, security, and reliability.</li>
+        <li>Diagnose technical problems and prevent misuse.</li>
+        <li>Comply with applicable legal obligations.</li>
+      </ul>
+      <p className="text-slate-300 text-sm mb-6">
+        We do not use your submitted Facebook Ads campaign data for server-side analysis. That data is processed locally in your browser to generate the results you request.
+      </p>
+
+      {/* 5. Cookies and Similar Technologies */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">5. Cookies and Similar Technologies</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        ROASify and its service providers may use cookies, browser storage, or similar technologies where necessary to support authentication, maintain sessions, remember relevant settings, protect the website, or provide essential functionality.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        The specific technologies used may depend on the website configuration and the services enabled.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        You can manage cookies through your browser settings. Disabling certain cookies or browser storage may affect your ability to sign in or use some features.
+      </p>
+
+      {/* 6. Data Processing, Storage, and Retention */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">6. Data Processing, Storage, and Retention</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        ROASify processes the Facebook Ads campaign data you provide directly within your browser to generate campaign performance analyses, metrics, insights, and reports.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        Your submitted campaign data is processed locally in your browser and is not uploaded to ROASify servers or transmitted to external services by ROASify for analysis. We do not store your submitted campaign data as persistent campaign records.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        The sample campaign data displayed in ROASify is predefined demonstration data included in the application. It is separate from the campaign data you submit for analysis.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        Account registration and authentication information are handled separately through Supabase Authentication. This account information is distinct from the Facebook Ads campaign data processed locally in your browser.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        Information associated with your account, subscription, payments, and technical operation may be retained for as long as reasonably necessary to provide the service, manage your subscription, maintain security, resolve disputes, and comply with applicable legal obligations. The retention practices of third-party service providers are governed by their respective policies.
+      </p>
+
+      {/* 7. Third-Party Service Providers */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">7. Third-Party Service Providers</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        ROASify relies on certain third-party providers to support its operations. Depending on the features you use and the website configuration, these may include:
+      </p>
+      <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
+        <li><strong className="text-white">Supabase:</strong> for account authentication and related authentication services.</li>
+        <li><strong className="text-white">Google:</strong> for Google sign-in, if you choose to use that option.</li>
+        <li><strong className="text-white">Lemon Squeezy:</strong> for payment processing and subscription management.</li>
+        <li><strong className="text-white">Website hosting and infrastructure providers:</strong> to make the website available and maintain its technical operation.</li>
+      </ul>
+      <p className="text-slate-300 text-sm mb-2">
+        These providers may process information necessary to perform their services. Their processing of personal information is governed by their respective privacy policies and terms.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        ROASify does not transmit your submitted Facebook Ads campaign data to these providers for analysis.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        We encourage you to review the relevant third-party privacy policies before using their services.
+      </p>
+
+      {/* 8. Data Security */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. Data Security</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        We take reasonable measures to protect the information associated with ROASify against unauthorized access, misuse, alteration, or disclosure.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        These measures may include the use of authentication services, access controls, and security practices appropriate to the website&apos;s operation.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        However, no website, internet transmission, or electronic storage method can be guaranteed to be completely secure. We cannot guarantee absolute security.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        You are responsible for maintaining the confidentiality of your login credentials and for using a secure device and browser when accessing your account.
+      </p>
+
+      {/* 9. Data Sharing and Disclosure */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">9. Data Sharing and Disclosure</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        We do not sell your personal information.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        We may share limited information when necessary with service providers that support account authentication, subscription management, payments, website hosting, and security, as described in this Privacy Policy.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        We may also disclose information where required by law, where necessary to respond to valid legal requests, to protect the rights and security of ROASify or its users, or to address suspected fraud or abuse.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        Your submitted Facebook Ads campaign data is processed locally in your browser and is not shared with external parties by ROASify for analysis.
+      </p>
+
+      {/* 10. Your Privacy Rights */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">10. Your Privacy Rights</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        Depending on your location and applicable law, you may have rights regarding your personal information, which may include the right to:
+      </p>
+      <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
+        <li>Request access to personal information associated with your account.</li>
+        <li>Request correction of inaccurate personal information.</li>
+        <li>Request deletion of your account or personal information, subject to applicable legal and operational requirements.</li>
+        <li>Object to or request restrictions on certain processing activities where applicable.</li>
+        <li>Withdraw consent where processing is based on consent.</li>
+        <li>Submit a privacy-related complaint to the relevant data protection authority.</li>
+      </ul>
+      <p className="text-slate-300 text-sm mb-2">
+        To make a privacy-related request, contact us using the email address provided in the Contact section below.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        We may need to verify your identity before responding to certain requests. Some information may need to be retained where required by law or where a legitimate operational or legal reason applies.
+      </p>
+
+      {/* 11. Children's Privacy */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">11. Children&apos;s Privacy</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        ROASify is not intended for children who are below the minimum age required to use the service under applicable law.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        We do not knowingly collect personal information from children in violation of applicable legal requirements. If you believe a child has provided personal information to us inappropriately, please contact us so that we can review the matter and take appropriate action.
+      </p>
+
+      {/* 12. International Data Processing */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">12. International Data Processing</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        ROASify and its third-party service providers may operate in different countries. As a result, account, subscription, payment, or technical information may be processed in countries other than the country where you live, subject to the applicable providers&apos; practices and relevant legal requirements.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        Where required, appropriate safeguards will be applied to international transfers of personal information.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        The Facebook Ads campaign data you submit for analysis is processed locally in your browser and is not transmitted to external services by ROASify for analysis.
+      </p>
+
+      {/* 13. Changes to This Privacy Policy */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">13. Changes to This Privacy Policy</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        We may update this Privacy Policy from time to time to reflect changes in ROASify, our service providers, our practices, or applicable legal requirements.
+      </p>
+      <p className="text-slate-300 text-sm mb-2">
+        When we make changes, we will update the &ldquo;Last Updated&rdquo; date at the top of this page. Where required by law, we will provide additional notice of significant changes.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        Your continued use of ROASify after an updated Privacy Policy becomes effective indicates your acknowledgment of the revised policy, to the extent permitted by applicable law.
+      </p>
+
+      {/* 14. Contact Us */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">14. Contact Us</h2>
+      <p className="text-slate-300 text-sm mb-2">
+        If you have questions about this Privacy Policy or wish to make a privacy-related request, contact us at:
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        Email: <strong className="text-white">support@roasify.com</strong>
+        <br />
+        <span className="text-slate-400 text-xs">Please use this email address for privacy questions, account-related requests, or concerns about how information is handled.</span>
+      </p>
+
+      {/* Back to Home Button */}
       <div className="mt-12 pt-6 border-t border-white/10">
         <a href="/" className="text-blue-400 hover:text-blue-300 text-sm font-medium">&larr; Back to Home</a>
       </div>
