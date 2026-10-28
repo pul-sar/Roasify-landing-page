@@ -662,12 +662,8 @@ export function Hero() {
                 className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
-                Start 7-Day Free Trial
+                Buy Now
               </Button>
-              
-              <p className="mt-3 text-center text-xs text-slate-500">
-                7-day free trial · No credit card required · Cancel anytime
-              </p>
               
               <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                 <Lock className="h-3 w-3" />
