@@ -17,6 +17,7 @@ import {
   Activity,
   Image as ImageIcon,
   AlertCircle,
+  User,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Testimonials } from "@/components/Testimonials";
@@ -49,6 +50,14 @@ export function Hero() {
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
               <Sparkles className="h-3.5 w-3.5" />
               AI-Powered Facebook Ads Audit & Profit Intelligence
+            </span>
+          </motion.div>
+
+          {/* Added 1 User indicator badge in Hero */}
+          <motion.div variants={fadeUp} initial="hidden" animate="visible" transition={{ delay: 0.05 }} className="mt-4 flex justify-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-900/80 px-3.5 py-1 text-xs font-medium text-blue-300 border border-blue-500/20">
+              <User className="h-3.5 w-3.5 text-blue-400" />
+              <span>For 1 User / Seat · Unlimited Ad Accounts & Stores</span>
             </span>
           </motion.div>
 
@@ -636,6 +645,13 @@ export function Hero() {
               <p className="mt-1 text-sm text-slate-500">
                 {billingCycle === "monthly" ? "Billed monthly" : "Billed annually at $948/year"}
               </p>
+              
+              {/* Added 1 User indicator badge */}
+              <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-slate-800/80 px-3 py-1 text-xs font-medium text-blue-300 border border-blue-500/20">
+                <User className="h-3.5 w-3.5 text-blue-400" />
+                <span>For 1 User / Seat</span>
+              </div>
+
               <ul className="mt-8 space-y-4">
                 {[
                   "Unlimited Facebook Ad Accounts & Client Stores",
@@ -646,6 +662,7 @@ export function Hero() {
                   "Custom Break-even ROAS & MAAC Thresholds",
                   "AI Creative Fatigue Tracker",
                   "Priority Email & Chat Support",
+                  "1 User / Seat Access",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
