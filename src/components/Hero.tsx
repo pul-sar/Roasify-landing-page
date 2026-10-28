@@ -97,7 +97,7 @@ export function Hero() {
             transition={{ delay: 0.4 }}
             className="mt-6 text-sm text-slate-500"
           >
-            7-day free trial · No credit card required · Cancel anytime
+            7-day free trial · Credit card required · Cancel anytime
           </motion.p>
         </div>
 
@@ -748,7 +748,7 @@ export function Hero() {
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
               <p className="text-xs text-slate-500">
-                7-day free trial · No credit card required · Cancel anytime
+                7-day free trial · Credit card required · Cancel anytime
               </p>
             </div>
           </div>
@@ -786,6 +786,7 @@ export function Hero() {
                 <li><a href="/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
                 <li><a href="/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
                 <li><a href="/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy</a></li>
+                <li><a href="/contact" className="text-sm text-blue-400 hover:text-blue-300 font-medium">Contact & Support</a></li>
               </ul>
             </div>
           </div>
