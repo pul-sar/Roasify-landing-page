@@ -60,6 +60,7 @@ export function PricingFooter() {
                   "AI Creative fatigue analysis",
                   "Real-Time Budget bleed protection",
                   "Executive PDF & CSV reports",
+                  "1 User / Seat Access",
                 ].map((feature) => (
                   <div key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-500/15">
