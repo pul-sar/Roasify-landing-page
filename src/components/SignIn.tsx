@@ -37,8 +37,8 @@ export function SignIn() {
 
         if (error) throw error;
 
-        // Redirection vers le dashboard
-        window.location.href = "https://roasify-pulse.vercel.app/";
+        // Redirection vers le dashboard sur le nouveau domaine
+        window.location.href = "https://platform.scaleflow.site/";
       }
     } catch (error: any) {
       if (error.message.includes("Invalid login credentials")) {
@@ -56,7 +56,7 @@ export function SignIn() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: 'https://roasify-pulse.vercel.app/',
+          redirectTo: 'https://platform.scaleflow.site/',
         },
       });
 
