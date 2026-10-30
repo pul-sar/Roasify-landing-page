@@ -32,7 +32,7 @@ export function Refund() {
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">3. Cancellation Policy</h2>
       <p className="text-slate-300 text-sm mb-2">
-        You may cancel your subscription through the available subscription management options or by contacting our support team at <strong className="text-white">support@roasify.com</strong>.
+        You may cancel your subscription through the available subscription management options or by contacting our support team at <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong>.
       </p>
       <p className="text-slate-300 text-sm mb-2">
         Cancellation stops future automatic renewals. Unless otherwise required by applicable law or stated in your checkout terms, you will retain access to the paid features until the end of your current billing period.
@@ -81,7 +81,7 @@ export function Refund() {
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">7. How to Request a Refund</h2>
       <p className="text-slate-300 text-sm mb-3">
-        To request a refund, email <strong className="text-white">support@roasify.com</strong> with the following information:
+        To request a refund, email <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong> with the following information:
       </p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-4 space-y-2">
         <li>The email address used for your purchase.</li>
@@ -123,7 +123,7 @@ export function Refund() {
         <strong className="text-white">ROASify Support</strong>
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Email: <strong className="text-white">support@roasify.com</strong>
+        Email: <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong>
         <br />
         <span className="text-slate-400 text-xs">Please include &ldquo;Refund Request&rdquo; or &ldquo;Subscription Cancellation&rdquo; in your email subject line to help us identify your request.</span>
       </p>
