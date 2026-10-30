@@ -15,7 +15,7 @@ export function Terms() {
         <p><strong className="text-slate-200">Company Name:</strong> EPRENEUR LTD</p>
         <p><strong className="text-slate-200">Company Registration Number:</strong> 15935515</p>
         <p><strong className="text-slate-200">Registered Address:</strong> 20 Wenlock Road, London, United Kingdom, N1 7GU</p>
-        <p><strong className="text-slate-200">Contact Email:</strong> support@roasify.com</p>
+        <p><strong className="text-slate-200">Contact Email:</strong> <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></p>
       </div>
 
       <p className="text-slate-300 text-sm mb-3">
@@ -457,7 +457,7 @@ export function Terms() {
         <p><strong className="text-slate-200">Company:</strong> EPRENEUR LTD</p>
         <p><strong className="text-slate-200">Company Registration Number:</strong> 15935515</p>
         <p><strong className="text-slate-200">Registered Address:</strong> 20 Wenlock Road, London, United Kingdom, N1 7GU</p>
-        <p><strong className="text-slate-200">Email:</strong> support@roasify.com</p>
+        <p><strong className="text-slate-200">Email:</strong> <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></p>
       </div>
       <p className="text-slate-300 text-sm mb-6">
         Please use this email address for questions regarding account access, subscription issues, or these Terms.
