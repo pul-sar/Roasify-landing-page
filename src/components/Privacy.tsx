@@ -247,7 +247,7 @@ export function Privacy() {
         If you have questions about this Privacy Policy or wish to make a privacy-related request, contact us at:
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Email: <strong className="text-white">support@roasify.com</strong>
+        Email: <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong>
         <br />
         <span className="text-slate-400 text-xs">Please use this email address for privacy questions, account-related requests, or concerns about how information is handled.</span>
       </p>
