@@ -629,7 +629,7 @@ export function Hero() {
               : "border-white/10 shadow-none"
           }`}>
             
-            {/* BEST VALUE BADGE (ظهر فقط في الخطة السنوية) */}
+            {/* BEST VALUE BADGE */}
             {billingCycle === "annual" && (
               <div className="absolute top-0 right-0">
                 <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
@@ -639,7 +639,7 @@ export function Hero() {
             )}
 
             <div className="relative">
-              <h3 className="text-xl font-semibold text-white">ROASify Pro</h3>
+              <h3 className="text-xl font-semibold text-white">ScaleFlow Pro</h3>
               <div className="mt-4 flex items-baseline gap-1">
                 <span className="font-serif text-5xl font-bold text-white">
                   ${billingCycle === "monthly" ? "99" : "79"}
@@ -654,7 +654,7 @@ export function Hero() {
                 {billingCycle === "monthly" ? (
                   <>
                     {[
-                      "Full access to ROASify",
+                      "Full access to ScaleFlow",
                       "Facebook Ads Campaign Analysis",
                       "Unlimited Facebook Ad Accounts & Client Stores",
                       "Unlimited CSV Data Exports",
@@ -719,10 +719,10 @@ export function Hero() {
         </div>
         <div className="mt-12 space-y-4">
           {[
-            { q: "How does ROASify calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
-            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ROASify works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
+            { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
+            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
             { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
-            { q: "Can I use ROASify for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your single subscription." },
+            { q: "Can I use ScaleFlow for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your single subscription." },
           ].map((item, i) => (
             <div
               key={i}
@@ -753,7 +753,7 @@ export function Hero() {
 
         <div className="mt-8 text-center">
           <p className="text-sm text-slate-400">
-            Have a specific question? Contact our priority support at <a href="mailto:support@roasify.com" className="text-blue-400 hover:underline">support@roasify.com</a>
+            Have a specific question? Contact our priority support at <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a>
           </p>
         </div>
       </section>
@@ -800,7 +800,7 @@ export function Hero() {
                   <TrendingUp className="h-5 w-5 text-white" strokeWidth={2.5} />
                 </div>
                 <span className="font-serif text-xl font-bold tracking-tight text-white">
-                  ROAS<span className="text-blue-400">ify</span>
+                  Scale<span className="text-blue-400">flow</span>
                 </span>
               </div>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
@@ -827,7 +827,7 @@ export function Hero() {
           </div>
           <div className="mt-12 border-t border-white/5 pt-8 text-center">
             <p className="text-sm text-slate-500">
-              © {new Date().getFullYear()} ROASify. All rights reserved. Payments securely processed by Lemon Squeezy.
+              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Payments securely processed by Lemon Squeezy.
             </p>
           </div>
         </div>
