@@ -67,10 +67,10 @@ export function AuthLayout({ children, onBackToHome }: AuthLayoutProps) {
           <p className="mt-8 text-center text-sm text-slate-400">
             Need assistance? Contact our team at{" "}
             <a
-              href="mailto:support@roasify.com"
+              href="mailto:support@scaleflow.site"
               className="font-medium text-blue-400 underline-offset-4 hover:text-blue-300 hover:underline"
             >
-              support@roasify.com
+              support@scaleflow.site
             </a>
           </p>
         </div>
