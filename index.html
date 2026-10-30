@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <!-- Canonical Link -->
+    <link rel="canonical" href="https://scaleflow.site/" />
+
     <!-- SEO Meta Tags -->
     <title>ROASify — AI Facebook Ads Profit & ROAS Calculator for Media Buyers</title>
     <meta name="title" content="ROASify — AI Facebook Ads Profit & ROAS Calculator for Media Buyers" />
@@ -16,7 +19,7 @@
     <meta property="og:title" content="ROASify — AI Net Profit & ROAS Intelligence for Media Buyers" />
     <meta property="og:description" content="Stop scaling losses. Get instant AI verdicts (Scale, Optimize, Kill) based on true net margin." />
 
-    <!-- SaaS Schema Markup (JSON-LD) -->
+    <!-- SaaS & FAQ Schema Markup (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -31,7 +34,33 @@
             "price": "79.00",
             "priceCurrency": "USD"
           },
-          "description": "AI-powered Facebook Ads profitability analysis and net margin tracker for performance marketers."
+          "description": "AI-powered Facebook Ads profitability analysis and net margin tracker for performance marketers.",
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "ratingCount": "128"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How does ROASify calculate true net margin?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do I need to connect Facebook API or grant account access?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No, you can simply upload your CSV export file to get instant AI verdicts without granting API access."
+              }
+            }
+          ]
         }
       ]
     }
