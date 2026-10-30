@@ -31,7 +31,7 @@ export function SignUp() {
 
       if (error) throw error;
 
-      window.location.href = "https://roasify-pulse.vercel.app/";
+      window.location.href = "https://platform.scaleflow.site/";
     } catch (error: any) {
       // تحويل الرسالة إلى نص احترافي إذا كان الإيميل مستخدماً من قبل
       if (error.message.includes("already registered")) {
@@ -49,7 +49,7 @@ export function SignUp() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: 'https://roasify-pulse.vercel.app/',
+          redirectTo: 'https://platform.scaleflow.site/',
         },
       });
 
