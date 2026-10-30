@@ -39,7 +39,7 @@ export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
             <TrendingUp className="h-5 w-5 text-white" strokeWidth={2.5} />
           </div>
           <span className="font-serif text-xl font-bold tracking-tight text-white">
-            ROAS<span className="text-blue-400">ify</span>
+            Scale<span className="text-blue-400">flow</span>
           </span>
         </a>
 
