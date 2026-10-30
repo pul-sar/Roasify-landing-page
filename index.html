@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <!-- SaaS & FAQ Schema Markup (JSON-LD) -->
+    <!-- Advanced SaaS, FAQ, Breadcrumb & Entity Stacking Schema Markup (Rich Snippets Force) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -41,6 +41,7 @@
         {
           "@type": "SoftwareApplication",
           "name": "ROASify",
+          "url": "https://scaleflow.site/",
           "sameAs": [
             "https://www.wikidata.org/wiki/Q7397",
             "https://en.wikipedia.org/wiki/Digital_marketing"
@@ -56,7 +57,9 @@
           "aggregateRating": {
             "@type": "AggregateRating",
             "ratingValue": "4.9",
-            "ratingCount": "128"
+            "ratingCount": "128",
+            "bestRating": "5",
+            "worstRating": "1"
           }
         },
         {
@@ -76,6 +79,14 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "No, you can simply upload your CSV export file to get instant AI verdicts without granting API access."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does ROASify detect ad fatigue?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Our AI audit tool analyzes frequency spikes, CTR decay curves, and cost-per-acquisition trends to flag fatigued ad creatives before they drain your budget."
               }
             }
           ]
