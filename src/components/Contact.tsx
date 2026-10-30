@@ -19,7 +19,7 @@ export function Contact() {
         <p><strong className="text-slate-200">Company:</strong> EPRENEUR LTD</p>
         <p><strong className="text-slate-200">Company Number:</strong> 15935515</p>
         <p><strong className="text-slate-200">Registered Address:</strong> 20 Wenlock Road, London, United Kingdom, N1 7GU</p>
-        <p><strong className="text-slate-200">Support Email:</strong> <a href="mailto:support@roasify.com" className="text-blue-400 hover:underline">support@roasify.com</a></p>
+        <p><strong className="text-slate-200">Support Email:</strong> <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></p>
       </div>
       <p className="text-slate-300 text-sm mb-3">
         <strong className="text-white">Support Hours:</strong> Monday–Friday, excluding public holidays.
@@ -99,7 +99,7 @@ export function Contact() {
         <p><strong className="text-slate-200">Registered Address:</strong> 20 Wenlock Road, London, United Kingdom, N1 7GU</p>
       </div>
       <p className="text-slate-300 text-sm mb-8">
-        For all support enquiries, please email <a href="mailto:support@roasify.com" className="text-blue-400 hover:underline">support@roasify.com</a>.
+        For all support enquiries, please email <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a>.
       </p>
 
       {/* Back to Home Button */}
