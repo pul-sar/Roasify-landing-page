@@ -1,15 +1,16 @@
 import React from 'react';
-import Navbar from './Navbar';
-import Hero from './Hero';
-import Features from './Features';
-import InstantInsights from './InstantInsights';
-import Testimonials from './Testimonials';
-import PricingFooter from './PricingFooter';
+import { Navbar } from './Navbar';
+import { Hero } from './Hero';
+import { Features } from './Features';
+import { InstantInsights } from './InstantInsights';
+import { Testimonials } from './Testimonials';
+import { PricingFooter } from './PricingFooter';
 import { Button } from './ui/button';
 
 export default function AppSumoLanding() {
   const handleRedeemClick = () => {
-    window.location.href = '/redeem'; // Redirige vers votre page de validation de code
+    // توجيه مباشر نحو منصة العمل وتفعيل الكود
+    window.location.href = 'https://plateform.scalflower.site/redeem';
   };
 
   return (
@@ -19,7 +20,7 @@ export default function AppSumoLanding() {
         <span>🎉 Offre exclusive AppSumo – Activez votre licence Lifetime !</span>
         <button 
           onClick={handleRedeemClick} 
-          className="underline font-bold hover:text-gray-200 transition-colors ml-2"
+          className="underline font-bold hover:text-gray-200 transition-colors ml-2 cursor-pointer"
         >
           Activer mon code &rarr;
         </button>
@@ -50,7 +51,7 @@ export default function AppSumoLanding() {
             Un seul paiement. Accès à vie.
           </h2>
           <p className="text-gray-400 mt-4 max-w-2xl mx-auto">
-            Évitez les abonnements mensuels. Utilisez votre code AppSumo pour débloquer ScaleFlow.
+            Évitez les abonnements mensuels. Utilisez votre code AppSumo pour débloquer ScaleFlower.
           </p>
         </div>
 
@@ -66,7 +67,7 @@ export default function AppSumoLanding() {
           <div className="mt-8 space-y-4">
             <Button 
               onClick={handleRedeemClick} 
-              className="w-full py-4 text-lg font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-lg shadow-blue-600/30 transition-all duration-200"
+              className="w-full py-4 text-lg font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl shadow-lg shadow-blue-600/30 transition-all duration-200 cursor-pointer"
             >
               🚀 Saisir et Activer mon Code AppSumo
             </Button>
