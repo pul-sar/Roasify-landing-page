@@ -594,15 +594,18 @@ export function Hero() {
       {/* TESTIMONIALS SECTION */}
       <Testimonials />
 
-      {/* PRICING SECTION */}
+      {/* PRICING SECTION (ZIDNA FIH 2 PLANS: STARTER $49 & PRO TOGGLE 99/79) */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            One Plan. Unlimited Scale.
+            Flexible Plans. Unlimited Scale.
           </h2>
+          <p className="mt-4 text-slate-400 text-lg">
+            Choose the plan that fits your scale. Upgrade anytime.
+          </p>
         </div>
 
-        {/* Billing Toggle */}
+        {/* Billing Toggle (Dyal Pro Plan) */}
         <div className="mt-10 flex items-center justify-center gap-4">
           <span className={`text-sm font-medium transition-colors ${billingCycle === "monthly" ? "text-white" : "text-slate-500"}`}>
             Monthly
@@ -622,10 +625,53 @@ export function Hero() {
           </span>
         </div>
 
-        <div className="mx-auto mt-20 max-w-md">
-          <div className={`relative overflow-hidden rounded-2xl border bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm transition-all duration-300 ${
+        {/* 2 PLANS GRID: STARTER ($49) & PRO ($99/$79) */}
+        <div className="mx-auto mt-16 grid grid-cols-1 gap-8 max-w-4xl md:grid-cols-2 items-stretch">
+          
+          {/* 1. STARTER PLAN ($49/mo) */}
+          <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
+            <div>
+              <h3 className="text-xl font-semibold text-white">Starter Media Buyer</h3>
+              <div className="mt-4 flex items-baseline gap-1">
+                <span className="font-serif text-5xl font-bold text-white">$49</span>
+                <span className="text-lg text-slate-400">/ month</span>
+              </div>
+              <p className="mt-1 text-sm text-slate-500">Billed monthly</p>
+              
+              <ul className="mt-8 space-y-4">
+                {[
+                  "Max 2 Ad Accounts / Client Stores",
+                  "1 to 2 Daily Analytics Updates",
+                  "Last 30 Days Data History",
+                  "Zero-Pixel Manual Input",
+                  "True Net Profit & ROAS Calculator",
+                  "Standard Email Support",
+                ].map((feature) => (
+                  <li key={feature} className="flex items-center gap-3">
+                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                      <Check className="h-3 w-3 text-blue-300" />
+                    </div>
+                    <span className="text-sm text-slate-300">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-8">
+              <Button
+                size="lg"
+                onClick={handleStartTrial}
+                className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
+              >
+                Get Started Basic
+              </Button>
+            </div>
+          </div>
+
+          {/* 2. PRO PLAN ($99 Monthly / $79 Annual) */}
+          <div className={`relative overflow-hidden rounded-2xl border bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 ${
             billingCycle === "annual" 
-              ? "border-blue-500/60 shadow-blue-500/20 ring-1 ring-blue-500/50" 
+              ? "border-blue-500/60 shadow-blue-500/20 ring-1 ring-blue-500/50 scale-105 bg-slate-900" 
               : "border-white/10 shadow-none"
           }`}>
             
@@ -638,7 +684,7 @@ export function Hero() {
               </div>
             )}
 
-            <div className="relative">
+            <div>
               <h3 className="text-xl font-semibold text-white">ScaleFlow Pro</h3>
               <div className="mt-4 flex items-baseline gap-1">
                 <span className="font-serif text-5xl font-bold text-white">
@@ -691,11 +737,13 @@ export function Hero() {
                   </>
                 )}
               </ul>
-              
+            </div>
+
+            <div className="mt-8">
               <Button
                 size="lg"
                 onClick={handleBuyNow}
-                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
                 Buy Now
@@ -707,6 +755,7 @@ export function Hero() {
               </p>
             </div>
           </div>
+
         </div>
       </section>
 
