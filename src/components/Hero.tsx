@@ -605,7 +605,7 @@ export function Hero() {
         </div>
 
         {/* 3 PLANS GRID: STARTER ($49), PRO MONTHLY ($99) & PRO ANNUAL ($79) */}
-        <div className="mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl md:grid-cols-3 items-stretch">
+        <div className="mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl lg:grid-cols-3 items-stretch">
           
           {/* 1. STARTER PLAN ($49/mo) */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
@@ -695,7 +695,7 @@ export function Hero() {
           </div>
 
           {/* 3. PRO PLAN - ANNUAL ($79/mo) */}
-          <div className="relative overflow-hidden rounded-2xl border border-blue-500/60 shadow-blue-500/20 ring-1 ring-blue-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 md:scale-105">
+          <div className="relative overflow-hidden rounded-2xl border border-blue-500/60 shadow-blue-500/20 ring-1 ring-blue-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 lg:scale-105">
             
             {/* BEST VALUE BADGE */}
             <div className="absolute top-0 right-0">
