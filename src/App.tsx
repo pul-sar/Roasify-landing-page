@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
+import { Pricing } from "@/components/Pricing"; // Ila kan Pricing m-froudi hna
 import { SignIn } from "@/components/SignIn";
 import { SignUp } from "@/components/SignUp";
 import { ResetPassword } from "@/components/ResetPassword";
@@ -40,7 +41,7 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages (مسارات الصفحات القانونية داخل اللاندينج باج)
+  // 4. Legal Pages
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
@@ -73,6 +74,7 @@ export default function App() {
       
       <main className="relative z-10">
         <Hero />
+        <Pricing /> {/* Zidnahom hna bash ytbano f l-landing page m-wora l-Hero */}
       </main>
     </div>
   );
