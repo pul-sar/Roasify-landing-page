@@ -24,7 +24,7 @@ export default function AppSumoLanding() {
         </button>
       </div>
 
-      {/* 2. Enterprise Navbar (AppSumo Version) */}
+      {/* 2. Enterprise Navbar */}
       <header className="relative z-40 border-b border-gray-800/60 bg-[#030712]/80 backdrop-blur-xl sticky top-0">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -44,7 +44,7 @@ export default function AppSumoLanding() {
         </div>
       </header>
 
-      {/* 3. Hero / Intro Section ("Stop Scaling Losses") */}
+      {/* 3. Hero Section */}
       <section className="relative z-10 pt-24 pb-16 px-4 text-center max-w-5xl mx-auto">
         <span className="bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider mb-6 inline-block">
           ✨ AI-Powered Facebook Ads Profit Intelligence
@@ -65,7 +65,98 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
-      {/* 4. Core Features Overview (True Net Margin, Break-even, AI Budget Bleed) */}
+      {/* 4. Interactive Table Dashboard Preview (Matching the Image) */}
+      <section className="relative z-10 py-12 px-4 max-w-6xl mx-auto">
+        <div className="bg-[#0B0F19]/90 border border-gray-800/80 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-xl">
+          
+          {/* Top Window Bar */}
+          <div className="flex items-center justify-between pb-6 border-b border-gray-800/80">
+            <div className="flex items-center gap-2">
+              <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+              <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+              <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+            </div>
+            <span className="text-xs text-gray-400 font-mono flex items-center gap-1">✨ AI-Powered Audit Active</span>
+          </div>
+
+          {/* Metric Cards inside Dashboard */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
+            <div className="bg-[#030712] p-5 rounded-2xl border border-gray-800/80">
+              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">Net Profit</span>
+              <div className="text-3xl font-black text-white mt-2">$48,915</div>
+              <span className="text-xs text-emerald-400 mt-1 block font-semibold">↑ +18.2% vs prev</span>
+            </div>
+            <div className="bg-[#030712] p-5 rounded-2xl border border-gray-800/80">
+              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">Break-Even Roas</span>
+              <div className="text-3xl font-black text-white mt-2">2.14x</div>
+              <span className="text-xs text-gray-400 mt-1 block">Target: 3.00x</span>
+            </div>
+            <div className="bg-[#030712] p-5 rounded-2xl border border-gray-800/80 flex flex-col justify-between">
+              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">AI Verdict</span>
+              <div className="mt-2 flex items-center justify-between">
+                <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full">↗ SCALE</span>
+              </div>
+              <span className="text-[11px] text-gray-400 mt-1 block">Lookalike · Warm</span>
+            </div>
+          </div>
+
+          {/* Data Table */}
+          <div className="overflow-x-auto mt-6">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead>
+                <tr className="border-b border-gray-800 text-gray-400 text-xs font-bold uppercase tracking-wider">
+                  <th className="py-3 px-4">Campaign</th>
+                  <th className="py-3 px-4">Spend</th>
+                  <th className="py-3 px-4">Revenue</th>
+                  <th className="py-3 px-4">Roas</th>
+                  <th className="py-3 px-4 text-right">AI Verdict</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-800/60 text-gray-300 font-medium text-xs md:text-sm">
+                <tr className="hover:bg-gray-900/50 transition-colors">
+                  <td className="py-4 px-4 flex items-center gap-2 text-white font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span> Q4 Holiday Retargeting
+                  </td>
+                  <td className="py-4 px-4 text-gray-400">$4,280</td>
+                  <td className="py-4 px-4 text-gray-300">$21,300</td>
+                  <td className="py-4 px-4 text-emerald-400 font-bold">4.98x</td>
+                  <td className="py-4 px-4 text-right">
+                    <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2.5 py-1 rounded">SCALE</span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-gray-900/50 transition-colors">
+                  <td className="py-4 px-4 flex items-center gap-2 text-white font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-amber-400"></span> Cart Abandonment v3
+                  </td>
+                  <td className="py-4 px-4 text-gray-400">$3,200</td>
+                  <td className="py-4 px-4 text-gray-300">$5,120</td>
+                  <td className="py-4 px-4 text-amber-400 font-bold">1.60x</td>
+                  <td className="py-4 px-4 text-right">
+                    <span className="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2.5 py-1 rounded">OPTIMIZE</span>
+                  </td>
+                </tr>
+                <tr className="hover:bg-gray-900/50 transition-colors">
+                  <td className="py-4 px-4 flex items-center gap-2 text-white font-semibold">
+                    <span className="w-2 h-2 rounded-full bg-rose-500"></span> Broad Audience Test
+                  </td>
+                  <td className="py-4 px-4 text-gray-400">$2,100</td>
+                  <td className="py-4 px-4 text-gray-300">$1,820</td>
+                  <td className="py-4 px-4 text-rose-400 font-bold">0.86x</td>
+                  <td className="py-4 px-4 text-right">
+                    <span className="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold px-2.5 py-1 rounded">KILL</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-6 pt-4 border-t border-gray-800 text-center text-xs text-gray-500 font-medium">
+            🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Core Features Overview */}
       <section className="relative z-10 py-16 px-4 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl shadow-xl">
@@ -82,30 +173,6 @@ export default function AppSumoLanding() {
             <div className="w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-xl mb-6">🛡️</div>
             <h3 className="text-xl font-bold text-white">AI Budget Bleed Protection</h3>
             <p className="text-gray-400 text-sm mt-3 leading-relaxed">Spot underperforming ad sets draining your margin before they waste your weekly budget with automated AI detection.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Creative Analysis & Budget Bleed UI Preview */}
-      <section className="relative z-10 py-12 px-4 max-w-6xl mx-auto">
-        <div className="bg-[#0B0F19]/90 border border-gray-800/80 rounded-3xl p-6 md:p-8 shadow-2xl">
-          <div className="flex items-center justify-between pb-4 border-b border-gray-800">
-            <span className="text-xs text-blue-400 font-bold uppercase tracking-wider">AI Creative Fatigue Analysis</span>
-            <span className="text-xs text-gray-500 font-mono">Live Monitor</span>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-            <div className="bg-[#030712] p-4 rounded-xl border border-gray-800">
-              <div className="flex justify-between items-center mb-2"><span className="text-xs text-white font-bold">Ad #412 - Video A</span><span className="text-[10px] bg-rose-500/20 text-rose-400 px-2 py-0.5 rounded font-bold">Fatigue</span></div>
-              <p className="text-[11px] text-gray-400">CPA: $24.80 | ROAS: 0.9x</p>
-            </div>
-            <div className="bg-[#030712] p-4 rounded-xl border border-gray-800">
-              <div className="flex justify-between items-center mb-2"><span className="text-xs text-white font-bold">Ad #418 - Static B</span><span className="text-[10px] bg-amber-500/20 text-amber-400 px-2 py-0.5 rounded font-bold">Optimize</span></div>
-              <p className="text-[11px] text-gray-400">CPA: $18.50 | ROAS: 2.4x</p>
-            </div>
-            <div className="bg-[#030712] p-4 rounded-xl border border-gray-800">
-              <div className="flex justify-between items-center mb-2"><span className="text-xs text-white font-bold">Ad #421 - Video C</span><span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-bold">Healthy</span></div>
-              <p className="text-[11px] text-gray-400">CPA: $12.10 | ROAS: 4.2x</p>
-            </div>
           </div>
         </div>
       </section>
@@ -145,7 +212,7 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
-      {/* 7. AI-Driven Financial Verdicts (Scale, Optimize, Kill) */}
+      {/* 7. AI-Driven Financial Verdicts */}
       <section className="relative z-10 py-20 px-4 max-w-6xl mx-auto text-center border-t border-gray-800/40">
         <h2 className="text-3xl md:text-5xl font-black text-white mb-16">AI-Driven Financial Verdicts For Every Campaign.</h2>
         
