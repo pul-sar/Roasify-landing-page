@@ -255,7 +255,7 @@ export function Hero() {
               <span className="h-3 w-3 rounded-full bg-blue-400/80" />
             </div>
             <span className="text-[11px] font-medium text-indigo-400 flex items-center gap-1">
-              <Sparkles className="h-3 w-3" /> AI Creative Fatigue & Burnout Analysis
+              <Sparkles className="h-3 w-3" /> AI Creative Fatigue Analysis
             </span>
           </div>
           <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
@@ -337,13 +337,13 @@ export function Hero() {
               <span className="h-3 w-3 rounded-full bg-blue-400/80" />
             </div>
             <span className="text-[11px] font-medium text-blue-400 flex items-center gap-1">
-              <Sparkles className="h-3 w-3" /> AI Predictive Protection & Burnout Predictor
+              <Sparkles className="h-3 w-3" /> AI Predictive Protection
             </span>
           </div>
           <div className="p-6">
             <div className="mb-6">
-              <h3 className="text-lg font-semibold text-white">AI Budget Bleed Protection & Margin Cliff Alerts</h3>
-              <p className="mt-1 text-sm text-slate-400">Detect ad spend draining your net profit before it scales with AI intelligence and frequency tracking.</p>
+              <h3 className="text-lg font-semibold text-white">AI Budget Bleed Protection</h3>
+              <p className="mt-1 text-sm text-slate-400">Detect ad spend draining your net profit before it scales with AI intelligence.</p>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-6">
@@ -353,7 +353,7 @@ export function Hero() {
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-white">Campaign: Broad Prospecting</div>
-                    <div className="text-xs text-rose-300">Status: AI Budget Bleed Warning (Margin Cliff)</div>
+                    <div className="text-xs text-rose-300">Status: AI Budget Bleed Warning</div>
                   </div>
                 </div>
                 <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
@@ -368,7 +368,7 @@ export function Hero() {
                   </div>
                   <div>
                     <div className="text-sm font-semibold text-white">Campaign: Retargeting v2</div>
-                    <div className="text-xs text-amber-300">Status: Margin Compression / Burnout Risk</div>
+                    <div className="text-xs text-amber-300">Status: Margin Compression</div>
                   </div>
                 </div>
                 <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
@@ -381,7 +381,7 @@ export function Hero() {
               {[
                 "Instant AI detection of profit-draining campaigns",
                 "True COGS & MAAC threshold tracking",
-                "Multi-Campaign Comparative Matrix & PDF Reporting",
+                "Stop burning ad spend on unviable creatives",
               ].map((feature) => (
                 <div key={feature} className="flex items-center gap-3">
                   <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -443,7 +443,7 @@ export function Hero() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
                       <BadgeCheck className="h-7 w-7" />
                     </div>
-                    <span className="text-sm font-semibold text-blue-300">AI Net Margin & Matrix Calculated</span>
+                    <span className="text-sm font-semibold text-blue-300">AI Net Margin Calculated</span>
                   </div>
                   <div className="space-y-2 p-4 text-xs">
                     <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
@@ -594,13 +594,12 @@ export function Hero() {
       {/* TESTIMONIALS SECTION */}
       <Testimonials />
 
-      {/* PRICING SECTION - 2 TIERS: BASIC ($49/mo) & PRO ($99/mo) */}
+      {/* PRICING SECTION */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Flexible Pricing For Solo Media Buyers & Agencies.
+            One Plan. Unlimited Scale.
           </h2>
-          <p className="mt-4 text-slate-400">Choose the plan that fits your scale. Upgrade anytime.</p>
         </div>
 
         {/* Billing Toggle */}
@@ -619,108 +618,95 @@ export function Hero() {
             />
           </button>
           <span className={`text-sm font-medium transition-colors ${billingCycle === "annual" ? "text-white" : "text-slate-500"}`}>
-            Annual <span className="ml-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-300 border border-emerald-500/30">Save Big</span>
+            Annual <span className="ml-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-xs font-semibold text-emerald-300 border border-emerald-500/30">Save $240</span>
           </span>
         </div>
 
-        <div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-8 lg:grid-cols-2">
-          
-          {/* BASIC PLAN ($49/mo) */}
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-xl backdrop-blur-sm">
-            <h3 className="text-xl font-semibold text-white">Starter Media Buyer</h3>
-            <div className="mt-4 flex items-baseline gap-1">
-              <span className="font-serif text-5xl font-bold text-white">
-                ${billingCycle === "monthly" ? "49" : "39"}
-              </span>
-              <span className="text-lg text-slate-400">/ month</span>
+        <div className="mx-auto mt-20 max-w-md">
+          <div className={`relative overflow-hidden rounded-2xl border bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm transition-all duration-300 ${
+            billingCycle === "annual" 
+              ? "border-blue-500/60 shadow-blue-500/20 ring-1 ring-blue-500/50" 
+              : "border-white/10 shadow-none"
+          }`}>
+            
+            {/* BEST VALUE BADGE */}
+            {billingCycle === "annual" && (
+              <div className="absolute top-0 right-0">
+                <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
+                  <Sparkles className="h-3.5 w-3.5" /> BEST VALUE
+                </span>
+              </div>
+            )}
+
+            <div className="relative">
+              <h3 className="text-xl font-semibold text-white">ScaleFlow Pro</h3>
+              <div className="mt-4 flex items-baseline gap-1">
+                <span className="font-serif text-5xl font-bold text-white">
+                  ${billingCycle === "monthly" ? "99" : "79"}
+                </span>
+                <span className="text-lg text-slate-400">/ month</span>
+              </div>
+              <p className="mt-1 text-sm text-slate-500">
+                {billingCycle === "monthly" ? "Billed monthly" : "Billed annually at $948/year"}
+              </p>
+              
+              <ul className="mt-8 space-y-4">
+                {billingCycle === "monthly" ? (
+                  <>
+                    {[
+                      "Full access to ScaleFlow",
+                      "Facebook Ads Campaign Analysis",
+                      "Unlimited Facebook Ad Accounts & Client Stores",
+                      "Unlimited CSV Data Exports",
+                      "True Net Margin & Product COGS Analysis",
+                      "AI-Powered Automated Scale, Optimize, & Kill Verdicts",
+                      "Real-Time AI Budget Bleed Protection & Alerts",
+                      "Custom Break-even ROAS & MAAC Thresholds",
+                      "Priority Email & Chat Support",
+                      "One Individual Account",
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                          <Check className="h-3 w-3 text-blue-300" />
+                        </div>
+                        <span className="text-sm text-slate-300">{feature}</span>
+                      </li>
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    {[
+                      "Everything included in Monthly",
+                      "One individual account",
+                      "Save $240 compared with monthly billing",
+                      "One annual payment instead of 12 monthly payments",
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                          <Check className="h-3 w-3 text-blue-300" />
+                        </div>
+                        <span className="text-sm text-slate-300">{feature}</span>
+                      </li>
+                    ))}
+                  </>
+                )}
+              </ul>
+              
+              <Button
+                size="lg"
+                onClick={handleBuyNow}
+                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+              >
+                Buy Now
+              </Button>
+              
+              <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                <Lock className="h-3 w-3" />
+                Secure checkout powered by Lemon Squeezy
+              </p>
             </div>
-            <p className="mt-1 text-sm text-slate-500">
-              {billingCycle === "monthly" ? "Billed monthly" : "Billed annually"}
-            </p>
-            
-            <ul className="mt-8 space-y-4">
-              {[
-                "Max 2 Ad Accounts / Client Stores",
-                "1 to 2 Daily Analytics Updates",
-                "Last 30 Days Data History",
-                "Zero-Pixel Manual Input",
-                "True Net Profit & ROAS Calculator",
-                "❌ No CSV / PDF Data Exports",
-                "❌ No AI Creative Fatigue or Burnout Predictor",
-                "Standard Email Support",
-              ].map((feature) => (
-                <li key={feature} className="flex items-center gap-3">
-                  <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${feature.startsWith("❌") ? "bg-rose-500/15 text-rose-400" : "bg-blue-500/15 text-blue-300"}`}>
-                    {feature.startsWith("❌") ? <span className="text-xs">×</span> : <Check className="h-3 w-3 text-blue-300" />}
-                  </div>
-                  <span className="text-sm text-slate-300">{feature}</span>
-                </li>
-              ))}
-            </ul>
-            
-            <Button
-              size="lg"
-              onClick={handleBuyNow}
-              className="mt-8 w-full bg-slate-800 text-white hover:bg-slate-700 cursor-pointer border border-white/10"
-            >
-              Get Started Basic
-            </Button>
           </div>
-
-          {/* PRO PLAN ($99/mo) */}
-          <div className="relative overflow-hidden rounded-2xl border border-blue-500/60 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm ring-1 ring-blue-500/50">
-            <div className="absolute top-0 right-0">
-              <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
-                <Sparkles className="h-3.5 w-3.5" /> BEST VALUE
-              </span>
-            </div>
-
-            <h3 className="text-xl font-semibold text-white">Agency & Pro Scale</h3>
-            <div className="mt-4 flex items-baseline gap-1">
-              <span className="font-serif text-5xl font-bold text-white">
-                ${billingCycle === "monthly" ? "99" : "79"}
-              </span>
-              <span className="text-lg text-slate-400">/ month</span>
-            </div>
-            <p className="mt-1 text-sm text-slate-500">
-              {billingCycle === "monthly" ? "Billed monthly" : "Billed annually"}
-            </p>
-            
-            <ul className="mt-8 space-y-4">
-              {[
-                "Unlimited Facebook Ad Accounts & Client Stores",
-                "Unlimited Daily Analytics Updates",
-                "Unlimited Full Data History",
-                "✅ Unlimited CSV & White-Label PDF Reports",
-                "✅ AI Creative Fatigue & Burnout Predictor",
-                "✅ Multi-Campaign Comparative Matrix",
-                "✅ Real-Time AI Budget Bleed Protection",
-                "Priority Email & Live Chat Support",
-              ].map((feature) => (
-                <li key={feature} className="flex items-center gap-3">
-                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
-                    <Check className="h-3 w-3 text-blue-300" />
-                  </div>
-                  <span className="text-sm text-slate-300">{feature}</span>
-                </li>
-              ))}
-            </ul>
-            
-            <Button
-              size="lg"
-              onClick={handleBuyNow}
-              className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-              style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
-            >
-              Get Pro Access
-            </Button>
-            
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
-              <Lock className="h-3 w-3" />
-              Secure checkout powered by Lemon Squeezy
-            </p>
-          </div>
-
         </div>
       </section>
 
@@ -734,9 +720,9 @@ export function Hero() {
         <div className="mt-12 space-y-4">
           {[
             { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
-            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads exports. No complex API integrations, pixel setups, or client account permissions required." },
-            { q: "How does Budget Bleed Protection & Fatigue Analysis work?", a: "Our AI automatically flags campaigns and creatives where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or where frequency triggers creative burnout." },
-            { q: "Can I use ScaleFlow for multiple clients or ad accounts?", a: "Yes! Under the Pro plan you can analyze unlimited Facebook ad accounts and client stores, while Basic supports up to 2 stores." },
+            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
+            { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
+            { q: "Can I use ScaleFlow for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your single subscription." },
           ].map((item, i) => (
             <div
               key={i}
