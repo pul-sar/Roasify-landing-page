@@ -4,7 +4,8 @@ import { Hero } from './Hero';
 import { Features } from './Features';
 import { InstantInsights } from './InstantInsights';
 import { Testimonials } from './Testimonials';
-import { PricingFooter } from './PricingFooter';
+import { FAQ } from './FAQ';
+import { Footer } from './Footer';
 import { Button } from './ui/button';
 
 export default function AppSumoLanding() {
@@ -14,7 +15,7 @@ export default function AppSumoLanding() {
 
   return (
     <div className="min-h-screen bg-[#030712] text-white selection:bg-blue-500 selection:text-white">
-      {/* 1. Clean AppSumo Top Banner */}
+      {/* 1. AppSumo Top Banner */}
       <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-center py-3 px-4 text-sm font-bold flex items-center justify-center gap-3 shadow-lg">
         <span>🎉 AppSumo Lifetime Partner – Unlock Your Permanent Access Now!</span>
         <button 
@@ -25,13 +26,13 @@ export default function AppSumoLanding() {
         </button>
       </div>
 
-      {/* 2. Navigation Bar */}
+      {/* 2. Original Navbar */}
       <Navbar />
 
-      {/* 3. Main Hero Section */}
+      {/* 3. Original Hero Section */}
       <Hero />
 
-      {/* 4. Dashboard / Insights Preview */}
+      {/* 4. Dashboard / Insights */}
       <InstantInsights />
 
       {/* 5. Features Section */}
@@ -40,7 +41,7 @@ export default function AppSumoLanding() {
       {/* 6. Testimonials Section */}
       <Testimonials />
 
-      {/* 7. AppSumo Pricing Tiers Section (Replaces default pricing) */}
+      {/* 7. AppSumo Pricing Tiers (Replaces only the pricing section cleanly) */}
       <section className="py-20 px-4 max-w-7xl mx-auto text-center border-t border-gray-800/60">
         <div className="mb-16">
           <span className="text-blue-500 font-semibold tracking-wider uppercase text-sm">
@@ -144,8 +145,11 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
-      {/* 8. Footer & FAQ */}
-      <PricingFooter />
+      {/* 8. FAQ Section (Original) */}
+      <FAQ />
+
+      {/* 9. Original Footer */}
+      <Footer />
     </div>
   );
 }
