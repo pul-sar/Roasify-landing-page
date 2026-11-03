@@ -276,39 +276,39 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
-      {/* APPSUMO PRICING TIERS SECTION (DETAILED OPTIONS JUST LIKE PRO LANDING) */}
+      {/* APPSUMO 3 TIERS PRICING SECTION (MATCHING ORIGINAL LANDING STRUCTURE WITHOUT AGENCY) */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3.5 py-1.5 rounded-md border border-blue-500/20">
             Exclusive AppSumo Deal
           </span>
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-5xl mt-4">
-            Choose your tier & scale forever.
+            Flexible Plans. Unlimited Scale.
           </h2>
           <p className="mt-4 text-slate-400 text-lg">
-            One-time purchase. Select your license plan and redeem your code to get permanent access.
+            Choose the plan that fits your scale. One-time purchase, lifetime access.
           </p>
         </div>
 
-        {/* 3 APPSUMO TIERS GRID WITH FULL DETAILED OPTIONS */}
+        {/* 3 TIERS GRID */}
         <div className="mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl lg:grid-cols-3 items-stretch">
           
-          {/* TIER 1 - SINGLE */}
+          {/* 1. TIER 1 / STARTER TIER */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
             <div>
               <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
-                Tier 1
+                Tier 1 License
               </span>
               <div className="mt-6">
-                <span className="text-3xl font-extrabold text-white">Single License</span>
+                <span className="text-3xl font-extrabold text-white">Starter License</span>
               </div>
               <p className="text-slate-400 mt-2 text-sm">Perfect for solo media buyers & small stores.</p>
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "Up to 2 Active Ad Accounts",
-                  "True Net Margin Calculator",
-                  "Automated Break-even ROAS Targets",
+                  "Up to 2 Active Ad Accounts / Client Stores",
+                  "1 to 2 Daily Analytics Updates",
+                  "Automated Break-even ROAS & Net Margin Calculator",
                   "Core AI Scale, Optimize & Kill Verdicts",
                   "30-Day Rolling Data History",
                   "Standard Email Support",
@@ -330,77 +330,34 @@ export default function AppSumoLanding() {
                 onClick={handleRedeemClick}
                 className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
               >
-                Redeem Tier 1
+                Redeem Tier 1 Code
               </Button>
             </div>
           </div>
 
-          {/* TIER 2 - DOUBLE (MOST POPULAR) */}
-          <div className="relative overflow-hidden rounded-2xl border-2 border-blue-500 shadow-blue-500/20 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 lg:-translate-y-3">
-            
-            <div className="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs uppercase font-black px-4 py-1 rounded-full shadow-md tracking-wider">
-              Most Popular
-            </div>
-
+          {/* 2. TIER 2 / PRO MONTHLY STYLE TIER */}
+          <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-blue-500/30">
             <div>
               <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
-                Tier 2
+                Tier 2 License
               </span>
               <div className="mt-6">
-                <span className="text-3xl font-extrabold text-white">Double License</span>
+                <span className="text-3xl font-extrabold text-white">Pro License</span>
               </div>
-              <p className="text-slate-400 mt-2 text-sm">Ideal for growing media buyers & scaling brands.</p>
+              <p className="text-slate-400 mt-2 text-sm">Full access for growing brands & media buyers.</p>
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "Up to 6 Active Ad Accounts",
+                  "Full access to ScaleFlow Engine",
+                  "Up to 10 Active Facebook Ad Accounts",
                   "AI Creative Fatigue & Burnout Predictor",
-                  "Real-Time AI Budget Bleed Protection & Alerts",
+                  "Interactive AI Verdict Logic & Deep Explanations",
                   "Smart Budget Reallocation & ROI Simulator",
-                  "True Net Margin & Product COGS Analysis",
-                  "Priority Email Support",
-                  "Lifetime Access & Updates",
-                ].map((feature) => (
-                  <li key={feature} className="flex items-center gap-3">
-                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
-                      <Check className="h-3 w-3 text-blue-300" />
-                    </div>
-                    <span className="text-sm text-slate-300">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-8">
-              <Button
-                size="lg"
-                onClick={handleRedeemClick}
-                className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer shadow-lg shadow-blue-600/30"
-              >
-                Redeem Tier 2
-              </Button>
-            </div>
-          </div>
-
-          {/* TIER 3 - AGENCY */}
-          <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
-            <div>
-              <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
-                Tier 3
-              </span>
-              <div className="mt-6">
-                <span className="text-3xl font-extrabold text-white">Agency License</span>
-              </div>
-              <p className="text-slate-400 mt-2 text-sm">Built for agencies managing multiple client stores.</p>
-              
-              <ul className="mt-8 space-y-4">
-                {[
-                  "Unlimited Facebook Ad Accounts & Client Stores",
-                  "Executive PDF Report Customization",
                   "Multi-Campaign Comparative Matrix",
+                  "True Net Margin & Product COGS Analysis",
+                  "Real-Time AI Budget Bleed Protection & Alerts",
                   "Unlimited CSV Data Exports",
-                  "Team Member Access Support",
-                  "VIP Priority Support & Features",
+                  "Priority Email Support",
                   "Lifetime Access & Updates",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
@@ -419,8 +376,63 @@ export default function AppSumoLanding() {
                 onClick={handleRedeemClick}
                 className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
               >
-                Redeem Tier 3
+                Redeem Tier 2 Code
               </Button>
+            </div>
+          </div>
+
+          {/* 3. TIER 3 / PRO ANNUAL STYLE TIER (BEST VALUE) */}
+          <div className="relative overflow-hidden rounded-2xl border-2 border-blue-500 shadow-blue-500/20 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 lg:scale-105">
+            
+            {/* BEST VALUE BADGE */}
+            <div className="absolute top-0 right-0">
+              <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
+                <Sparkles className="h-3.5 w-3.5" /> BEST VALUE
+              </span>
+            </div>
+
+            <div>
+              <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
+                Tier 3 License
+              </span>
+              <div className="mt-6">
+                <span className="text-3xl font-extrabold text-white">Scale License</span>
+              </div>
+              <p className="text-slate-400 mt-2 text-sm">Maximum account limits & VIP lifetime power.</p>
+              
+              <ul className="mt-8 space-y-4">
+                {[
+                  "Everything included in Pro Tier",
+                  "Up to 25 Active Facebook Ad Accounts",
+                  "Executive PDF Report Customization",
+                  "Advanced Multi-Store COGS Management",
+                  "VIP Priority Support & Direct Access",
+                  "Lifetime Access & All Future Updates",
+                ].map((feature) => (
+                  <li key={feature} className="flex items-center gap-3">
+                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                      <Check className="h-3 w-3 text-blue-300" />
+                    </div>
+                    <span className="text-sm text-slate-300">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-8">
+              <Button
+                size="lg"
+                onClick={handleRedeemClick}
+                className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+              >
+                Redeem Tier 3 Code
+              </Button>
+              
+              <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                <Lock className="h-3 w-3" />
+                Verified AppSumo Lifetime Partner Deal
+              </p>
             </div>
           </div>
 
@@ -439,7 +451,7 @@ export default function AppSumoLanding() {
         </div>
         <div className="mt-12 space-y-4">
           {[
-            { q: "How do I activate my AppSumo code?", a: "Click any 'Redeem Tier' button above, sign in or create your account, and enter your AppSumo license key on the platform redemption page." },
+            { q: "How do I activate my AppSumo code?", a: "Click any 'Redeem' button above, sign in or create your account, and enter your AppSumo license key on the platform redemption page." },
             { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
             { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
             { q: "What is the AppSumo refund policy?", a: "You are fully covered by AppSumo's 60-day money-back guarantee. If you're not completely satisfied, you can request a refund directly through AppSumo within 60 days." },
