@@ -4,8 +4,7 @@ import { Hero } from './Hero';
 import { Features } from './Features';
 import { InstantInsights } from './InstantInsights';
 import { Testimonials } from './Testimonials';
-import { FAQ } from './FAQ';
-import { Footer } from './Footer';
+import { PricingFooter } from './PricingFooter';
 import { Button } from './ui/button';
 
 export default function AppSumoLanding() {
@@ -41,7 +40,7 @@ export default function AppSumoLanding() {
       {/* 6. Testimonials Section */}
       <Testimonials />
 
-      {/* 7. AppSumo Pricing Tiers (Replaces only the pricing section cleanly) */}
+      {/* 7. AppSumo Pricing Tiers */}
       <section className="py-20 px-4 max-w-7xl mx-auto text-center border-t border-gray-800/60">
         <div className="mb-16">
           <span className="text-blue-500 font-semibold tracking-wider uppercase text-sm">
@@ -145,11 +144,8 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
-      {/* 8. FAQ Section (Original) */}
-      <FAQ />
-
-      {/* 9. Original Footer */}
-      <Footer />
+      {/* 8. Original PricingFooter (Contient déjà le footer et la FAQ globale d'origine) */}
+      <PricingFooter />
     </div>
   );
 }
