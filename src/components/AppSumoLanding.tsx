@@ -1,9 +1,36 @@
-import React from 'react';
-import { Button } from './ui/button';
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Sparkles,
+  ArrowRight,
+  FileText,
+  TrendingUp,
+  Check,
+  Upload,
+  ShieldAlert,
+  Lock,
+  DollarSign,
+  Target,
+  ChevronDown,
+  BadgeCheck,
+  AlertTriangle,
+  Activity,
+  Image as ImageIcon,
+  AlertCircle,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Testimonials } from "@/components/Testimonials";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
 
 export default function AppSumoLanding() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   const handleRedeemClick = () => {
-    window.location.href = 'https://plateform.scaleflow.site/redeem';
+    window.location.href = "https://plateform.scaleflow.site/redeem";
   };
 
   return (
@@ -13,7 +40,7 @@ export default function AppSumoLanding() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[500px] bg-blue-600/10 blur-[160px] rounded-full pointer-events-none" />
       <div className="absolute top-[30%] left-1/4 w-[700px] h-[500px] bg-indigo-600/10 blur-[180px] rounded-full pointer-events-none" />
 
-      {/* 1. AppSumo Top Announcement Banner */}
+      {/* APPSUMO TOP ANNOUNCEMENT BANNER */}
       <div className="relative z-50 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-center py-3 px-4 text-xs md:text-sm font-bold flex items-center justify-center gap-3 shadow-xl">
         <span>🎉 AppSumo Lifetime Partner – Unlock Your Permanent Access Now!</span>
         <button 
@@ -24,7 +51,7 @@ export default function AppSumoLanding() {
         </button>
       </div>
 
-      {/* 2. Enterprise Navbar */}
+      {/* APPSUMO NAVBAR */}
       <header className="relative z-40 border-b border-gray-800/60 bg-[#030712]/80 backdrop-blur-xl sticky top-0">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -44,359 +71,823 @@ export default function AppSumoLanding() {
         </div>
       </header>
 
-      {/* 3. Hero Section */}
-      <section className="relative z-10 pt-24 pb-16 px-4 text-center max-w-5xl mx-auto">
-        <span className="bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider mb-6 inline-block">
-          ✨ AI-Powered Facebook Ads Profit Intelligence
-        </span>
-        <h1 className="text-4xl md:text-6xl font-black tracking-tight leading-[1.1]">
-          Stop Scaling Losses. Start Scaling Net Profit with AI.
-        </h1>
-        <p className="text-gray-400 text-lg md:text-xl mt-6 max-w-3xl mx-auto font-normal leading-relaxed">
-          Upload your Facebook Ads exports, factor in true COGS, and get instant financial verdicts: Scale, Optimize, or Kill.
-        </p>
-        <div className="mt-8 flex justify-center">
-          <Button 
-            onClick={handleRedeemClick} 
-            className="px-8 py-4 text-lg font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-2xl shadow-2xl shadow-blue-600/40 transition-all cursor-pointer"
+      {/* HERO SECTION */}
+      <section className="relative mx-auto max-w-7xl px-6 pt-20 pb-12 lg:px-8 lg:pt-28">
+        <div className="mx-auto max-w-4xl text-center">
+          <motion.div variants={fadeUp} initial="hidden" animate="visible">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              AI-Powered Facebook Ads Audit & Profit Intelligence
+            </span>
+          </motion.div>
+
+          <motion.h1
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.1 }}
+            className="mt-6 font-serif text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl"
           >
-            🚀 Activate Your AppSumo Code Now
-          </Button>
+            Clear Net Profit Verdicts For Media Buyers & Agencies.
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.2 }}
+            className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-400"
+          >
+            Upload your Facebook Ads exports, let our AI Profit Engine factor in true COGS, and get instant financial verdicts: Scale, Optimize, or Kill.
+          </motion.p>
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.3 }}
+            className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row"
+          >
+            <Button
+              size="lg"
+              onClick={handleRedeemClick}
+              className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer px-8 py-4 text-lg font-bold"
+              style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+            >
+              🚀 Activate Your AppSumo Code Now
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </motion.div>
+
+          <motion.p
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            transition={{ delay: 0.4 }}
+            className="mt-6 text-sm text-slate-500"
+          >
+            🔒 Official AppSumo Lifetime Partner Offer · One-time purchase · Lifetime access
+          </motion.p>
         </div>
-      </section>
 
-      {/* 4. Interactive Table Dashboard Preview (Exact match to screenshot) */}
-      <section className="relative z-10 py-12 px-4 max-w-6xl mx-auto">
-        <div className="bg-[#0B0F19]/90 border border-gray-800/80 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-xl">
-          
-          {/* Top Window Bar */}
-          <div className="flex items-center justify-between pb-6 border-b border-gray-800/80">
-            <div className="flex items-center gap-2">
-              <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
-              <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
-              <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
-            </div>
-            <span className="text-xs text-gray-400 font-mono flex items-center gap-1">✨ AI-Powered Audit Active</span>
-          </div>
+        {/* REAL PRODUCT PREVIEW */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          transition={{ delay: 0.5 }}
+          className="relative mx-auto mt-20 max-w-5xl"
+        >
+          <div
+            className="pointer-events-none absolute inset-0 mx-auto h-64 max-w-3xl rounded-full bg-blue-600/20"
+            style={{ filter: "blur(100px)", top: "40px" }}
+          />
 
-          {/* Metric Cards inside Dashboard */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
-            <div className="bg-[#030712] p-5 rounded-2xl border border-gray-800/80">
-              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">NET PROFIT</span>
-              <div className="text-3xl font-black text-white mt-2">$48,915</div>
-              <span className="text-xs text-emerald-400 mt-1 block font-semibold">↑ +18.2% vs prev</span>
-            </div>
-            <div className="bg-[#030712] p-5 rounded-2xl border border-gray-800/80">
-              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">BREAK-EVEN ROAS</span>
-              <div className="text-3xl font-black text-white mt-2">2.14x</div>
-              <span className="text-xs text-gray-400 mt-1 block">Target: 3.00x</span>
-            </div>
-            <div className="bg-[#030712] p-5 rounded-2xl border border-gray-800/80 flex flex-col justify-between">
-              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">AI VERDICT</span>
-              <div className="mt-2 flex items-center justify-between">
-                <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full">↗ SCALE</span>
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl p-5 sm:p-8">
+            <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3 -mx-5 -mt-5 sm:-mx-8 sm:-mt-8 mb-6">
+              <div className="flex gap-2">
+                <span className="h-3 w-3 rounded-full bg-rose-400/80" />
+                <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+                <span className="h-3 w-3 rounded-full bg-blue-400/80" />
               </div>
-              <span className="text-[11px] text-gray-400 mt-1 block">Lookalike · Warm</span>
+              <span className="text-[11px] font-medium text-blue-400 flex items-center gap-1.5">
+                <Sparkles className="h-3 w-3" /> AI-Powered Audit Active
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 mb-8 md:grid-cols-3">
+              <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Net Profit</div>
+                <div className="mt-2 text-3xl font-extrabold text-white tracking-tight">$48,915</div>
+                <div className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                  ↑ +18.2% vs prev
+                </div>
+              </div>
+              <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Break-even ROAS</div>
+                <div className="mt-2 text-3xl font-extrabold text-blue-400 tracking-tight">2.14x</div>
+                <div className="mt-1.5 text-xs text-slate-400 font-medium">Target: 3.00x</div>
+              </div>
+              <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">AI Verdict</div>
+                <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-3 py-1 text-sm font-bold text-emerald-300 border border-emerald-500/30">
+                  <TrendingUp className="h-4 w-4" /> SCALE
+                </div>
+                <div className="mt-1.5 text-xs text-slate-400 font-medium">Lookalike · Warm</div>
+              </div>
+            </div>
+            
+            <div className="overflow-hidden rounded-xl border border-white/5 bg-slate-950/40">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-slate-900/60 text-xs uppercase tracking-wider text-slate-400 border-b border-white/5">
+                  <tr>
+                    <th className="px-5 py-3.5 font-semibold">Campaign</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">Spend</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">Revenue</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">ROAS</th>
+                    <th className="px-5 py-3.5 text-right font-semibold">AI Verdict</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/5 text-slate-300">
+                  <tr className="hover:bg-white/[0.02] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                      Q4 Holiday Retargeting
+                    </td>
+                    <td className="px-5 py-4 text-right text-slate-400">$4,280</td>
+                    <td className="px-5 py-4 text-right text-slate-200 font-medium">$21,300</td>
+                    <td className="px-5 py-4 text-right font-bold text-emerald-400">4.98x</td>
+                    <td className="px-5 py-4 text-right">
+                      <span className="rounded-md bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1 text-xs font-bold text-emerald-300">
+                        SCALE
+                      </span>
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-white/[0.02] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-amber-400"></span>
+                      Cart Abandonment v3
+                    </td>
+                    <td className="px-5 py-4 text-right text-slate-400">$3,200</td>
+                    <td className="px-5 py-4 text-right text-slate-200 font-medium">$5,120</td>
+                    <td className="px-5 py-4 text-right font-bold text-amber-400">1.60x</td>
+                    <td className="px-5 py-4 text-right">
+                      <span className="rounded-md bg-amber-500/20 border border-amber-500/30 px-2.5 py-1 text-xs font-bold text-amber-300">
+                        OPTIMIZE
+                      </span>
+                    </td>
+                  </tr>
+                  <tr className="hover:bg-white/[0.02] transition-colors">
+                    <td className="px-5 py-4 font-semibold text-white flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-rose-400"></span>
+                      Broad Audience Test
+                    </td>
+                    <td className="px-5 py-4 text-right text-slate-400">$2,100</td>
+                    <td className="px-5 py-4 text-right text-slate-200 font-medium">$1,820</td>
+                    <td className="px-5 py-4 text-right font-bold text-rose-400">0.86x</td>
+                    <td className="px-5 py-4 text-right">
+                      <span className="rounded-md bg-rose-500/20 border border-rose-500/30 px-2.5 py-1 text-xs font-bold text-rose-300">
+                        KILL
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          {/* Data Table */}
-          <div className="overflow-x-auto mt-6">
-            <table className="w-full text-left text-sm border-collapse">
-              <thead>
-                <tr className="border-b border-gray-800 text-gray-400 text-xs font-bold uppercase tracking-wider">
-                  <th className="py-3 px-4">CAMPAIGN</th>
-                  <th className="py-3 px-4">SPEND</th>
-                  <th className="py-3 px-4">REVENUE</th>
-                  <th className="py-3 px-4">ROAS</th>
-                  <th className="py-3 px-4 text-right">AI VERDICT</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-800/60 text-gray-300 font-medium text-xs md:text-sm">
-                <tr className="hover:bg-gray-900/50 transition-colors">
-                  <td className="py-4 px-4 flex items-center gap-2 text-white font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400"></span> Q4 Holiday Retargeting
-                  </td>
-                  <td className="py-4 px-4 text-gray-400">$4,280</td>
-                  <td className="py-4 px-4 text-gray-300">$21,300</td>
-                  <td className="py-4 px-4 text-emerald-400 font-bold">4.98x</td>
-                  <td className="py-4 px-4 text-right">
-                    <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold px-2.5 py-1 rounded">SCALE</span>
-                  </td>
-                </tr>
-                <tr className="hover:bg-gray-900/50 transition-colors">
-                  <td className="py-4 px-4 flex items-center gap-2 text-white font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-amber-400"></span> Cart Abandonment v3
-                  </td>
-                  <td className="py-4 px-4 text-gray-400">$3,200</td>
-                  <td className="py-4 px-4 text-gray-300">$5,120</td>
-                  <td className="py-4 px-4 text-amber-400 font-bold">1.60x</td>
-                  <td className="py-4 px-4 text-right">
-                    <span className="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-bold px-2.5 py-1 rounded">OPTIMIZE</span>
-                  </td>
-                </tr>
-                <tr className="hover:bg-gray-900/50 transition-colors">
-                  <td className="py-4 px-4 flex items-center gap-2 text-white font-semibold">
-                    <span className="w-2 h-2 rounded-full bg-rose-500"></span> Broad Audience Test
-                  </td>
-                  <td className="py-4 px-4 text-gray-400">$2,100</td>
-                  <td className="py-4 px-4 text-gray-300">$1,820</td>
-                  <td className="py-4 px-4 text-rose-400 font-bold">0.86x</td>
-                  <td className="py-4 px-4 text-right">
-                    <span className="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold px-2.5 py-1 rounded">KILL</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="mt-10 text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-5 py-2 text-xs font-medium text-blue-300 shadow-sm">
+              🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
+            </span>
           </div>
+        </motion.div>
+      </section>
 
-          <div className="mt-6 pt-4 border-t border-gray-800 text-center text-xs text-gray-500 font-medium">
-            🛡️ TRUSTED TO PROTECT AD SPEND & MAXIMIZE NET PROFIT ACROSS HIGH-SCALE AI AUDITS
+      {/* PROBLEM SECTION / Stop Scaling Losses */}
+      <section id="features" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Stop Scaling Losses. Start Scaling Net Profit with AI.
+          </h2>
+        </div>
+        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {[
+            { icon: DollarSign, title: "True Net Margin", desc: "Calculate your actual bottom-line profit by factoring in product COGS, shipping, and ad spend using intelligent algorithms." },
+            { icon: Target, title: "Break-even & MAAC Targets", desc: "Set automatic AI targets for Break-even ROAS and Maximum Allowable Acquisition Cost without manual math." },
+            { icon: ShieldAlert, title: "AI Budget Bleed Protection", desc: "Spot underperforming ad sets draining your margin before they waste your weekly budget with automated AI detection." },
+          ].map((card, i) => (
+            <motion.div
+              key={card.title}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="rounded-2xl border border-white/5 bg-slate-900/50 p-8 backdrop-blur-sm transition-colors hover:border-blue-500/30"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
+                <card.icon className="h-6 w-6" />
+              </div>
+              <h3 className="mt-6 text-xl font-semibold text-white">{card.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">{card.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* AI Creative Fatigue Analysis Section */}
+        <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
+          <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
+            <div className="flex gap-2">
+              <span className="h-3 w-3 rounded-full bg-rose-400/80" />
+              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+              <span className="h-3 w-3 rounded-full bg-blue-400/80" />
+            </div>
+            <span className="text-[11px] font-medium text-indigo-400 flex items-center gap-1">
+              <Sparkles className="h-3 w-3" /> AI Creative Fatigue Analysis
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
+            {[
+              { name: "Ad #412 - Video A", status: "Fatigue", color: "rose", cpa: "$24.80", trueRoas: "0.9x", fatigueScore: "High" },
+              { name: "Ad #418 - Static B", status: "Optimize", color: "amber", cpa: "$18.50", trueRoas: "2.4x", fatigueScore: "Medium" },
+              { name: "Ad #421 - Video C", status: "Healthy", color: "blue", cpa: "$12.10", trueRoas: "4.2x", fatigueScore: "Low" },
+            ].map((ad) => (
+              <div key={ad.name} className="rounded-xl border border-white/5 bg-slate-950/40 p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-500">
+                      <ImageIcon className="h-5 w-5" />
+                    </div>
+                    <span className="text-sm font-medium text-white">{ad.name}</span>
+                  </div>
+                  <span
+                    className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
+                      ad.color === "rose"
+                        ? "bg-rose-500/15 text-rose-300"
+                        : ad.color === "amber"
+                        ? "bg-amber-500/15 text-amber-300"
+                        : "bg-blue-500/15 text-blue-300"
+                    }`}
+                  >
+                    {ad.status}
+                  </span>
+                </div>
+                <div className="mt-4 flex items-end gap-1">
+                  {[40, 65, 50, 80, 60, 30, 20].map((h, idx) => (
+                    <div
+                      key={idx}
+                      style={{ height: `${h}%` }}
+                      className={`w-full rounded-t-sm ${
+                        ad.color === "rose"
+                          ? "bg-rose-500/40"
+                          : ad.color === "amber"
+                          ? "bg-amber-500/40"
+                          : "bg-blue-500/40"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                  <div>
+                    <div className="text-xs text-slate-500">CPA</div>
+                    <div className="text-sm font-bold text-white">{ad.cpa}</div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-500">True ROAS</div>
+                    <div className="text-sm font-bold text-white">{ad.trueRoas}</div>
+                  </div>
+                  <div>
+                    <div className="text-xs text-slate-500">Fatigue Score</div>
+                    <div
+                      className={`text-sm font-bold ${
+                        ad.color === "rose"
+                          ? "text-rose-300"
+                          : ad.color === "amber"
+                          ? "text-amber-300"
+                          : "text-blue-300"
+                      }`}
+                    >
+                      {ad.fatigueScore}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* AI Budget Bleed Protection Section */}
+        <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
+          <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
+            <div className="flex gap-2">
+              <span className="h-3 w-3 rounded-full bg-rose-400/80" />
+              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
+              <span className="h-3 w-3 rounded-full bg-blue-400/80" />
+            </div>
+            <span className="text-[11px] font-medium text-blue-400 flex items-center gap-1">
+              <Sparkles className="h-3 w-3" /> AI Predictive Protection
+            </span>
+          </div>
+          <div className="p-6">
+            <div className="mb-6">
+              <h3 className="text-lg font-semibold text-white">AI Budget Bleed Protection</h3>
+              <p className="mt-1 text-sm text-slate-400">Detect ad spend draining your net profit before it scales with AI intelligence.</p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-6">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-500/15 text-rose-300">
+                    <AlertTriangle className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-white">Campaign: Broad Prospecting</div>
+                    <div className="text-xs text-rose-300">Status: AI Budget Bleed Warning</div>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
+                  <DollarSign className="h-4 w-4 text-rose-300" />
+                  <span className="text-sm font-medium text-rose-300">Loss: -$1,420 Net Profit (COGS Exceeded)</span>
+                </div>
+              </div>
+              <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-6">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/15 text-amber-300">
+                    <Activity className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-semibold text-white">Campaign: Retargeting v2</div>
+                    <div className="text-xs text-amber-300">Status: Margin Compression</div>
+                  </div>
+                </div>
+                <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
+                  <AlertCircle className="h-4 w-4 text-amber-300" />
+                  <span className="text-sm font-medium text-amber-300">Warning: CPA approaching Break-even ROAS</span>
+                </div>
+              </div>
+            </div>
+            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-white/5 pt-6 sm:grid-cols-3">
+              {[
+                "Instant AI detection of profit-draining campaigns",
+                "True COGS & MAAC threshold tracking",
+                "Stop burning ad spend on unviable creatives",
+              ].map((feature) => (
+                <div key={feature} className="flex items-center gap-3">
+                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                    <Check className="h-3 w-3 text-blue-300" />
+                  </div>
+                  <span className="text-sm font-medium text-slate-300">{feature}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Core Features Overview */}
-      <section className="relative z-10 py-16 px-4 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl shadow-xl">
-            <div className="w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-xl mb-6">💰</div>
-            <h3 className="text-xl font-bold text-white">True Net Margin</h3>
-            <p className="text-gray-400 text-sm mt-3 leading-relaxed">Calculate your actual bottom-line profit by factoring in product COGS, shipping, and ad spend using intelligent algorithms.</p>
-          </div>
-          <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl shadow-xl">
-            <div className="w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-xl mb-6">🎯</div>
-            <h3 className="text-xl font-bold text-white">Break-even & MAAC Targets</h3>
-            <p className="text-gray-400 text-sm mt-3 leading-relaxed">Set automatic AI targets for Break-even ROAS and Maximum Allowable Acquisition Cost without manual math.</p>
-          </div>
-          <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl shadow-xl">
-            <div className="w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-xl mb-6">🛡️</div>
-            <h3 className="text-xl font-bold text-white">AI Budget Bleed Protection</h3>
-            <p className="text-gray-400 text-sm mt-3 leading-relaxed">Spot underperforming ad sets draining your margin before they waste your weekly budget with automated AI detection.</p>
-          </div>
+      {/* HOW IT WORKS */}
+      <section id="how-it-works" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Three steps to complete financial clarity with AI.
+          </h2>
+        </div>
+        <div className="relative mt-20 grid grid-cols-1 gap-12 md:grid-cols-3">
+          {[
+            {
+              step: "01",
+              title: "Upload Your Data",
+              desc: "Import your Facebook Ads export CSV.",
+              mockup: (
+                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg">
+                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-6">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
+                      <Upload className="h-6 w-6" />
+                    </div>
+                    <Button
+                      onClick={handleRedeemClick}
+                      className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
+                    >
+                      Upload CSV
+                    </Button>
+                  </div>
+                  <div className="space-y-2 p-4">
+                    {["facebook_ads_export_oct.csv", "campaign_data_q3.csv"].map((file) => (
+                      <div key={file} className="flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2 text-xs text-slate-300">
+                        <FileText className="h-4 w-4 text-blue-400" />
+                        {file}
+                        <Check className="ml-auto h-3.5 w-3.5 text-blue-300" />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ),
+            },
+            {
+              step: "02",
+              title: "AI Analysis",
+              desc: "Our AI Profit Engine calculates true COGS, Net Margin, and campaign health.",
+              mockup: (
+                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg">
+                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-6">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
+                      <BadgeCheck className="h-7 w-7" />
+                    </div>
+                    <span className="text-sm font-semibold text-blue-300">AI Net Margin Calculated</span>
+                  </div>
+                  <div className="space-y-2 p-4 text-xs">
+                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
+                      <span>Revenue</span>
+                      <span className="font-semibold text-white">$21,300</span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
+                      <span>- COGS</span>
+                      <span className="font-semibold text-white">$8,520</span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
+                      <span>- Ad Spend</span>
+                      <span className="font-semibold text-white">$4,280</span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-2 text-blue-300">
+                      <span className="font-semibold">Net Profit</span>
+                      <span className="font-bold">$8,500</span>
+                    </div>
+                  </div>
+                </div>
+              ),
+            },
+            {
+              step: "03",
+              title: "Automated Verdicts",
+              desc: "Get instant AI verdicts: SCALE, OPTIMIZE, or KILL.",
+              mockup: (
+                <div className="mt-6 space-y-2 rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-lg">
+                  <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-3">
+                    <span className="text-sm font-medium text-white">Q4 Retargeting</span>
+                    <span className="rounded-md bg-blue-500/20 px-2 py-1 text-xs font-bold text-blue-300">SCALE</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-3">
+                    <span className="text-sm font-medium text-white">Cart Abandonment</span>
+                    <span className="rounded-md bg-amber-500/20 px-2 py-1 text-xs font-bold text-amber-300">OPTIMIZE</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-lg bg-rose-500/10 px-3 py-3">
+                    <span className="text-sm font-medium text-white">Broad Audience</span>
+                    <span className="rounded-md bg-rose-500/20 px-2 py-1 text-xs font-bold text-rose-300">KILL</span>
+                  </div>
+                </div>
+              ),
+            },
+          ].map((item, i) => (
+            <motion.div
+              key={item.step}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="relative flex flex-col items-center text-center"
+            >
+              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-blue-500/30 bg-slate-950 text-xl font-bold text-blue-400 shadow-lg shadow-blue-500/20">
+                {item.step}
+              </div>
+              <h3 className="mt-6 text-xl font-semibold text-white">{item.title}</h3>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">{item.desc}</p>
+              {item.mockup}
+            </motion.div>
+          ))}
         </div>
       </section>
 
-      {/* 6. Three Steps to Complete Financial Clarity */}
-      <section className="relative z-10 py-20 px-4 max-w-6xl mx-auto text-center border-t border-gray-800/40">
-        <h2 className="text-3xl md:text-5xl font-black text-white mb-16">Three steps to complete financial clarity with AI.</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800 shadow-xl">
-            <span className="text-blue-500 text-3xl font-black">01</span>
-            <h3 className="text-xl font-bold text-white mt-4">Upload Your Data</h3>
-            <p className="text-gray-400 text-sm mt-2 leading-relaxed">Import your Facebook Ads export CSV securely in seconds.</p>
-            <div className="mt-6 bg-[#030712] p-4 rounded-xl border border-gray-800 text-xs text-gray-400">
-              📁 facebook_ads_export_oct.csv ✓
-            </div>
-          </div>
-
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800 shadow-xl">
-            <span className="text-blue-500 text-3xl font-black">02</span>
-            <h3 className="text-xl font-bold text-white mt-4">AI Analysis</h3>
-            <p className="text-gray-400 text-sm mt-2 leading-relaxed">Our AI Profit Engine calculates true COGS, Net Margin, and campaign health.</p>
-            <div className="mt-6 bg-[#030712] p-4 rounded-xl border border-gray-800 text-xs text-gray-400 flex justify-between">
-              <span>Net Profit:</span><span className="text-emerald-400 font-bold">$21,300</span>
-            </div>
-          </div>
-
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800 shadow-xl">
-            <span className="text-blue-500 text-3xl font-black">03</span>
-            <h3 className="text-xl font-bold text-white mt-4">Automated Verdicts</h3>
-            <p className="text-gray-400 text-sm mt-2 leading-relaxed">Get instant AI verdicts: SCALE, OPTIMIZE, or KILL.</p>
-            <div className="mt-6 space-y-2">
-              <div className="bg-[#030712] p-2 rounded border border-gray-800 text-xs flex justify-between"><span>Q4 Retargeting</span><span className="text-blue-400 font-bold">SCALE</span></div>
-              <div className="bg-[#030712] p-2 rounded border border-gray-800 text-xs flex justify-between"><span>Broad Audience</span><span className="text-rose-400 font-bold">KILL</span></div>
-            </div>
-          </div>
+      {/* AI-Driven Financial Verdicts For Every Campaign */}
+      <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            AI-Driven Financial Verdicts For Every Campaign.
+          </h2>
+        </div>
+        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+          {[
+            {
+              icon: TrendingUp,
+              title: "SCALE",
+              desc: "For campaigns that are profitable and exceed your financial target.",
+              color: "blue",
+              points: ["Net Margin > 20%", "True ROAS > Break-even ROAS", "Positive Profit per Order"],
+            },
+            {
+              icon: Target,
+              title: "OPTIMIZE",
+              desc: "For campaigns that show potential but operate on thin margins.",
+              color: "amber",
+              points: ["Break-even Zone", "High Volume / Thin Margins", "COGS Efficiency Warning"],
+            },
+            {
+              icon: AlertTriangle,
+              title: "KILL",
+              desc: "For campaigns destroying net profit after accounting for COGS.",
+              color: "rose",
+              points: ["Negative Net Profit", "Ad Spend > MAAC (Max Acquisition Cost)", "Unsustainable ROAS"],
+            },
+          ].map((card, i) => (
+            <motion.div
+              key={card.title}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className={`rounded-2xl border p-8 backdrop-blur-sm transition-colors ${
+                card.color === "blue"
+                  ? "border-blue-500/30 bg-blue-950/20"
+                  : card.color === "amber"
+                  ? "border-amber-500/30 bg-amber-950/20"
+                  : "border-rose-500/30 bg-rose-950/20"
+              }`}
+            >
+              <div
+                className={`flex h-12 w-12 items-center justify-center rounded-xl ${
+                  card.color === "blue"
+                    ? "bg-blue-500/15 text-blue-400"
+                    : card.color === "amber"
+                    ? "bg-amber-500/15 text-amber-400"
+                    : "bg-rose-500/15 text-rose-400"
+                }`}
+              >
+                <card.icon className="h-6 w-6" />
+              </div>
+              <h3 className="mt-6 text-xl font-bold text-white tracking-wide">{card.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">{card.desc}</p>
+              
+              <div className="mt-8 space-y-3 border-t border-white/5 pt-6">
+                {card.points.map((point) => (
+                  <div key={point} className="flex items-center gap-3">
+                    <div
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                        card.color === "blue"
+                          ? "bg-blue-500/15 text-blue-300"
+                          : card.color === "amber"
+                          ? "bg-amber-500/15 text-amber-300"
+                          : "bg-rose-500/15 text-rose-300"
+                      }`}
+                    >
+                      <Check className="h-3 w-3" />
+                    </div>
+                    <span className="text-xs font-medium text-slate-300">{point}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </section>
 
-      {/* 7. AI-Driven Financial Verdicts */}
-      <section className="relative z-10 py-20 px-4 max-w-6xl mx-auto text-center border-t border-gray-800/40">
-        <h2 className="text-3xl md:text-5xl font-black text-white mb-16">AI-Driven Financial Verdicts For Every Campaign.</h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-emerald-500/30 shadow-xl">
-            <span className="text-emerald-400 text-xs font-black uppercase tracking-wider bg-emerald-500/10 px-3 py-1 rounded-md border border-emerald-500/20">SCALE</span>
-            <h3 className="text-2xl font-bold text-white mt-4">Profitable Campaigns</h3>
-            <p className="text-gray-400 text-sm mt-2">For campaigns that are profitable and exceed your financial target.</p>
-            <ul className="mt-6 space-y-2 text-xs text-gray-300">
-              <li>✓ Net Margin &gt; 20%</li>
-              <li>✓ True ROAS &gt; Break-even ROAS</li>
-              <li>✓ Positive Profit per Order</li>
-            </ul>
-          </div>
+      {/* TESTIMONIALS SECTION */}
+      <Testimonials />
 
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-amber-500/30 shadow-xl">
-            <span className="text-amber-400 text-xs font-black uppercase tracking-wider bg-amber-500/10 px-3 py-1 rounded-md border border-amber-500/20">OPTIMIZE</span>
-            <h3 className="text-2xl font-bold text-white mt-4">Thin Margins</h3>
-            <p className="text-gray-400 text-sm mt-2">For campaigns that show potential but operate on thin margins.</p>
-            <ul className="mt-6 space-y-2 text-xs text-gray-300">
-              <li>✓ Break-even Zone</li>
-              <li>✓ High Volume / Thin Margins</li>
-              <li>✓ COGS Efficiency Warning</li>
-            </ul>
-          </div>
-
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-rose-500/30 shadow-xl">
-            <span className="text-rose-400 text-xs font-black uppercase tracking-wider bg-rose-500/10 px-3 py-1 rounded-md border border-rose-500/20">KILL</span>
-            <h3 className="text-2xl font-bold text-white mt-4">Loss-Making Ads</h3>
-            <p className="text-gray-400 text-sm mt-2">For campaigns destroying net profit after accounting for COGS.</p>
-            <ul className="mt-6 space-y-2 text-xs text-gray-300">
-              <li>✓ Negative Net Profit</li>
-              <li>✓ Ad Spend &gt; MAAC (Max Acquisition Cost)</li>
-              <li>✓ Unsustainable ROAS</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* 8. AppSumo Lifetime Pricing Tiers Section */}
-      <section className="relative z-10 py-24 px-4 max-w-7xl mx-auto text-center border-t border-gray-800/40">
-        <div className="mb-20">
+      {/* APPSUMO PRICING TIERS SECTION (3 LIFETIME TIERS) */}
+      <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
           <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3.5 py-1.5 rounded-md border border-blue-500/20">
-            Flexible Plans. Unlimited Scale.
+            Exclusive AppSumo Deal
           </span>
-          <h2 className="text-4xl md:text-6xl font-black mt-4 text-white">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-5xl mt-4">
             Choose your tier & scale forever.
           </h2>
-          <p className="text-gray-400 text-lg mt-4 max-w-2xl mx-auto">
-            One-time purchase. Select the plan that fits your ad accounts and activate it instantly using your code.
+          <p className="mt-4 text-slate-400 text-lg">
+            One-time purchase. Select your license plan and redeem your code to get permanent access.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto text-left">
-          {/* Tier 1 */}
-          <div className="bg-[#0B0F19] border border-gray-800/80 rounded-3xl p-8 flex flex-col justify-between shadow-2xl">
+        {/* 3 APPSUMO TIERS GRID */}
+        <div className="mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl lg:grid-cols-3 items-stretch">
+          
+          {/* TIER 1 */}
+          <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
             <div>
-              <span className="bg-blue-600/10 text-blue-400 border border-blue-500/20 text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full">
+              <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
                 Tier 1
               </span>
               <div className="mt-6">
-                <span className="text-3xl font-black text-white">Single License</span>
+                <span className="text-3xl font-extrabold text-white">Single License</span>
               </div>
-              <p className="text-gray-400 mt-2 text-sm">Perfect for solo media buyers & small stores.</p>
+              <p className="text-slate-400 mt-2 text-sm">Perfect for solo media buyers & small stores.</p>
               
-              <ul className="mt-8 space-y-4 text-sm text-gray-300">
-                <li className="flex items-center gap-3">✓ Up to 2 Ad Accounts</li>
-                <li className="flex items-center gap-3">✓ True Net Margin Calculator</li>
-                <li className="flex items-center gap-3">✓ AI Scale & Kill Verdicts</li>
-                <li className="flex items-center gap-3">✓ Lifetime Updates</li>
+              <ul className="mt-8 space-y-4">
+                {[
+                  "Up to 2 Ad Accounts",
+                  "True Net Margin Calculator",
+                  "AI Scale & Kill Verdicts",
+                  "30-Day Rolling Data History",
+                  "Lifetime Updates",
+                ].map((feature) => (
+                  <li key={feature} className="flex items-center gap-3">
+                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                      <Check className="h-3 w-3 text-blue-300" />
+                    </div>
+                    <span className="text-sm text-slate-300">{feature}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div className="mt-10">
-              <Button 
-                onClick={handleRedeemClick} 
-                className="w-full py-3.5 font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all cursor-pointer shadow-lg"
+
+            <div className="mt-8">
+              <Button
+                size="lg"
+                onClick={handleRedeemClick}
+                className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
               >
                 Redeem Tier 1
               </Button>
             </div>
           </div>
 
-          {/* Tier 2 (Highlighted) */}
-          <div className="bg-[#0B0F19] border-2 border-blue-500 rounded-3xl p-8 flex flex-col justify-between shadow-2xl shadow-blue-500/10 relative transform md:-translate-y-3">
+          {/* TIER 2 (MOST POPULAR) */}
+          <div className="relative overflow-hidden rounded-2xl border-2 border-blue-500 shadow-blue-500/20 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 lg:-translate-y-3">
+            
             <div className="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs uppercase font-black px-4 py-1 rounded-full shadow-md tracking-wider">
               Most Popular
             </div>
+
             <div>
-              <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full">
+              <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
                 Tier 2
               </span>
               <div className="mt-6">
-                <span className="text-3xl font-black text-white">Double License</span>
+                <span className="text-3xl font-extrabold text-white">Double License</span>
               </div>
-              <p className="text-gray-400 mt-2 text-sm">Ideal for growing media buyers & scaling brands.</p>
+              <p className="text-slate-400 mt-2 text-sm">Ideal for growing media buyers & scaling brands.</p>
               
-              <ul className="mt-8 space-y-4 text-sm text-gray-300">
-                <li className="flex items-center gap-3">✓ Up to 6 Ad Accounts</li>
-                <li className="flex items-center gap-3">✓ Advanced AI Budget Protection</li>
-                <li className="flex items-center gap-3">✓ Priority Support & Features</li>
-                <li className="flex items-center gap-3">✓ Lifetime Updates</li>
+              <ul className="mt-8 space-y-4">
+                {[
+                  "Up to 6 Ad Accounts",
+                  "Advanced AI Budget Protection",
+                  "AI Creative Fatigue Predictor",
+                  "Priority Support & Features",
+                  "Lifetime Updates",
+                ].map((feature) => (
+                  <li key={feature} className="flex items-center gap-3">
+                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                      <Check className="h-3 w-3 text-blue-300" />
+                    </div>
+                    <span className="text-sm text-slate-300">{feature}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div className="mt-10">
-              <Button 
-                onClick={handleRedeemClick} 
-                className="w-full py-3.5 font-extrabold bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all cursor-pointer shadow-xl shadow-blue-600/40"
+
+            <div className="mt-8">
+              <Button
+                size="lg"
+                onClick={handleRedeemClick}
+                className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer shadow-lg shadow-blue-600/30"
               >
                 Redeem Tier 2
               </Button>
             </div>
           </div>
 
-          {/* Tier 3 */}
-          <div className="bg-[#0B0F19] border border-gray-800/80 rounded-3xl p-8 flex flex-col justify-between shadow-2xl">
+          {/* TIER 3 */}
+          <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
             <div>
-              <span className="bg-blue-600/10 text-blue-400 border border-blue-500/20 text-xs font-extrabold uppercase px-3.5 py-1.5 rounded-full">
+              <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
                 Tier 3
               </span>
               <div className="mt-6">
-                <span className="text-3xl font-black text-white">Agency License</span>
+                <span className="text-3xl font-extrabold text-white">Agency License</span>
               </div>
-              <p className="text-gray-400 mt-2 text-sm">Built for agencies managing multiple client stores.</p>
+              <p className="text-slate-400 mt-2 text-sm">Built for agencies managing multiple client stores.</p>
               
-              <ul className="mt-8 space-y-4 text-sm text-gray-300">
-                <li className="flex items-center gap-3">✓ Unlimited Ad Accounts</li>
-                <li className="flex items-center gap-3">✓ Team Member Access</li>
-                <li className="flex items-center gap-3">✓ Executive PDF Reports</li>
-                <li className="flex items-center gap-3">✓ VIP Lifetime Updates</li>
+              <ul className="mt-8 space-y-4">
+                {[
+                  "Unlimited Ad Accounts",
+                  "Team Member Access",
+                  "Executive PDF Reports",
+                  "VIP Lifetime Updates",
+                ].map((feature) => (
+                  <li key={feature} className="flex items-center gap-3">
+                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                      <Check className="h-3 w-3 text-blue-300" />
+                    </div>
+                    <span className="text-sm text-slate-300">{feature}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div className="mt-10">
-              <Button 
-                onClick={handleRedeemClick} 
-                className="w-full py-3.5 font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-xl transition-all cursor-pointer shadow-lg"
+
+            <div className="mt-8">
+              <Button
+                size="lg"
+                onClick={handleRedeemClick}
+                className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
               >
                 Redeem Tier 3
               </Button>
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* 9. Testimonials Section */}
-      <section className="relative z-10 py-24 px-4 max-w-7xl mx-auto border-t border-gray-800/40 text-center">
-        <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3 py-1 rounded-md border border-blue-500/20">Social Proof</span>
-        <h2 className="text-3xl md:text-5xl font-black text-white mt-4 mb-14">Loved by performance marketers worldwide.</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto text-left">
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800/80 shadow-2xl">
-            <div className="text-amber-400 mb-4">★★★★★</div>
-            <p className="text-sm text-gray-300 leading-relaxed">"Managing $1M+ ad spend across 12 clients was spreadsheet hell. ScaleFlow's Net Margin dashboard gave us exact COGS clarity."</p>
-            <span className="block mt-6 text-xs font-extrabold text-white uppercase tracking-wider">— Marcus Vance, Lead Media Buyer</span>
-          </div>
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800/80 shadow-2xl">
-            <div className="text-amber-400 mb-4">★★★★★</div>
-            <p className="text-sm text-gray-300 leading-relaxed">"The AI Budget Bleed Protection caught a fatigued creative on Facebook Ads and saved us $3,800 in wasted spend over a single weekend."</p>
-            <span className="block mt-6 text-xs font-extrabold text-white uppercase tracking-wider">— Jessica Miller, Founder Lumina</span>
-          </div>
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800/80 shadow-2xl">
-            <div className="text-amber-400 mb-4">★★★★★</div>
-            <p className="text-sm text-gray-300 leading-relaxed">"Finally, an AI-powered app that bypasses surface-level Meta ROAS and gives clear Scale/Kill verdicts. Setup took less than 2 minutes."</p>
-            <span className="block mt-6 text-xs font-extrabold text-white uppercase tracking-wider">— David Sterling, Growth Lead</span>
+      {/* FAQ SECTION */}
+      <section id="faq" className="relative mx-auto max-w-3xl px-6 py-24 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Frequently asked questions
+          </h2>
+        </div>
+        <div className="mt-12 space-y-4">
+          {[
+            { q: "How do I activate my AppSumo code?", a: "Click any 'Redeem Tier' button above, sign in or create your account, and enter your AppSumo license key on the platform redemption page." },
+            { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
+            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
+            { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
+          ].map((item, i) => (
+            <div
+              key={i}
+              className="overflow-hidden rounded-xl border border-white/5 bg-slate-900/50 backdrop-blur-sm transition-colors hover:border-blue-500/20"
+            >
+              <button
+                onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                className="flex w-full items-center justify-between px-6 py-5 text-left cursor-pointer"
+              >
+                <h3 className="text-lg font-semibold text-white">{item.q}</h3>
+                <ChevronDown className={`h-5 w-5 shrink-0 text-blue-400 transition-transform duration-300 ${openFaq === i ? "rotate-180" : ""}`} />
+              </button>
+              <AnimatePresence initial={false}>
+                {openFaq === i && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                  >
+                    <p className="px-6 pb-5 text-sm leading-relaxed text-slate-400">{item.a}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 text-center">
+          <p className="text-sm text-slate-400">
+            Have a specific question? Contact our priority support at <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a>
+          </p>
+        </div>
+      </section>
+
+      {/* FINAL CTA SECTION */}
+      <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
+        <div className="relative overflow-hidden rounded-3xl border border-blue-500/20 bg-slate-900/40 px-8 py-16 text-center backdrop-blur-sm">
+          <div
+            className="pointer-events-none absolute inset-0 mx-auto h-64 w-1/2 rounded-full bg-blue-600/20"
+            style={{ filter: "blur(120px)" }}
+          />
+          <div className="relative">
+            <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Ready to see your true AI profitability?
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-slate-400">
+              Join media buyers and agencies who stopped guessing and started scaling with AI precision.
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3">
+              <Button
+                size="lg"
+                onClick={handleRedeemClick}
+                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer px-8 py-4 text-lg font-bold"
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+              >
+                🚀 Activate Your AppSumo Code Now
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Button>
+              <p className="text-xs text-slate-500">
+                🔒 Official AppSumo Lifetime Offer · One-time purchase · Lifetime access
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 10. FAQ Section */}
-      <section className="relative z-10 py-24 px-4 max-w-4xl mx-auto border-t border-gray-800/40">
-        <h2 className="text-3xl md:text-4xl font-black text-center text-white mb-12">Frequently asked questions</h2>
-        <div className="space-y-4">
-          <div className="bg-[#0B0F19] p-6 rounded-2xl border border-gray-800/80">
-            <h4 className="font-bold text-white text-base">How do I activate my AppSumo code?</h4>
-            <p className="text-sm text-gray-400 mt-2 leading-relaxed">Click any "Redeem Tier" button above, sign in or create your account, and enter your AppSumo license key on the platform redemption page.</p>
+      {/* FOOTER */}
+      <footer className="border-t border-white/5 bg-slate-950/50">
+        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+            <div className="md:col-span-2">
+              <div className="flex items-center gap-2">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-blue-400 to-blue-600 shadow-lg shadow-blue-500/40">
+                  <TrendingUp className="h-5 w-5 text-white" strokeWidth={2.5} />
+                </div>
+                <span className="font-serif text-xl font-bold tracking-tight text-white">
+                  Scale<span className="text-blue-400">flow</span>
+                </span>
+              </div>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+                AI-powered Facebook Ads profitability analysis for performance marketers and agencies.
+              </p>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-white">Product</h4>
+              <ul className="mt-4 space-y-3">
+                <li><a href="#features" className="text-sm text-slate-400 hover:text-blue-300">Features</a></li>
+                <li><a href="#pricing" className="text-sm text-slate-400 hover:text-blue-300">Pricing Tiers</a></li>
+                <li><a href="#faq" className="text-sm text-slate-400 hover:text-blue-300">FAQ</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-sm font-semibold text-white">Legal</h4>
+              <ul className="mt-4 space-y-3">
+                <li><a href="/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
+                <li><a href="/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
+                <li><a href="/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy</a></li>
+                <li><a href="/contact" className="text-sm text-blue-400 hover:text-blue-300 font-medium">Contact & Support</a></li>
+              </ul>
+            </div>
           </div>
-          <div className="bg-[#0B0F19] p-6 rounded-2xl border border-gray-800/80">
-            <h4 className="font-bold text-white text-base">How does ScaleFlow calculate true net margin?</h4>
-            <p className="text-sm text-gray-400 mt-2 leading-relaxed">We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign.</p>
+          <div className="mt-12 border-t border-white/5 pt-8 text-center">
+            <p className="text-sm text-slate-500">
+              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Official AppSumo Lifetime Partner Offer.
+            </p>
           </div>
         </div>
-      </section>
-
-      {/* 11. Footer */}
-      <footer className="relative z-10 border-t border-gray-800/80 py-12 px-4 text-center text-sm text-gray-500">
-        <p>© 2026 ScaleFlow. All rights reserved. Official AppSumo Lifetime Partner Offer.</p>
       </footer>
     </div>
   );
