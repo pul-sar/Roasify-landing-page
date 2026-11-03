@@ -65,7 +65,7 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
-      {/* 4. Interactive Table Dashboard Preview (Matching the Image) */}
+      {/* 4. Interactive Table Dashboard Preview (Exact match to screenshot) */}
       <section className="relative z-10 py-12 px-4 max-w-6xl mx-auto">
         <div className="bg-[#0B0F19]/90 border border-gray-800/80 rounded-3xl p-6 md:p-8 shadow-2xl backdrop-blur-xl">
           
@@ -82,17 +82,17 @@ export default function AppSumoLanding() {
           {/* Metric Cards inside Dashboard */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
             <div className="bg-[#030712] p-5 rounded-2xl border border-gray-800/80">
-              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">Net Profit</span>
+              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">NET PROFIT</span>
               <div className="text-3xl font-black text-white mt-2">$48,915</div>
               <span className="text-xs text-emerald-400 mt-1 block font-semibold">↑ +18.2% vs prev</span>
             </div>
             <div className="bg-[#030712] p-5 rounded-2xl border border-gray-800/80">
-              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">Break-Even Roas</span>
+              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">BREAK-EVEN ROAS</span>
               <div className="text-3xl font-black text-white mt-2">2.14x</div>
               <span className="text-xs text-gray-400 mt-1 block">Target: 3.00x</span>
             </div>
             <div className="bg-[#030712] p-5 rounded-2xl border border-gray-800/80 flex flex-col justify-between">
-              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">AI Verdict</span>
+              <span className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">AI VERDICT</span>
               <div className="mt-2 flex items-center justify-between">
                 <span className="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full">↗ SCALE</span>
               </div>
@@ -105,11 +105,11 @@ export default function AppSumoLanding() {
             <table className="w-full text-left text-sm border-collapse">
               <thead>
                 <tr className="border-b border-gray-800 text-gray-400 text-xs font-bold uppercase tracking-wider">
-                  <th className="py-3 px-4">Campaign</th>
-                  <th className="py-3 px-4">Spend</th>
-                  <th className="py-3 px-4">Revenue</th>
-                  <th className="py-3 px-4">Roas</th>
-                  <th className="py-3 px-4 text-right">AI Verdict</th>
+                  <th className="py-3 px-4">CAMPAIGN</th>
+                  <th className="py-3 px-4">SPEND</th>
+                  <th className="py-3 px-4">REVENUE</th>
+                  <th className="py-3 px-4">ROAS</th>
+                  <th className="py-3 px-4 text-right">AI VERDICT</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-800/60 text-gray-300 font-medium text-xs md:text-sm">
