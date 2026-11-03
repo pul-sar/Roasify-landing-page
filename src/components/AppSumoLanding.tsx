@@ -7,9 +7,14 @@ export default function AppSumoLanding() {
   };
 
   return (
-    <div className="min-h-screen bg-[#030712] text-white selection:bg-blue-500 selection:text-white">
+    <div className="min-h-screen bg-[#030712] text-white selection:bg-blue-500 selection:text-white relative overflow-hidden">
+      
+      {/* Background Ambient Glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-blue-600/10 blur-[140px] rounded-full pointer-events-none" />
+      <div className="absolute top-[40%] left-1/4 w-[600px] h-[400px] bg-indigo-600/10 blur-[160px] rounded-full pointer-events-none" />
+
       {/* 1. Top Announcement Banner */}
-      <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-center py-3 px-4 text-sm font-bold flex items-center justify-center gap-3 shadow-xl">
+      <div className="relative z-50 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white text-center py-3 px-4 text-xs md:text-sm font-bold flex items-center justify-center gap-3 shadow-xl">
         <span>🎉 AppSumo Lifetime Partner – Unlock Your Permanent Access Now!</span>
         <button 
           onClick={handleRedeemClick} 
@@ -19,11 +24,13 @@ export default function AppSumoLanding() {
         </button>
       </div>
 
-      {/* 2. Professional Navigation Bar */}
-      <header className="border-b border-gray-800/80 bg-[#030712]/90 backdrop-blur-md sticky top-0 z-50">
+      {/* 2. Enterprise Navbar */}
+      <header className="relative z-40 border-b border-gray-800/60 bg-[#030712]/80 backdrop-blur-xl sticky top-0">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="text-2xl font-black tracking-tight text-white">ScaleFlow</span>
+            <span className="text-2xl font-black tracking-tight text-white flex items-center gap-2">
+              ScaleFlow <span className="text-blue-500">.</span>
+            </span>
             <span className="bg-blue-500/10 text-blue-400 text-xs px-2.5 py-1 rounded-full font-bold border border-blue-500/20 tracking-wide uppercase">AppSumo VIP</span>
           </div>
           <div>
@@ -38,8 +45,8 @@ export default function AppSumoLanding() {
       </header>
 
       {/* 3. Hero Section */}
-      <section className="py-24 px-4 text-center max-w-5xl mx-auto">
-        <div className="inline-flex items-center gap-2 bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider mb-6">
+      <section className="relative z-10 pt-28 pb-20 px-4 text-center max-w-5xl mx-auto">
+        <div className="inline-flex items-center gap-2 bg-blue-500/10 text-blue-400 border border-blue-500/20 text-xs font-semibold px-4 py-2 rounded-full uppercase tracking-wider mb-6 backdrop-blur">
           <span>✨</span> AI-Powered Facebook Ads Profit Intelligence
         </div>
         <h1 className="text-4xl md:text-7xl font-black tracking-tight leading-[1.1]">
@@ -51,7 +58,7 @@ export default function AppSumoLanding() {
         <div className="mt-10 flex justify-center gap-4">
           <Button 
             onClick={handleRedeemClick} 
-            className="px-8 py-4 text-lg font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-2xl shadow-xl shadow-blue-600/30 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+            className="px-8 py-4 text-lg font-bold bg-blue-600 hover:bg-blue-500 text-white rounded-2xl shadow-2xl shadow-blue-600/40 transition-all transform hover:-translate-y-0.5 cursor-pointer"
           >
             🚀 Activate Your AppSumo Code Now
           </Button>
@@ -59,14 +66,14 @@ export default function AppSumoLanding() {
       </section>
 
       {/* 4. Instant Insights Dashboard Preview */}
-      <section className="py-16 px-4 max-w-6xl mx-auto">
-        <div className="bg-[#0B0F19] border border-gray-800/80 rounded-3xl p-6 md:p-10 shadow-2xl shadow-blue-950/20">
+      <section className="relative z-10 py-16 px-4 max-w-6xl mx-auto">
+        <div className="bg-[#0B0F19]/90 border border-gray-800/80 rounded-3xl p-6 md:p-10 shadow-2xl shadow-blue-950/30 backdrop-blur-xl">
           <div className="flex items-center justify-between pb-6 border-b border-gray-800/80">
             <div>
               <span className="text-xs text-blue-400 font-bold uppercase tracking-wider">Instant Insights</span>
               <h3 className="text-xl font-extrabold text-white mt-1">AI-parsed performance summary</h3>
             </div>
-            <span className="text-xs bg-gray-900 text-gray-300 px-3.5 py-1.5 rounded-lg border border-gray-800 font-mono">campaign_data_Q4.csv</span>
+            <span className="text-xs bg-gray-900/80 text-gray-300 px-3.5 py-1.5 rounded-lg border border-gray-800 font-mono">campaign_data_Q4.csv</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
@@ -117,8 +124,8 @@ export default function AppSumoLanding() {
       </section>
 
       {/* 5. Net Margin Engine Section */}
-      <section className="py-24 px-4 max-w-5xl mx-auto text-center border-t border-gray-800/40">
-        <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3 py-1 rounded-md border border-blue-500/20">AI Net Margin Engine</span>
+      <section className="relative z-10 py-24 px-4 max-w-5xl mx-auto text-center border-t border-gray-800/40">
+        <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3.5 py-1.5 rounded-md border border-blue-500/20">AI Net Margin Engine</span>
         <h2 className="text-4xl md:text-6xl font-black text-white mt-4">Revenue isn't profit.</h2>
         <p className="text-gray-400 text-lg mt-4 max-w-2xl mx-auto">
           See what your Facebook campaigns are actually generating after true COGS with AI accuracy.
@@ -143,24 +150,24 @@ export default function AppSumoLanding() {
       </section>
 
       {/* 6. Features Grid Section */}
-      <section className="py-24 px-4 max-w-7xl mx-auto border-t border-gray-800/40">
+      <section className="relative z-10 py-24 px-4 max-w-7xl mx-auto border-t border-gray-800/40">
         <div className="text-center mb-16">
-          <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3 py-1 rounded-md border border-blue-500/20">Built for Media Buyers</span>
+          <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3.5 py-1.5 rounded-md border border-blue-500/20">Built for Media Buyers</span>
           <h2 className="text-3xl md:text-5xl font-black text-white mt-4">Everything you need to scale profitably.</h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all">
+          <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all shadow-xl">
             <div className="w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-xl mb-6">💰</div>
             <h3 className="text-xl font-bold text-white">True Net Margin</h3>
             <p className="text-gray-400 text-sm mt-3 leading-relaxed">Calculate actual bottom-line profit factoring in product COGS, shipping, and ad spend automatically.</p>
           </div>
-          <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all">
+          <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all shadow-xl">
             <div className="w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-xl mb-6">🎯</div>
             <h3 className="text-xl font-bold text-white">Break-even & MAAC</h3>
             <p className="text-gray-400 text-sm mt-3 leading-relaxed">Set automatic AI targets for Break-even ROAS and Maximum Allowable Acquisition Cost without manual math.</p>
           </div>
-          <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all">
+          <div className="bg-[#0B0F19] border border-gray-800/80 p-8 rounded-3xl hover:border-blue-500/50 transition-all shadow-xl">
             <div className="w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-xl mb-6">🛡️</div>
             <h3 className="text-xl font-bold text-white">AI Budget Protection</h3>
             <p className="text-gray-400 text-sm mt-3 leading-relaxed">Spot underperforming ad sets draining your margin before they waste your weekly budget with smart alerts.</p>
@@ -169,23 +176,23 @@ export default function AppSumoLanding() {
       </section>
 
       {/* 7. Verdicts Section */}
-      <section className="py-24 px-4 max-w-6xl mx-auto text-center border-t border-gray-800/40">
+      <section className="relative z-10 py-24 px-4 max-w-6xl mx-auto text-center border-t border-gray-800/40">
         <h2 className="text-3xl md:text-5xl font-black text-white">Three steps to complete financial clarity.</h2>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 text-left">
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-emerald-500/30 shadow-lg shadow-emerald-500/5">
+          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-emerald-500/30 shadow-xl shadow-emerald-500/5">
             <span className="text-emerald-400 text-xs font-black uppercase tracking-wider bg-emerald-500/10 px-3 py-1 rounded-md border border-emerald-500/20">SCALE</span>
             <h3 className="text-2xl font-bold text-white mt-4">Profitable Campaigns</h3>
             <p className="text-gray-400 text-sm mt-3 leading-relaxed">For campaigns that exceed your financial target after true COGS and show strong signals.</p>
           </div>
 
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-amber-500/30 shadow-lg shadow-amber-500/5">
+          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-amber-500/30 shadow-xl shadow-amber-500/5">
             <span className="text-amber-400 text-xs font-black uppercase tracking-wider bg-amber-500/10 px-3 py-1 rounded-md border border-amber-500/20">OPTIMIZE</span>
             <h3 className="text-2xl font-bold text-white mt-4">Thin Margin Campaigns</h3>
             <p className="text-gray-400 text-sm mt-3 leading-relaxed">Campaigns showing potential but need algorithmic margin improvement or creative refreshes.</p>
           </div>
 
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-rose-500/30 shadow-lg shadow-rose-500/5">
+          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-rose-500/30 shadow-xl shadow-rose-500/5">
             <span className="text-rose-400 text-xs font-black uppercase tracking-wider bg-rose-500/10 px-3 py-1 rounded-md border border-rose-500/20">KILL</span>
             <h3 className="text-2xl font-bold text-white mt-4">Loss-Making Ads</h3>
             <p className="text-gray-400 text-sm mt-3 leading-relaxed">Automatically flag ads destroying net profit before they burn through your capital.</p>
@@ -194,7 +201,7 @@ export default function AppSumoLanding() {
       </section>
 
       {/* 8. AppSumo Lifetime Pricing Tiers Section */}
-      <section className="py-24 px-4 max-w-7xl mx-auto text-center border-t border-gray-800/40">
+      <section className="relative z-10 py-24 px-4 max-w-7xl mx-auto text-center border-t border-gray-800/40">
         <div className="mb-20">
           <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3.5 py-1.5 rounded-md border border-blue-500/20">
             AppSumo Lifetime Tiers
@@ -298,15 +305,15 @@ export default function AppSumoLanding() {
       </section>
 
       {/* 9. Testimonials Section */}
-      <section className="py-24 px-4 max-w-7xl mx-auto border-t border-gray-800/40 text-center">
+      <section className="relative z-10 py-24 px-4 max-w-7xl mx-auto border-t border-gray-800/40 text-center">
         <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3 py-1 rounded-md border border-blue-500/20">Social Proof</span>
         <h2 className="text-3xl md:text-5xl font-black text-white mt-4 mb-14">Loved by performance marketers worldwide.</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto text-left">
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800/80 shadow-lg">
+          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800/80 shadow-2xl">
             <p className="text-sm text-gray-300 leading-relaxed">"Managing $1M+ ad spend across 12 clients was spreadsheet hell. ScaleFlow's Net Margin dashboard gave us exact COGS clarity."</p>
             <span className="block mt-6 text-xs font-extrabold text-white uppercase tracking-wider">— Marcus Vance, Lead Media Buyer</span>
           </div>
-          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800/80 shadow-lg">
+          <div className="bg-[#0B0F19] p-8 rounded-3xl border border-gray-800/80 shadow-2xl">
             <p className="text-sm text-gray-300 leading-relaxed">"Finally, an AI-powered app that bypasses surface-level Meta ROAS and gives clear Scale/Kill verdicts based on true profit."</p>
             <span className="block mt-6 text-xs font-extrabold text-white uppercase tracking-wider">— David Sterling, Growth Lead</span>
           </div>
@@ -314,7 +321,7 @@ export default function AppSumoLanding() {
       </section>
 
       {/* 10. FAQ Section */}
-      <section className="py-24 px-4 max-w-4xl mx-auto border-t border-gray-800/40">
+      <section className="relative z-10 py-24 px-4 max-w-4xl mx-auto border-t border-gray-800/40">
         <h2 className="text-3xl md:text-4xl font-black text-center text-white mb-12">Frequently asked questions</h2>
         <div className="space-y-4">
           <div className="bg-[#0B0F19] p-6 rounded-2xl border border-gray-800/80">
@@ -329,7 +336,7 @@ export default function AppSumoLanding() {
       </section>
 
       {/* 11. Footer */}
-      <footer className="border-t border-gray-800/80 py-12 px-4 text-center text-sm text-gray-500">
+      <footer className="relative z-10 border-t border-gray-800/80 py-12 px-4 text-center text-sm text-gray-500">
         <p>© 2026 ScaleFlow. All rights reserved. Official AppSumo Lifetime Partner Offer.</p>
       </footer>
     </div>
