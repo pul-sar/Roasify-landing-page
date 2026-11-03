@@ -9,7 +9,6 @@ import { Button } from './ui/button';
 
 export default function AppSumoLanding() {
   const handleRedeemClick = () => {
-    // Direct redirection to the platform's code redemption page
     window.location.href = 'https://plateform.scaleflow.site/redeem';
   };
 
