@@ -594,7 +594,7 @@ export function Hero() {
       {/* TESTIMONIALS SECTION */}
       <Testimonials />
 
-      {/* PRICING SECTION (ZIDNA FIH 2 PLANS: STARTER $49 & PRO TOGGLE 99/79) */}
+      {/* PRICING SECTION */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -643,7 +643,6 @@ export function Hero() {
                   "Max 2 Ad Accounts / Client Stores",
                   "1 to 2 Daily Analytics Updates",
                   "Last 30 Days Data History",
-                  "Zero-Pixel Manual Input",
                   "True Net Profit & ROAS Calculator",
                   "Standard Email Support",
                 ].map((feature) => (
