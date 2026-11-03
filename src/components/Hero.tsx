@@ -640,10 +640,11 @@ export function Hero() {
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "Max 2 Ad Accounts / Client Stores",
+                  "Up to 2 Active Ad Accounts / Client Stores",
                   "1 to 2 Daily Analytics Updates",
-                  "Last 30 Days Data History",
-                  "True Net Profit & ROAS Calculator",
+                  "Automated Break-even ROAS & Net Margin Calculator",
+                  "Core AI Scale, Optimize & Kill Verdicts",
+                  "30-Day Rolling Data History",
                   "Standard Email Support",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
@@ -700,15 +701,18 @@ export function Hero() {
                   <>
                     {[
                       "Full access to ScaleFlow",
-                      "Facebook Ads Campaign Analysis",
                       "Unlimited Facebook Ad Accounts & Client Stores",
-                      "Unlimited CSV Data Exports",
+                      "AI Creative Fatigue & Burnout Predictor",
+                      "Interactive AI Verdict Logic & Deep Explanations",
+                      "Smart Budget Reallocation & ROI Simulator",
+                      "Multi-Campaign Comparative Matrix",
                       "True Net Margin & Product COGS Analysis",
                       "AI-Powered Automated Scale, Optimize, & Kill Verdicts",
                       "Real-Time AI Budget Bleed Protection & Alerts",
-                      "Custom Break-even ROAS & MAAC Thresholds",
-                      "Priority Email & Chat Support",
+                      "Executive PDF Report Customization",
+                      "Unlimited CSV Data Exports",
                       "One Individual Account",
+                      "Priority Email Support",
                     ].map((feature) => (
                       <li key={feature} className="flex items-center gap-3">
                         <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -722,9 +726,10 @@ export function Hero() {
                   <>
                     {[
                       "Everything included in Monthly",
-                      "One individual account",
                       "Save $240 compared with monthly billing",
                       "One annual payment instead of 12 monthly payments",
+                      "One Individual Account",
+                      "Priority Email Support",
                     ].map((feature) => (
                       <li key={feature} className="flex items-center gap-3">
                         <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -770,7 +775,7 @@ export function Hero() {
             { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
             { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
             { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
-            { q: "Can I use ScaleFlow for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your single subscription." },
+            { q: "Can I use ScaleFlow for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your Pro subscription." },
           ].map((item, i) => (
             <div
               key={i}
