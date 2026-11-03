@@ -8,6 +8,9 @@ import { Privacy } from "@/components/Privacy";
 import { Terms } from "@/components/Terms";
 import { Refund } from "@/components/Refund";
 import { Contact } from "@/components/Contact";
+import AppSumoLanding from "@/components/AppSumoLanding";
+// ملاحظة: استبدل المسار أدناه بملف صفحة التفعيل الخاص بك إن كان موجوداً في مجلد آخر
+// import RedeemPage from "@/components/RedeemPage"; 
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
@@ -40,7 +43,7 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages (مسارات الصفحات القانونية داخل اللاندينج باج)
+  // 4. Legal Pages (الصفحات القانونية)
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
@@ -54,7 +57,19 @@ export default function App() {
     return <Contact />;
   }
 
-  // 5. Landing Page
+  // 5. AppSumo Landing Page (الصفحة الجديدة الخاصة بـ AppSumo)
+  if (currentRoute === "/appsumo") {
+    return <AppSumoLanding />;
+  }
+
+  // 6. Redeem Page (صفحة تفعيل الكود اللي صاوبناها)
+  /* 
+  if (currentRoute === "/redeem") {
+    return <RedeemPage />;
+  } 
+  */
+
+  // 7. Default Landing Page (الصفحة الرئيسية الأصلية للموقع)
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
