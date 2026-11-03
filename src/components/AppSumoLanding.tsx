@@ -130,7 +130,7 @@ export default function AppSumoLanding() {
           </motion.p>
         </div>
 
-        {/* REAL PRODUCT PREVIEW */}
+        {/* REAL PRODUCT PREVIEW WITH TABLE */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -244,7 +244,7 @@ export default function AppSumoLanding() {
         </motion.div>
       </section>
 
-      {/* PROBLEM SECTION / Stop Scaling Losses */}
+      {/* PROBLEM SECTION */}
       <section id="features" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -274,356 +274,9 @@ export default function AppSumoLanding() {
             </motion.div>
           ))}
         </div>
-
-        {/* AI Creative Fatigue Analysis Section */}
-        <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
-          <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
-            <div className="flex gap-2">
-              <span className="h-3 w-3 rounded-full bg-rose-400/80" />
-              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
-              <span className="h-3 w-3 rounded-full bg-blue-400/80" />
-            </div>
-            <span className="text-[11px] font-medium text-indigo-400 flex items-center gap-1">
-              <Sparkles className="h-3 w-3" /> AI Creative Fatigue Analysis
-            </span>
-          </div>
-          <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
-            {[
-              { name: "Ad #412 - Video A", status: "Fatigue", color: "rose", cpa: "$24.80", trueRoas: "0.9x", fatigueScore: "High" },
-              { name: "Ad #418 - Static B", status: "Optimize", color: "amber", cpa: "$18.50", trueRoas: "2.4x", fatigueScore: "Medium" },
-              { name: "Ad #421 - Video C", status: "Healthy", color: "blue", cpa: "$12.10", trueRoas: "4.2x", fatigueScore: "Low" },
-            ].map((ad) => (
-              <div key={ad.name} className="rounded-xl border border-white/5 bg-slate-950/40 p-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-slate-800 text-slate-500">
-                      <ImageIcon className="h-5 w-5" />
-                    </div>
-                    <span className="text-sm font-medium text-white">{ad.name}</span>
-                  </div>
-                  <span
-                    className={`rounded-md px-2 py-0.5 text-xs font-semibold ${
-                      ad.color === "rose"
-                        ? "bg-rose-500/15 text-rose-300"
-                        : ad.color === "amber"
-                        ? "bg-amber-500/15 text-amber-300"
-                        : "bg-blue-500/15 text-blue-300"
-                    }`}
-                  >
-                    {ad.status}
-                  </span>
-                </div>
-                <div className="mt-4 flex items-end gap-1">
-                  {[40, 65, 50, 80, 60, 30, 20].map((h, idx) => (
-                    <div
-                      key={idx}
-                      style={{ height: `${h}%` }}
-                      className={`w-full rounded-t-sm ${
-                        ad.color === "rose"
-                          ? "bg-rose-500/40"
-                          : ad.color === "amber"
-                          ? "bg-amber-500/40"
-                          : "bg-blue-500/40"
-                      }`}
-                    />
-                  ))}
-                </div>
-                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                  <div>
-                    <div className="text-xs text-slate-500">CPA</div>
-                    <div className="text-sm font-bold text-white">{ad.cpa}</div>
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-500">True ROAS</div>
-                    <div className="text-sm font-bold text-white">{ad.trueRoas}</div>
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-500">Fatigue Score</div>
-                    <div
-                      className={`text-sm font-bold ${
-                        ad.color === "rose"
-                          ? "text-rose-300"
-                          : ad.color === "amber"
-                          ? "text-amber-300"
-                          : "text-blue-300"
-                      }`}
-                    >
-                      {ad.fatigueScore}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* AI Budget Bleed Protection Section */}
-        <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
-          <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
-            <div className="flex gap-2">
-              <span className="h-3 w-3 rounded-full bg-rose-400/80" />
-              <span className="h-3 w-3 rounded-full bg-amber-400/80" />
-              <span className="h-3 w-3 rounded-full bg-blue-400/80" />
-            </div>
-            <span className="text-[11px] font-medium text-blue-400 flex items-center gap-1">
-              <Sparkles className="h-3 w-3" /> AI Predictive Protection
-            </span>
-          </div>
-          <div className="p-6">
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold text-white">AI Budget Bleed Protection</h3>
-              <p className="mt-1 text-sm text-slate-400">Detect ad spend draining your net profit before it scales with AI intelligence.</p>
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-rose-500/15 text-rose-300">
-                    <AlertTriangle className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-white">Campaign: Broad Prospecting</div>
-                    <div className="text-xs text-rose-300">Status: AI Budget Bleed Warning</div>
-                  </div>
-                </div>
-                <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
-                  <DollarSign className="h-4 w-4 text-rose-300" />
-                  <span className="text-sm font-medium text-rose-300">Loss: -$1,420 Net Profit (COGS Exceeded)</span>
-                </div>
-              </div>
-              <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-6">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/15 text-amber-300">
-                    <Activity className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-semibold text-white">Campaign: Retargeting v2</div>
-                    <div className="text-xs text-amber-300">Status: Margin Compression</div>
-                  </div>
-                </div>
-                <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
-                  <AlertCircle className="h-4 w-4 text-amber-300" />
-                  <span className="text-sm font-medium text-amber-300">Warning: CPA approaching Break-even ROAS</span>
-                </div>
-              </div>
-            </div>
-            <div className="mt-6 grid grid-cols-1 gap-3 border-t border-white/5 pt-6 sm:grid-cols-3">
-              {[
-                "Instant AI detection of profit-draining campaigns",
-                "True COGS & MAAC threshold tracking",
-                "Stop burning ad spend on unviable creatives",
-              ].map((feature) => (
-                <div key={feature} className="flex items-center gap-3">
-                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
-                    <Check className="h-3 w-3 text-blue-300" />
-                  </div>
-                  <span className="text-sm font-medium text-slate-300">{feature}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
       </section>
 
-      {/* HOW IT WORKS */}
-      <section id="how-it-works" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Three steps to complete financial clarity with AI.
-          </h2>
-        </div>
-        <div className="relative mt-20 grid grid-cols-1 gap-12 md:grid-cols-3">
-          {[
-            {
-              step: "01",
-              title: "Upload Your Data",
-              desc: "Import your Facebook Ads export CSV.",
-              mockup: (
-                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg">
-                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
-                      <Upload className="h-6 w-6" />
-                    </div>
-                    <Button
-                      onClick={handleRedeemClick}
-                      className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
-                    >
-                      Upload CSV
-                    </Button>
-                  </div>
-                  <div className="space-y-2 p-4">
-                    {["facebook_ads_export_oct.csv", "campaign_data_q3.csv"].map((file) => (
-                      <div key={file} className="flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2 text-xs text-slate-300">
-                        <FileText className="h-4 w-4 text-blue-400" />
-                        {file}
-                        <Check className="ml-auto h-3.5 w-3.5 text-blue-300" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ),
-            },
-            {
-              step: "02",
-              title: "AI Analysis",
-              desc: "Our AI Profit Engine calculates true COGS, Net Margin, and campaign health.",
-              mockup: (
-                <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-slate-900/60 shadow-lg">
-                  <div className="flex flex-col items-center justify-center gap-3 border-b border-white/5 bg-slate-950/40 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
-                      <BadgeCheck className="h-7 w-7" />
-                    </div>
-                    <span className="text-sm font-semibold text-blue-300">AI Net Margin Calculated</span>
-                  </div>
-                  <div className="space-y-2 p-4 text-xs">
-                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
-                      <span>Revenue</span>
-                      <span className="font-semibold text-white">$21,300</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
-                      <span>- COGS</span>
-                      <span className="font-semibold text-white">$8,520</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
-                      <span>- Ad Spend</span>
-                      <span className="font-semibold text-white">$4,280</span>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-2 text-blue-300">
-                      <span className="font-semibold">Net Profit</span>
-                      <span className="font-bold">$8,500</span>
-                    </div>
-                  </div>
-                </div>
-              ),
-            },
-            {
-              step: "03",
-              title: "Automated Verdicts",
-              desc: "Get instant AI verdicts: SCALE, OPTIMIZE, or KILL.",
-              mockup: (
-                <div className="mt-6 space-y-2 rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-lg">
-                  <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-3">
-                    <span className="text-sm font-medium text-white">Q4 Retargeting</span>
-                    <span className="rounded-md bg-blue-500/20 px-2 py-1 text-xs font-bold text-blue-300">SCALE</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-3">
-                    <span className="text-sm font-medium text-white">Cart Abandonment</span>
-                    <span className="rounded-md bg-amber-500/20 px-2 py-1 text-xs font-bold text-amber-300">OPTIMIZE</span>
-                  </div>
-                  <div className="flex items-center justify-between rounded-lg bg-rose-500/10 px-3 py-3">
-                    <span className="text-sm font-medium text-white">Broad Audience</span>
-                    <span className="rounded-md bg-rose-500/20 px-2 py-1 text-xs font-bold text-rose-300">KILL</span>
-                  </div>
-                </div>
-              ),
-            },
-          ].map((item, i) => (
-            <motion.div
-              key={item.step}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="relative flex flex-col items-center text-center"
-            >
-              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-blue-500/30 bg-slate-950 text-xl font-bold text-blue-400 shadow-lg shadow-blue-500/20">
-                {item.step}
-              </div>
-              <h3 className="mt-6 text-xl font-semibold text-white">{item.title}</h3>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-400">{item.desc}</p>
-              {item.mockup}
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* AI-Driven Financial Verdicts For Every Campaign */}
-      <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            AI-Driven Financial Verdicts For Every Campaign.
-          </h2>
-        </div>
-        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {[
-            {
-              icon: TrendingUp,
-              title: "SCALE",
-              desc: "For campaigns that are profitable and exceed your financial target.",
-              color: "blue",
-              points: ["Net Margin > 20%", "True ROAS > Break-even ROAS", "Positive Profit per Order"],
-            },
-            {
-              icon: Target,
-              title: "OPTIMIZE",
-              desc: "For campaigns that show potential but operate on thin margins.",
-              color: "amber",
-              points: ["Break-even Zone", "High Volume / Thin Margins", "COGS Efficiency Warning"],
-            },
-            {
-              icon: AlertTriangle,
-              title: "KILL",
-              desc: "For campaigns destroying net profit after accounting for COGS.",
-              color: "rose",
-              points: ["Negative Net Profit", "Ad Spend > MAAC (Max Acquisition Cost)", "Unsustainable ROAS"],
-            },
-          ].map((card, i) => (
-            <motion.div
-              key={card.title}
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className={`rounded-2xl border p-8 backdrop-blur-sm transition-colors ${
-                card.color === "blue"
-                  ? "border-blue-500/30 bg-blue-950/20"
-                  : card.color === "amber"
-                  ? "border-amber-500/30 bg-amber-950/20"
-                  : "border-rose-500/30 bg-rose-950/20"
-              }`}
-            >
-              <div
-                className={`flex h-12 w-12 items-center justify-center rounded-xl ${
-                  card.color === "blue"
-                    ? "bg-blue-500/15 text-blue-400"
-                    : card.color === "amber"
-                    ? "bg-amber-500/15 text-amber-400"
-                    : "bg-rose-500/15 text-rose-400"
-                }`}
-              >
-                <card.icon className="h-6 w-6" />
-              </div>
-              <h3 className="mt-6 text-xl font-bold text-white tracking-wide">{card.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">{card.desc}</p>
-              
-              <div className="mt-8 space-y-3 border-t border-white/5 pt-6">
-                {card.points.map((point) => (
-                  <div key={point} className="flex items-center gap-3">
-                    <div
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                        card.color === "blue"
-                          ? "bg-blue-500/15 text-blue-300"
-                          : card.color === "amber"
-                          ? "bg-amber-500/15 text-amber-300"
-                          : "bg-rose-500/15 text-rose-300"
-                      }`}
-                    >
-                      <Check className="h-3 w-3" />
-                    </div>
-                    <span className="text-xs font-medium text-slate-300">{point}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* TESTIMONIALS SECTION */}
-      <Testimonials />
-
-      {/* APPSUMO PRICING TIERS SECTION (3 LIFETIME TIERS) */}
+      {/* APPSUMO PRICING TIERS SECTION (DETAILED OPTIONS JUST LIKE PRO LANDING) */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3.5 py-1.5 rounded-md border border-blue-500/20">
@@ -637,10 +290,10 @@ export default function AppSumoLanding() {
           </p>
         </div>
 
-        {/* 3 APPSUMO TIERS GRID */}
+        {/* 3 APPSUMO TIERS GRID WITH FULL DETAILED OPTIONS */}
         <div className="mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl lg:grid-cols-3 items-stretch">
           
-          {/* TIER 1 */}
+          {/* TIER 1 - SINGLE */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
             <div>
               <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
@@ -653,11 +306,13 @@ export default function AppSumoLanding() {
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "Up to 2 Ad Accounts",
+                  "Up to 2 Active Ad Accounts",
                   "True Net Margin Calculator",
-                  "AI Scale & Kill Verdicts",
+                  "Automated Break-even ROAS Targets",
+                  "Core AI Scale, Optimize & Kill Verdicts",
                   "30-Day Rolling Data History",
-                  "Lifetime Updates",
+                  "Standard Email Support",
+                  "Lifetime Access & Updates",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -680,7 +335,7 @@ export default function AppSumoLanding() {
             </div>
           </div>
 
-          {/* TIER 2 (MOST POPULAR) */}
+          {/* TIER 2 - DOUBLE (MOST POPULAR) */}
           <div className="relative overflow-hidden rounded-2xl border-2 border-blue-500 shadow-blue-500/20 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 lg:-translate-y-3">
             
             <div className="absolute -top-3.5 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs uppercase font-black px-4 py-1 rounded-full shadow-md tracking-wider">
@@ -698,11 +353,13 @@ export default function AppSumoLanding() {
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "Up to 6 Ad Accounts",
-                  "Advanced AI Budget Protection",
-                  "AI Creative Fatigue Predictor",
-                  "Priority Support & Features",
-                  "Lifetime Updates",
+                  "Up to 6 Active Ad Accounts",
+                  "AI Creative Fatigue & Burnout Predictor",
+                  "Real-Time AI Budget Bleed Protection & Alerts",
+                  "Smart Budget Reallocation & ROI Simulator",
+                  "True Net Margin & Product COGS Analysis",
+                  "Priority Email Support",
+                  "Lifetime Access & Updates",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -725,7 +382,7 @@ export default function AppSumoLanding() {
             </div>
           </div>
 
-          {/* TIER 3 */}
+          {/* TIER 3 - AGENCY */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
             <div>
               <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
@@ -738,10 +395,13 @@ export default function AppSumoLanding() {
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "Unlimited Ad Accounts",
-                  "Team Member Access",
-                  "Executive PDF Reports",
-                  "VIP Lifetime Updates",
+                  "Unlimited Facebook Ad Accounts & Client Stores",
+                  "Executive PDF Report Customization",
+                  "Multi-Campaign Comparative Matrix",
+                  "Unlimited CSV Data Exports",
+                  "Team Member Access Support",
+                  "VIP Priority Support & Features",
+                  "Lifetime Access & Updates",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -767,6 +427,9 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
+      {/* TESTIMONIALS SECTION */}
+      <Testimonials />
+
       {/* FAQ SECTION */}
       <section id="faq" className="relative mx-auto max-w-3xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
@@ -779,7 +442,7 @@ export default function AppSumoLanding() {
             { q: "How do I activate my AppSumo code?", a: "Click any 'Redeem Tier' button above, sign in or create your account, and enter your AppSumo license key on the platform redemption page." },
             { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
             { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
-            { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
+            { q: "What is the AppSumo refund policy?", a: "You are fully covered by AppSumo's 60-day money-back guarantee. If you're not completely satisfied, you can request a refund directly through AppSumo within 60 days." },
           ].map((item, i) => (
             <div
               key={i}
@@ -806,44 +469,6 @@ export default function AppSumoLanding() {
               </AnimatePresence>
             </div>
           ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <p className="text-sm text-slate-400">
-            Have a specific question? Contact our priority support at <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a>
-          </p>
-        </div>
-      </section>
-
-      {/* FINAL CTA SECTION */}
-      <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-blue-500/20 bg-slate-900/40 px-8 py-16 text-center backdrop-blur-sm">
-          <div
-            className="pointer-events-none absolute inset-0 mx-auto h-64 w-1/2 rounded-full bg-blue-600/20"
-            style={{ filter: "blur(120px)" }}
-          />
-          <div className="relative">
-            <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Ready to see your true AI profitability?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-slate-400">
-              Join media buyers and agencies who stopped guessing and started scaling with AI precision.
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3">
-              <Button
-                size="lg"
-                onClick={handleRedeemClick}
-                className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer px-8 py-4 text-lg font-bold"
-                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
-              >
-                🚀 Activate Your AppSumo Code Now
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Button>
-              <p className="text-xs text-slate-500">
-                🔒 Official AppSumo Lifetime Offer · One-time purchase · Lifetime access
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -873,12 +498,11 @@ export default function AppSumoLanding() {
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-white">Legal</h4>
+              <h4 className="text-sm font-semibold text-white">AppSumo Legal</h4>
               <ul className="mt-4 space-y-3">
-                <li><a href="/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
-                <li><a href="/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
-                <li><a href="/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy</a></li>
-                <li><a href="/contact" className="text-sm text-blue-400 hover:text-blue-300 font-medium">Contact & Support</a></li>
+                <li><a href="/appsumo/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
+                <li><a href="/appsumo/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
+                <li><a href="/appsumo/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy (60 Days)</a></li>
               </ul>
             </div>
           </div>
