@@ -39,7 +39,7 @@ export default function AppSumoLanding() {
     setLoading(true);
 
     try {
-      const response = await fetch("https://plateform.scaleflow.site/api/v1/redeem", {
+      const response = await fetch("https://scaleflow.site/api/v1/redeem", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, licenseKey }),
@@ -48,14 +48,14 @@ export default function AppSumoLanding() {
       if (response.ok) {
         setSuccess(true);
         setTimeout(() => {
-          window.location.href = "https://plateform.scaleflow.site/dashboard";
+          window.location.href = "https://scaleflow.site/dashboard";
         }, 1500);
       } else {
         alert("Invalid license key or already activated.");
       }
     } catch (err) {
       console.error(err);
-      window.location.href = "https://plateform.scaleflow.site/redeem";
+      window.location.href = "https://scaleflow.site/redeem";
     } finally {
       setLoading(false);
     }
