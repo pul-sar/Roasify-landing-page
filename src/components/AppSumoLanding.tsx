@@ -726,7 +726,6 @@ export default function AppSumoLanding() {
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "1 User Seat (Solo Workspace)",
                   "Up to 5 Active Ad Accounts",
                   "30-Day Rolling Data History",
                   "High-Speed CSV Engine: Get immediate AI insights directly from your ad exports",
@@ -769,7 +768,6 @@ export default function AppSumoLanding() {
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "1 User Seat (Solo Workspace)",
                   "Up to 25 Active Ad Accounts",
                   "1-Year Rolling Data History",
                   "Everything in Starter, plus:",
