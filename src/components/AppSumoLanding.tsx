@@ -8,7 +8,6 @@ import {
   Check,
   Upload,
   ShieldAlert,
-  Lock,
   DollarSign,
   Target,
   ChevronDown,
@@ -30,20 +29,29 @@ export default function AppSumoLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [licenseKey, setLicenseKey] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleRedeemSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setErrorMsg("");
 
     try {
       const response = await fetch("https://platform.scaleflow.site/api/v1/redeem", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, licenseKey }),
+        body: JSON.stringify({ 
+          email, 
+          password, 
+          licenseKey: licenseKey.trim().toUpperCase() 
+        }),
       });
+
+      const data = await response.json().catch(() => ({}));
 
       if (response.ok) {
         setSuccess(true);
@@ -51,11 +59,11 @@ export default function AppSumoLanding() {
           window.location.href = "https://platform.scaleflow.site/";
         }, 1500);
       } else {
-        alert("Invalid license key or already activated.");
+        setErrorMsg(data.message || "Invalid license key or already activated.");
       }
     } catch (err) {
       console.error(err);
-      window.location.href = "https://platform.scaleflow.site/";
+      setErrorMsg("Network error. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -903,7 +911,7 @@ export default function AppSumoLanding() {
             </button>
 
             <h3 className="text-2xl font-black text-white mb-2">Activate Your AppSumo Code</h3>
-            <p className="text-gray-400 text-sm mb-6">Enter your email and your AppSumo license key to unlock lifetime access instantly.</p>
+            <p className="text-gray-400 text-sm mb-6">Enter your email, password, and your AppSumo license key to unlock lifetime access instantly.</p>
 
             {success ? (
               <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-4 rounded-xl text-center font-bold">
@@ -911,6 +919,12 @@ export default function AppSumoLanding() {
               </div>
             ) : (
               <form onSubmit={handleRedeemSubmit} className="space-y-4">
+                {errorMsg && (
+                  <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-xl text-xs font-semibold">
+                    {errorMsg}
+                  </div>
+                )}
+
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Your Email Address</label>
                   <input 
@@ -919,6 +933,18 @@ export default function AppSumoLanding() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="media.buyer@store.com"
+                    className="w-full bg-[#030712] border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Password</label>
+                  <input 
+                    type="password" 
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
                     className="w-full bg-[#030712] border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500"
                   />
                 </div>
@@ -938,7 +964,7 @@ export default function AppSumoLanding() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-xl transition-all shadow-lg shadow-blue-600/30 cursor-pointer mt-4"
+                  className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-xl transition-all shadow-lg shadow-blue-600/30 cursor-pointer mt-4 disabled:opacity-50"
                 >
                   {loading ? "Verifying & Activating..." : "Verify & Activate License"}
                 </button>
