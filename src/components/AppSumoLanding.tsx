@@ -726,6 +726,7 @@ export default function AppSumoLanding() {
               
               <ul className="mt-8 space-y-4">
                 {[
+                  "1 User Seat",
                   "Up to 5 Active Ad Accounts",
                   "30-Day Rolling Data History",
                   "High-Speed CSV Engine: Get immediate AI insights directly from your ad exports",
@@ -768,9 +769,10 @@ export default function AppSumoLanding() {
               
               <ul className="mt-8 space-y-4">
                 {[
+                  "Everything included in Starter Plan",
+                  "1 User Seat",
                   "Up to 25 Active Ad Accounts",
                   "1-Year Rolling Data History",
-                  "Everything in Starter, plus:",
                   "Full access to the ScaleFlow analysis engine",
                   "AI Creative Fatigue Predictor: Detect ad fatigue directly from your CSV exports",
                   "White-Label PDF Reports (Custom client-ready reports with agency branding)",
@@ -820,9 +822,9 @@ export default function AppSumoLanding() {
               
               <ul className="mt-8 space-y-4">
                 {[
+                  "Everything included in Pro Plan",
                   "Up to 50 Active Ad Accounts",
                   "3-Year Rolling Data History",
-                  "Everything in Pro, plus:",
                   "Full Team Access & Collaboration",
                   "Advanced Multi-Store COGS Management",
                   "VIP Priority Support & Direct Access",
