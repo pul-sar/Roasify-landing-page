@@ -713,26 +713,26 @@ export default function AppSumoLanding() {
 
         <div className="mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl lg:grid-cols-3 items-stretch">
           
-          {/* TIER 1 */}
+          {/* TIER 1 ($59) */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
             <div>
               <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
-                Tier 1 License
+                Tier 1 License ($59)
               </span>
               <div className="mt-6">
                 <span className="text-3xl font-extrabold text-white">Starter License</span>
               </div>
-              <p className="text-slate-400 mt-2 text-sm">Perfect for solo media buyers & small stores.</p>
+              <p className="text-slate-400 mt-2 text-sm">Designed for solo media buyers, freelancers, and small stores.</p>
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "Up to 2 Active Ad Accounts / Client Stores",
-                  "1 to 2 Daily Analytics Updates",
-                  "Automated Break-even ROAS & Net Margin Calculator",
-                  "Core AI Scale, Optimize & Kill Verdicts",
+                  "Up to 5 Active Ad Accounts",
                   "30-Day Rolling Data History",
-                  "Standard Email Support",
-                  "Lifetime Access & Updates",
+                  "High-Speed CSV Engine: Get immediate AI insights directly from your ad exports",
+                  "Budget Bleed Protection: Automated alerts to stop ad spend waste before it scales",
+                  "Automated Break-even ROAS & Net Margin Calculator",
+                  "Core AI Verdicts (Scale, Optimize, Kill)",
+                  "Standard Email Support & Lifetime Access",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -755,30 +755,30 @@ export default function AppSumoLanding() {
             </div>
           </div>
 
-          {/* TIER 2 */}
+          {/* TIER 2 ($129) - BEST SELLER */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-blue-500/30">
             <div>
               <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
-                Tier 2 License
+                Tier 2 License ($129)
               </span>
               <div className="mt-6">
                 <span className="text-3xl font-extrabold text-white">Pro License</span>
               </div>
-              <p className="text-slate-400 mt-2 text-sm">Full access for growing brands & media buyers.</p>
+              <p className="text-slate-400 mt-2 text-sm">Designed for growing e-commerce brands and media buyers.</p>
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "Full access to ScaleFlow Engine",
-                  "Up to 10 Active Facebook Ad Accounts",
-                  "AI Creative Fatigue & Burnout Predictor",
-                  "Interactive AI Verdict Logic & Deep Explanations",
+                  "Up to 25 Active Ad Accounts",
+                  "1-Year Rolling Data History",
+                  "Everything in Starter, plus:",
+                  "Full access to the ScaleFlow analysis engine",
+                  "AI Creative Fatigue Predictor: Detect ad fatigue directly from your CSV exports",
+                  "White-Label PDF Reports (Custom client-ready reports with agency branding)",
+                  "Interactive AI Verdict Logic & explanations",
                   "Smart Budget Reallocation & ROI Simulator",
                   "Multi-Campaign Comparative Matrix",
                   "True Net Margin & Product COGS Analysis",
-                  "Real-Time AI Budget Bleed Protection & Alerts",
-                  "Unlimited CSV Data Exports",
-                  "Priority Email Support",
-                  "Lifetime Access & Updates",
+                  "Unlimited CSV Data Exports & Priority Email Support",
                 ].map((feature) => (
                   <li key={feature} className="flex items-center gap-3">
                     <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
@@ -801,7 +801,7 @@ export default function AppSumoLanding() {
             </div>
           </div>
 
-          {/* TIER 3 */}
+          {/* TIER 3 ($279) - SCALE / BEST VALUE */}
           <div className="relative overflow-hidden rounded-2xl border-2 border-blue-500 shadow-blue-500/20 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 lg:scale-105">
             <div className="absolute top-0 right-0">
               <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
@@ -811,18 +811,18 @@ export default function AppSumoLanding() {
 
             <div>
               <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
-                Tier 3 License
+                Tier 3 License ($279)
               </span>
               <div className="mt-6">
                 <span className="text-3xl font-extrabold text-white">Scale License</span>
               </div>
-              <p className="text-slate-400 mt-2 text-sm">Maximum account limits & VIP lifetime power.</p>
+              <p className="text-slate-400 mt-2 text-sm">Designed for elite agencies and power users scaling multiple brands with ultimate precision.</p>
               
               <ul className="mt-8 space-y-4">
                 {[
-                  "Everything included in Pro Tier",
-                  "Up to 25 Active Facebook Ad Accounts",
-                  "Executive PDF Report Customization",
+                  "Up to 50 Active Ad Accounts",
+                  "3-Year Rolling Data History",
+                  "Everything in Pro, plus:",
                   "Advanced Multi-Store COGS Management",
                   "VIP Priority Support & Direct Access",
                   "Lifetime Access & All Future Updates",
