@@ -649,7 +649,6 @@ export function Hero() {
                   
                   <ul className="mt-8 space-y-4">
                     {[
-                      "1 User Seat (Solo Workspace)",
                       "Up to 5 Active Ad Accounts / Client Stores",
                       "High-Speed CSV Engine",
                       "Budget Bleed Protection & Alerts",
@@ -691,7 +690,6 @@ export function Hero() {
                   
                   <ul className="mt-8 space-y-4">
                     {[
-                      "1 User Seat (Solo Workspace)",
                       "Everything included in Starter Plan",
                       "Up to 25 Active Facebook Ad Accounts & Client Stores",
                       "AI Creative Fatigue & Burnout Predictor",
@@ -803,7 +801,6 @@ export function Hero() {
                   
                   <ul className="mt-8 space-y-4">
                     {[
-                      "1 User Seat (Solo Workspace)",
                       "Everything included in Starter Plan",
                       "Up to 25 Active Facebook Ad Accounts & Client Stores",
                       "AI Creative Fatigue & Burnout Predictor",
