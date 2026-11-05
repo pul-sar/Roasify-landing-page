@@ -850,7 +850,7 @@ export function Hero() {
                 </div>
 
                 <div>
-                  <h3 className="text-xl font-semibold text-white">Scale / Agency Plan (Annual)</h3>
+                  <h3 className="text-xl font-semibold text-white">Scale / Agency Plan</h3>
                   <div className="mt-4 flex items-baseline gap-1">
                     <span className="font-serif text-5xl font-bold text-white">$119</span>
                     <span className="text-lg text-slate-400">/ mo</span>
