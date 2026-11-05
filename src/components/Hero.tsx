@@ -28,7 +28,7 @@ const fadeUp = {
 
 export function Hero() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [isAnnual, setIsAnnual] = useState(false); // Toggle for Monthly / Annual Pro Plan
+  const [isAnnual, setIsAnnual] = useState(false); // Toggle for Monthly / Annual Plans
 
   const handleStartTrial = () => {
     window.history.pushState({}, "", "/signup");
@@ -594,7 +594,7 @@ export function Hero() {
       {/* TESTIMONIALS SECTION */}
       <Testimonials />
 
-      {/* PRICING SECTION - 3 CARDS WITH SLIDE/TOGGLE FOR PRO (MONTHLY / ANNUAL) & DETAILED SCALE PLAN */}
+      {/* PRICING SECTION - DYNAMICALLY SWITCHES BETWEEN MONTHLY & ANNUAL PLANS */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -632,185 +632,274 @@ export function Hero() {
           </div>
         </div>
 
-        {/* 3 PLANS GRID */}
-        <div className="mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl lg:grid-cols-3 items-stretch">
+        {/* PLANS GRID (CHANGES BASED ON MONTHLY OR ANNUAL TOGGLE) */}
+        <div className={`mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl items-stretch ${isAnnual ? 'lg:grid-cols-2 max-w-5xl' : 'lg:grid-cols-3'}`}>
           
-          {/* 1. STARTER PLAN ($59/mo) */}
-          <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
-            <div>
-              <h3 className="text-xl font-semibold text-white">Starter Media Buyer</h3>
-              <div className="mt-4 flex items-baseline gap-1">
-                <span className="font-serif text-5xl font-bold text-white">$59</span>
-                <span className="text-lg text-slate-400">/ month</span>
+          {!isAnnual ? (
+            <>
+              {/* 1. STARTER PLAN ($59/mo - Monthly) */}
+              <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
+                <div>
+                  <h3 className="text-xl font-semibold text-white">Starter Media Buyer</h3>
+                  <div className="mt-4 flex items-baseline gap-1">
+                    <span className="font-serif text-5xl font-bold text-white">$59</span>
+                    <span className="text-lg text-slate-400">/ month</span>
+                  </div>
+                  <p className="mt-1 text-sm text-slate-500">Billed monthly</p>
+                  
+                  <ul className="mt-8 space-y-4">
+                    {[
+                      "Up to 5 Active Ad Accounts / Client Stores",
+                      "High-Speed CSV Engine",
+                      "Budget Bleed Protection & Alerts",
+                      "Automated Break-even ROAS & Net Margin Calculator",
+                      "Core AI Scale, Optimize & Kill Verdicts",
+                      "30-Day Rolling Data History Range",
+                      "Standard Email Support",
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                          <Check className="h-3 w-3 text-blue-300" />
+                        </div>
+                        <span className="text-sm text-slate-300">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8">
+                  <Button
+                    size="lg"
+                    onClick={handleStartTrial}
+                    className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
+                  >
+                    Get Started Basic
+                  </Button>
+                </div>
               </div>
-              <p className="mt-1 text-sm text-slate-500">Billed monthly</p>
-              
-              <ul className="mt-8 space-y-4">
-                {[
-                  "Up to 5 Active Ad Accounts / Client Stores",
-                  "High-Speed CSV Engine",
-                  "Budget Bleed Protection & Alerts",
-                  "Automated Break-even ROAS & Net Margin Calculator",
-                  "Core AI Scale, Optimize & Kill Verdicts",
-                  "30-Day Rolling Data History Range",
-                  "Standard Email Support",
-                ].map((feature) => (
-                  <li key={feature} className="flex items-center gap-3">
-                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
-                      <Check className="h-3 w-3 text-blue-300" />
-                    </div>
-                    <span className="text-sm text-slate-300">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
-            <div className="mt-8">
-              <Button
-                size="lg"
-                onClick={handleStartTrial}
-                className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
-              >
-                Get Started Basic
-              </Button>
-            </div>
-          </div>
+              {/* 2. PRO PLAN MONTHLY ($99/mo - Monthly) */}
+              <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-blue-500/30">
+                <div>
+                  <h3 className="text-xl font-semibold text-white">ScaleFlow Pro Monthly</h3>
+                  <div className="mt-4 flex items-baseline gap-1">
+                    <span className="font-serif text-5xl font-bold text-white">$99</span>
+                    <span className="text-lg text-slate-400">/ month</span>
+                  </div>
+                  <p className="mt-1 text-sm text-slate-500">Billed monthly</p>
+                  
+                  <ul className="mt-8 space-y-4">
+                    {[
+                      "Everything included in Starter Plan",
+                      "Up to 25 Active Facebook Ad Accounts & Client Stores",
+                      "AI Creative Fatigue & Burnout Predictor",
+                      "Interactive AI Verdict Logic & Deep Explanations",
+                      "Smart Budget Reallocation & ROI Simulator",
+                      "Multi-Campaign Comparative Matrix",
+                      "True Net Margin & Product COGS Analysis",
+                      "Real-Time AI Budget Bleed Protection & Alerts",
+                      "Executive PDF Report Customization & Printing",
+                      "Unlimited CSV Data Exports",
+                      "1-Year Data History Range",
+                      "Priority Email Support",
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                          <Check className="h-3 w-3 text-blue-300" />
+                        </div>
+                        <span className="text-sm text-slate-300">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-          {/* 2. PRO PLAN (DYNAMICALLY SWITCHES BETWEEN MONTHLY $99 & ANNUAL $79 VIA SLIDE) */}
-          <div className={`relative overflow-hidden rounded-2xl border shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 ${isAnnual ? 'border-blue-500/60 shadow-blue-500/20 ring-1 ring-blue-500/50 bg-slate-900 lg:scale-105' : 'border-white/10 bg-slate-900/50 hover:border-blue-500/30'}`}>
-            
-            {isAnnual && (
-              <div className="absolute top-0 right-0">
-                <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
-                  <Sparkles className="h-3.5 w-3.5" /> BEST VALUE
-                </span>
+                <div className="mt-8">
+                  <Button
+                    size="lg"
+                    onClick={handleBuyNow}
+                    className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
+                  >
+                    Choose Monthly
+                  </Button>
+                </div>
               </div>
-            )}
 
-            <div>
-              <h3 className="text-xl font-semibold text-white">
-                {isAnnual ? "ScaleFlow Pro Annual" : "ScaleFlow Pro Monthly"}
-              </h3>
-              <div className="mt-4 flex items-baseline gap-1">
-                <span className="font-serif text-5xl font-bold text-white">
-                  ${isAnnual ? "79" : "99"}
-                </span>
-                <span className="text-lg text-slate-400">/ month</span>
+              {/* 3. SCALE PLAN MONTHLY ($149/mo - Monthly) */}
+              <div className="relative overflow-hidden rounded-2xl border border-purple-500/60 shadow-purple-500/20 ring-1 ring-purple-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
+                <div className="absolute top-0 right-0">
+                  <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
+                    <Sparkles className="h-3.5 w-3.5" /> AGENCY CHOICE
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-semibold text-white">Scale / Agency Plan</h3>
+                  <div className="mt-4 flex items-baseline gap-1">
+                    <span className="font-serif text-5xl font-bold text-white">$149</span>
+                    <span className="text-lg text-slate-400">/ mo</span>
+                  </div>
+                  <p className="mt-1 text-sm text-slate-500">Billed monthly</p>
+                  
+                  <ul className="mt-8 space-y-4">
+                    {[
+                      "Full access to ROASify Enterprise Suite",
+                      "Up to 50 Active Ad Accounts & Client Stores",
+                      "AI Creative Fatigue & Burnout Predictor",
+                      "Interactive AI Verdict Logic & Deep Explanations",
+                      "Smart Budget Reallocation & ROI Simulator",
+                      "Multi-Campaign Comparative Matrix",
+                      "True Net Margin & Multi-Store COGS Management",
+                      "Real-Time AI Budget Bleed Protection & Alerts",
+                      "Executive PDF Report Customization & Printing",
+                      "Unlimited CSV Data Exports",
+                      "Full Team Access & Collaboration",
+                      "3-Year Data Archive Range",
+                      "VIP Priority Support & Direct Assistance",
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-purple-500/15">
+                          <Check className="h-3 w-3 text-purple-300" />
+                        </div>
+                        <span className="text-sm text-slate-300">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8">
+                  <Button
+                    size="lg"
+                    onClick={handleBuyNow}
+                    className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white hover:from-purple-400 hover:to-indigo-500 cursor-pointer shadow-lg shadow-purple-500/30"
+                  >
+                    Get Scale Plan
+                  </Button>
+                  <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                    <Lock className="h-3 w-3" />
+                    Secure checkout powered by Lemon Squeezy
+                  </p>
+                </div>
               </div>
-              <p className="mt-1 text-sm text-slate-500">
-                {isAnnual ? "Billed annually at $948/year" : "Billed monthly"}
-              </p>
-              
-              <ul className="mt-8 space-y-4">
-                {[
-                  "Everything included in Starter Plan",
-                  "Up to 25 Active Facebook Ad Accounts & Client Stores",
-                  "AI Creative Fatigue & Burnout Predictor",
-                  "Interactive AI Verdict Logic & Deep Explanations",
-                  "Smart Budget Reallocation & ROI Simulator",
-                  "Multi-Campaign Comparative Matrix",
-                  "True Net Margin & Product COGS Analysis",
-                  "Real-Time AI Budget Bleed Protection & Alerts",
-                  "Executive PDF Report Customization & Printing",
-                  "Unlimited CSV Data Exports",
-                  ...(isAnnual ? [
-                    "Save $240 compared with monthly billing",
-                    "One annual payment instead of 12 monthly payments"
-                  ] : []),
-                  "1-Year Data History Range",
-                  "Priority Email Support",
-                ].map((feature) => (
-                  <li key={feature} className="flex items-center gap-3">
-                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
-                      <Check className="h-3 w-3 text-blue-300" />
-                    </div>
-                    <span className="text-sm text-slate-300">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </>
+          ) : (
+            <>
+              {/* 1. PRO PLAN ANNUAL ($79/mo - Annual) */}
+              <div className="relative overflow-hidden rounded-2xl border border-blue-500/60 shadow-blue-500/20 ring-1 ring-blue-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
+                <div className="absolute top-0 right-0">
+                  <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
+                    <Sparkles className="h-3.5 w-3.5" /> BEST VALUE
+                  </span>
+                </div>
 
-            <div className="mt-8">
-              <Button
-                size="lg"
-                onClick={handleBuyNow}
-                className={`w-full cursor-pointer ${
-                  isAnnual
-                    ? "bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 shadow-lg shadow-blue-500/40"
-                    : "bg-slate-800 text-white hover:bg-slate-700 border border-slate-700"
-                }`}
-              >
-                {isAnnual ? "Claim Annual Discount" : "Choose Monthly"}
-              </Button>
-              
-              {isAnnual && (
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
-                  <Lock className="h-3 w-3" />
-                  Secure checkout powered by Lemon Squeezy
-                </p>
-              )}
-            </div>
-          </div>
+                <div>
+                  <h3 className="text-xl font-semibold text-white">ScaleFlow Pro Annual</h3>
+                  <div className="mt-4 flex items-baseline gap-1">
+                    <span className="font-serif text-5xl font-bold text-white">$79</span>
+                    <span className="text-lg text-slate-400">/ month</span>
+                  </div>
+                  <p className="mt-1 text-sm text-slate-500">Billed annually at $948/year</p>
+                  
+                  <ul className="mt-8 space-y-4">
+                    {[
+                      "Everything included in Starter Plan",
+                      "Up to 25 Active Facebook Ad Accounts & Client Stores",
+                      "AI Creative Fatigue & Burnout Predictor",
+                      "Interactive AI Verdict Logic & Deep Explanations",
+                      "Smart Budget Reallocation & ROI Simulator",
+                      "Multi-Campaign Comparative Matrix",
+                      "True Net Margin & Product COGS Analysis",
+                      "Real-Time AI Budget Bleed Protection & Alerts",
+                      "Executive PDF Report Customization & Printing",
+                      "Unlimited CSV Data Exports",
+                      "Save $240 compared with monthly billing",
+                      "One annual payment instead of 12 monthly payments",
+                      "1-Year Data History Range",
+                      "Priority Email Support",
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-500/15">
+                          <Check className="h-3 w-3 text-blue-300" />
+                        </div>
+                        <span className="text-sm text-slate-300">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-          {/* 3. SCALE / AGENCY PLAN ($149/mo or $119/mo annual) */}
-          <div className="relative overflow-hidden rounded-2xl border border-purple-500/60 shadow-purple-500/20 ring-1 ring-purple-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
-            
-            <div className="absolute top-0 right-0">
-              <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
-                <Sparkles className="h-3.5 w-3.5" /> AGENCY CHOICE
-              </span>
-            </div>
-
-            <div>
-              <h3 className="text-xl font-semibold text-white">Scale / Agency Plan</h3>
-              <div className="mt-4 flex items-baseline gap-1">
-                <span className="font-serif text-5xl font-bold text-white">$149</span>
-                <span className="text-lg text-slate-400">/ mo</span>
+                <div className="mt-8">
+                  <Button
+                    size="lg"
+                    onClick={handleBuyNow}
+                    className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer shadow-lg shadow-blue-500/40"
+                  >
+                    Claim Annual Discount
+                  </Button>
+                  <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                    <Lock className="h-3 w-3" />
+                    Secure checkout powered by Lemon Squeezy
+                  </p>
+                </div>
               </div>
-              <p className="mt-1 text-sm text-slate-500">Or $119/mo billed annually ($1,428/yr)</p>
-              
-              <ul className="mt-8 space-y-4">
-                {[
-                  "Full access to ROASify Enterprise Suite",
-                  "Up to 50 Active Ad Accounts & Client Stores",
-                  "AI Creative Fatigue & Burnout Predictor",
-                  "Interactive AI Verdict Logic & Deep Explanations",
-                  "Smart Budget Reallocation & ROI Simulator",
-                  "Multi-Campaign Comparative Matrix",
-                  "True Net Margin & Multi-Store COGS Management",
-                  "Real-Time AI Budget Bleed Protection & Alerts",
-                  "Executive PDF Report Customization & Printing",
-                  "Unlimited CSV Data Exports",
-                  "Full Team Access & Collaboration",
-                  "Save $360 compared with monthly billing (Annual option)",
-                  "3-Year Data Archive Range",
-                  "VIP Priority Support & Direct Assistance",
-                ].map((feature) => (
-                  <li key={feature} className="flex items-center gap-3">
-                    <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-purple-500/15">
-                      <Check className="h-3 w-3 text-purple-300" />
-                    </div>
-                    <span className="text-sm text-slate-300">{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
 
-            <div className="mt-8">
-              <Button
-                size="lg"
-                onClick={handleBuyNow}
-                className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white hover:from-purple-400 hover:to-indigo-500 cursor-pointer shadow-lg shadow-purple-500/30"
-              >
-                Get Scale Plan
-              </Button>
-              
-              <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
-                <Lock className="h-3 w-3" />
-                Secure checkout powered by Lemon Squeezy
-              </p>
-            </div>
-          </div>
+              {/* 2. SCALE PLAN ANNUAL ($119/mo - Annual) */}
+              <div className="relative overflow-hidden rounded-2xl border border-purple-500/60 shadow-purple-500/20 ring-1 ring-purple-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
+                <div className="absolute top-0 right-0">
+                  <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
+                    <Sparkles className="h-3.5 w-3.5" /> AGENCY ANNUAL
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-semibold text-white">Scale / Agency Plan (Annual)</h3>
+                  <div className="mt-4 flex items-baseline gap-1">
+                    <span className="font-serif text-5xl font-bold text-white">$119</span>
+                    <span className="text-lg text-slate-400">/ mo</span>
+                  </div>
+                  <p className="mt-1 text-sm text-slate-500">Billed annually at $1,428/year</p>
+                  
+                  <ul className="mt-8 space-y-4">
+                    {[
+                      "Full access to ROASify Enterprise Suite",
+                      "Up to 50 Active Ad Accounts & Client Stores",
+                      "AI Creative Fatigue & Burnout Predictor",
+                      "Interactive AI Verdict Logic & Deep Explanations",
+                      "Smart Budget Reallocation & ROI Simulator",
+                      "Multi-Campaign Comparative Matrix",
+                      "True Net Margin & Multi-Store COGS Management",
+                      "Real-Time AI Budget Bleed Protection & Alerts",
+                      "Executive PDF Report Customization & Printing",
+                      "Unlimited CSV Data Exports",
+                      "Full Team Access & Collaboration",
+                      "Save $360 compared with monthly billing",
+                      "3-Year Data Archive Range",
+                      "VIP Priority Support & Direct Assistance",
+                    ].map((feature) => (
+                      <li key={feature} className="flex items-center gap-3">
+                        <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-purple-500/15">
+                          <Check className="h-3 w-3 text-purple-300" />
+                        </div>
+                        <span className="text-sm text-slate-300">{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8">
+                  <Button
+                    size="lg"
+                    onClick={handleBuyNow}
+                    className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white hover:from-purple-400 hover:to-indigo-500 cursor-pointer shadow-lg shadow-purple-500/30"
+                  >
+                    Get Annual Scale Plan
+                  </Button>
+                  <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                    <Lock className="h-3 w-3" />
+                    Secure checkout powered by Lemon Squeezy
+                  </p>
+                </div>
+              </div>
+            </>
+          )}
 
         </div>
       </section>
