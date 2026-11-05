@@ -823,6 +823,7 @@ export default function AppSumoLanding() {
                   "Up to 50 Active Ad Accounts",
                   "3-Year Rolling Data History",
                   "Everything in Pro, plus:",
+                  "Full Team Access & Collaboration",
                   "Advanced Multi-Store COGS Management",
                   "VIP Priority Support & Direct Access",
                   "Lifetime Access & All Future Updates",
