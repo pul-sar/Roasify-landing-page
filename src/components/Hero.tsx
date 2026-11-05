@@ -649,6 +649,7 @@ export function Hero() {
                   
                   <ul className="mt-8 space-y-4">
                     {[
+                      "1 User Seat",
                       "Up to 5 Active Ad Accounts / Client Stores",
                       "High-Speed CSV Engine",
                       "Budget Bleed Protection & Alerts",
@@ -691,6 +692,7 @@ export function Hero() {
                   <ul className="mt-8 space-y-4">
                     {[
                       "Everything included in Starter Plan",
+                      "1 User Seat",
                       "Up to 25 Active Facebook Ad Accounts & Client Stores",
                       "AI Creative Fatigue & Burnout Predictor",
                       "Interactive AI Verdict Logic & Deep Explanations",
@@ -776,7 +778,7 @@ export function Hero() {
                   </Button>
                   <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                     <Lock className="h-3 w-3" />
-                    Secure checkout powered by Lemon Squeezy
+                    Secure checkout powered by Paddle
                   </p>
                 </div>
               </div>
@@ -802,6 +804,7 @@ export function Hero() {
                   <ul className="mt-8 space-y-4">
                     {[
                       "Everything included in Starter Plan",
+                      "1 User Seat",
                       "Up to 25 Active Facebook Ad Accounts & Client Stores",
                       "AI Creative Fatigue & Burnout Predictor",
                       "Interactive AI Verdict Logic & Deep Explanations",
@@ -836,7 +839,7 @@ export function Hero() {
                   </Button>
                   <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                     <Lock className="h-3 w-3" />
-                    Secure checkout powered by Lemon Squeezy
+                    Secure checkout powered by Paddle
                   </p>
                 </div>
               </div>
@@ -894,7 +897,7 @@ export function Hero() {
                   </Button>
                   <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
                     <Lock className="h-3 w-3" />
-                    Secure checkout powered by Lemon Squeezy
+                    Secure checkout powered by Paddle
                   </p>
                 </div>
               </div>
@@ -1021,7 +1024,7 @@ export function Hero() {
           </div>
           <div className="mt-12 border-t border-white/5 pt-8 text-center">
             <p className="text-sm text-slate-500">
-              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Payments securely processed by Lemon Squeezy.
+              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Payments securely processed by Paddle.
             </p>
           </div>
         </div>
