@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { createClient } from "@supabase/supabase-js";
 import {
   Sparkles,
   ArrowRight,
@@ -19,6 +20,11 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Testimonials } from "@/components/Testimonials";
+
+// Config Supabase
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || "https://YOUR_SUPABASE_URL.supabase.co";
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || "YOUR_SUPABASE_ANON_KEY";
+const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -41,29 +47,61 @@ export default function AppSumoLanding() {
     setErrorMsg("");
 
     try {
-      const response = await fetch("https://platform.scaleflow.site/api/v1/redeem", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          email, 
-          password, 
-          licenseKey: licenseKey.trim().toUpperCase() 
-        }),
+      const cleanKey = licenseKey.trim().toUpperCase();
+
+      // 1. T-t-2kd mn al-code f table appsumo_codes
+      const { data: codeData, error: codeErr } = await supabase
+        .from("appsumo_codes")
+        .select("tier, is_used")
+        .eq("code", cleanKey)
+        .single();
+
+      if (codeErr || !codeData) {
+        throw new Error("Invalid license key. Please check your AppSumo code.");
+      }
+      if (codeData.is_used) {
+        throw new Error("This license key has already been activated.");
+      }
+
+      // 2. Création d'compte f Supabase Auth
+      const { data: authData, error: authErr } = await supabase.auth.signUp({
+        email,
+        password,
       });
 
-      const data = await response.json().catch(() => ({}));
+      if (authErr) throw authErr;
+      const userId = authData.user?.id;
+      if (!userId) throw new Error("Could not create user account.");
 
-      if (response.ok) {
-        setSuccess(true);
-        setTimeout(() => {
-          window.location.href = "https://platform.scaleflow.site/";
-        }, 1500);
-      } else {
-        setErrorMsg(data.message || "Invalid license key or already activated.");
-      }
-    } catch (err) {
+      // 3. Update status d-code l USED
+      const { error: updateCodeErr } = await supabase
+        .from("appsumo_codes")
+        .update({ is_used: true })
+        .eq("code", cleanKey);
+
+      if (updateCodeErr) throw updateCodeErr;
+
+      // 4. Update/Upsert f-profile d-user m3a al-Tier
+      const { error: profileErr } = await supabase
+        .from("profiles")
+        .upsert({
+          id: userId,
+          email: email,
+          appsumo_tier: codeData.tier,
+          updated_at: new Date().toISOString(),
+        });
+
+      if (profileErr) throw profileErr;
+
+      // 5. Success + Redirect l Dashboard d Platform
+      setSuccess(true);
+      setTimeout(() => {
+        window.location.href = "https://platform.scaleflow.site/";
+      }, 1500);
+
+    } catch (err: any) {
       console.error(err);
-      setErrorMsg("Network error. Please try again.");
+      setErrorMsg(err.message || "Activation failed. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -166,7 +204,7 @@ export default function AppSumoLanding() {
           </motion.p>
         </div>
 
-        {/* REAL PRODUCT PREVIEW MOKAMAL B 3 DYAL LES CAMPAGNES */}
+        {/* PRODUCT PREVIEW */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -280,7 +318,7 @@ export default function AppSumoLanding() {
         </motion.div>
       </section>
 
-      {/* PROBLEM SECTION / Stop Scaling Losses */}
+      {/* FEATURES */}
       <section id="features" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -573,7 +611,7 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
-      {/* AI-Driven Financial Verdicts For Every Campaign */}
+      {/* VERDICTS SECTION */}
       <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -656,10 +694,10 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
-      {/* TESTIMONIALS SECTION */}
+      {/* TESTIMONIALS */}
       <Testimonials />
 
-      {/* APPSUMO 3 TIERS PRICING SECTION */}
+      {/* PRICING TIERS */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-blue-500 text-xs font-bold uppercase tracking-widest bg-blue-500/10 px-3.5 py-1.5 rounded-md border border-blue-500/20">
@@ -673,10 +711,9 @@ export default function AppSumoLanding() {
           </p>
         </div>
 
-        {/* 3 TIERS GRID */}
         <div className="mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl lg:grid-cols-3 items-stretch">
           
-          {/* 1. TIER 1 */}
+          {/* TIER 1 */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
             <div>
               <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
@@ -718,7 +755,7 @@ export default function AppSumoLanding() {
             </div>
           </div>
 
-          {/* 2. TIER 2 */}
+          {/* TIER 2 */}
           <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-blue-500/30">
             <div>
               <span className="bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold uppercase px-3 py-1 rounded-full">
@@ -764,7 +801,7 @@ export default function AppSumoLanding() {
             </div>
           </div>
 
-          {/* 3. TIER 3 */}
+          {/* TIER 3 */}
           <div className="relative overflow-hidden rounded-2xl border-2 border-blue-500 shadow-blue-500/20 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 lg:scale-105">
             <div className="absolute top-0 right-0">
               <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
@@ -824,7 +861,7 @@ export default function AppSumoLanding() {
         </div>
         <div className="mt-12 space-y-4">
           {[
-            { q: "How do I activate my AppSumo code?", a: "Click any 'Redeem' button above, sign in or create your account, and enter your AppSumo license key on the platform redemption page." },
+            { q: "How do I activate my AppSumo code?", a: "Click any 'Redeem' button above, enter your email, password, and your AppSumo license key on the activation modal." },
             { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
             { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
             { q: "What is the AppSumo refund policy?", a: "You are fully covered by AppSumo's 60-day money-back guarantee. If you're not completely satisfied, you can request a refund directly through AppSumo within 60 days." },
