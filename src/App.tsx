@@ -4,10 +4,6 @@ import { Hero } from "@/components/Hero";
 import { SignIn } from "@/components/SignIn";
 import { SignUp } from "@/components/SignUp";
 import { ResetPassword } from "@/components/ResetPassword";
-import { Privacy } from "@/components/Privacy";
-import { Terms } from "@/components/Terms";
-import { Refund } from "@/components/Refund";
-import { Contact } from "@/components/Contact";
 import AppSumoLanding from "@/components/AppSumoLanding";
 
 // AppSumo specific legal & support pages
@@ -15,9 +11,6 @@ import AppSumoTerms from "@/components/AppSumoTerms";
 import AppSumoPrivacy from "@/components/AppSumoPrivacy";
 import AppSumoRefund from "@/components/AppSumoRefund";
 import AppSumoContact from "@/components/AppSumoContact";
-
-// Note: Replace the path below with your actual activation/redeem page file if located elsewhere
-// import RedeemPage from "@/components/RedeemPage"; 
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
@@ -50,21 +43,7 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages (Original Platform)
-  if (currentRoute === "/privacy") {
-    return <Privacy />;
-  }
-  if (currentRoute === "/terms") {
-    return <Terms />;
-  }
-  if (currentRoute === "/refund") {
-    return <Refund />;
-  }
-  if (currentRoute === "/contact" || currentRoute === "/support") {
-    return <Contact />;
-  }
-
-  // 4.5. AppSumo Legal & Support Pages
+  // 4. AppSumo Legal & Support Pages
   if (currentRoute === "/appsumo/terms") {
     return <AppSumoTerms />;
   }
@@ -79,18 +58,11 @@ export default function App() {
   }
 
   // 5. AppSumo Landing Page
-  if (currentRoute === "/appsumo") {
+  if (currentRoute === "/appsumo" || currentRoute === "/") {
     return <AppSumoLanding />;
   }
 
-  // 6. Redeem Page 
-  /* 
-  if (currentRoute === "/redeem") {
-    return <RedeemPage />;
-  } 
-  */
-
-  // 7. Default Landing Page (Original Platform Home)
+  // 6. Default Fallback / Original Platform Home (If needed)
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
