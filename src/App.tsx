@@ -4,13 +4,13 @@ import { Hero } from "@/components/Hero";
 import { SignIn } from "@/components/SignIn";
 import { SignUp } from "@/components/SignUp";
 import { ResetPassword } from "@/components/ResetPassword";
+import { Privacy } from "@/components/Privacy";
+import { Terms } from "@/components/Terms";
+import { Refund } from "@/components/Refund";
+import { Contact } from "@/components/Contact";
 import AppSumoLanding from "@/components/AppSumoLanding";
-
-// AppSumo specific legal & support pages
-import AppSumoTerms from "@/components/AppSumoTerms";
-import AppSumoPrivacy from "@/components/AppSumoPrivacy";
-import AppSumoRefund from "@/components/AppSumoRefund";
-import AppSumoContact from "@/components/AppSumoContact";
+// ملاحظة: استبدل المسار أدناه بملف صفحة التفعيل الخاص بك إن كان موجوداً في مجلد آخر
+// import RedeemPage from "@/components/RedeemPage"; 
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
@@ -43,26 +43,33 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. AppSumo Legal & Support Pages
-  if (currentRoute === "/appsumo/terms") {
-    return <AppSumoTerms />;
+  // 4. Legal Pages (الصفحات القانونية)
+  if (currentRoute === "/privacy") {
+    return <Privacy />;
   }
-  if (currentRoute === "/appsumo/privacy") {
-    return <AppSumoPrivacy />;
+  if (currentRoute === "/terms") {
+    return <Terms />;
   }
-  if (currentRoute === "/appsumo/refund") {
-    return <AppSumoRefund />;
+  if (currentRoute === "/refund") {
+    return <Refund />;
   }
-  if (currentRoute === "/appsumo/contact" || currentRoute === "/appsumo/support") {
-    return <AppSumoContact />;
+  if (currentRoute === "/contact" || currentRoute === "/support") {
+    return <Contact />;
   }
 
-  // 5. AppSumo Landing Page
-  if (currentRoute === "/appsumo" || currentRoute === "/") {
+  // 5. AppSumo Landing Page (الصفحة الجديدة الخاصة بـ AppSumo)
+  if (currentRoute === "/appsumo") {
     return <AppSumoLanding />;
   }
 
-  // 6. Default Fallback / Original Platform Home (If needed)
+  // 6. Redeem Page (صفحة تفعيل الكود اللي صاوبناها)
+  /* 
+  if (currentRoute === "/redeem") {
+    return <RedeemPage />;
+  } 
+  */
+
+  // 7. Default Landing Page (الصفحة الرئيسية الأصلية للموقع)
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
