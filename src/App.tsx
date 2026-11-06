@@ -9,7 +9,14 @@ import { Terms } from "@/components/Terms";
 import { Refund } from "@/components/Refund";
 import { Contact } from "@/components/Contact";
 import AppSumoLanding from "@/components/AppSumoLanding";
-// ملاحظة: استبدل المسار أدناه بملف صفحة التفعيل الخاص بك إن كان موجوداً في مجلد آخر
+
+// AppSumo specific legal & support pages
+import AppSumoTerms from "@/components/AppSumoTerms";
+import AppSumoPrivacy from "@/components/AppSumoPrivacy";
+import AppSumoRefund from "@/components/AppSumoRefund";
+import AppSumoContact from "@/components/AppSumoContact";
+
+// Note: Replace the path below with your actual activation/redeem page file if located elsewhere
 // import RedeemPage from "@/components/RedeemPage"; 
 
 export default function App() {
@@ -43,7 +50,7 @@ export default function App() {
     return <ResetPassword />;
   }
 
-  // 4. Legal Pages (الصفحات القانونية)
+  // 4. Legal Pages (Original Platform)
   if (currentRoute === "/privacy") {
     return <Privacy />;
   }
@@ -57,19 +64,33 @@ export default function App() {
     return <Contact />;
   }
 
-  // 5. AppSumo Landing Page (الصفحة الجديدة الخاصة بـ AppSumo)
+  // 4.5. AppSumo Legal & Support Pages
+  if (currentRoute === "/appsumo/terms") {
+    return <AppSumoTerms />;
+  }
+  if (currentRoute === "/appsumo/privacy") {
+    return <AppSumoPrivacy />;
+  }
+  if (currentRoute === "/appsumo/refund") {
+    return <AppSumoRefund />;
+  }
+  if (currentRoute === "/appsumo/contact" || currentRoute === "/appsumo/support") {
+    return <AppSumoContact />;
+  }
+
+  // 5. AppSumo Landing Page
   if (currentRoute === "/appsumo") {
     return <AppSumoLanding />;
   }
 
-  // 6. Redeem Page (صفحة تفعيل الكود اللي صاوبناها)
+  // 6. Redeem Page 
   /* 
   if (currentRoute === "/redeem") {
     return <RedeemPage />;
   } 
   */
 
-  // 7. Default Landing Page (الصفحة الرئيسية الأصلية للموقع)
+  // 7. Default Landing Page (Original Platform Home)
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
