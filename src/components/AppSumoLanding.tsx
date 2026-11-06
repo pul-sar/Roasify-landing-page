@@ -34,12 +34,26 @@ const fadeUp = {
 export default function AppSumoLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false); // Modal dyal Login
+  const [isForgotModalOpen, setIsForgotModalOpen] = useState(false); // Modal dyal Forgot Password
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [licenseKey, setLicenseKey] = useState("");
+  
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+
+  const [loginEmail, setLoginEmail] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loginLoading, setLoginLoading] = useState(false);
+  const [loginErrorMsg, setLoginErrorMsg] = useState("");
+
+  const [forgotEmail, setForgotEmail] = useState("");
+  const [forgotLoading, setForgotLoading] = useState(false);
+  const [forgotMsg, setForgotMsg] = useState("");
+  const [forgotErrorMsg, setForgotErrorMsg] = useState("");
 
   const handleRedeemSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,6 +121,70 @@ export default function AppSumoLanding() {
     }
   };
 
+  // Function dyal Login 3adia
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginLoading(true);
+    setLoginErrorMsg("");
+
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: loginEmail,
+        password: loginPassword,
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        window.location.href = "https://platform.scaleflow.site/";
+      }
+    } catch (err: any) {
+      console.error(err);
+      setLoginErrorMsg(err.message || "Login failed. Please check your credentials.");
+    } finally {
+      setLoginLoading(false);
+    }
+  };
+
+  // Function dyal Google Sign-In (OAuth)
+  const handleGoogleLogin = async () => {
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: "https://platform.scaleflow.site/",
+        },
+      });
+      if (error) throw error;
+    } catch (err: any) {
+      console.error(err);
+      setLoginErrorMsg(err.message || "Google sign-in failed.");
+    }
+  };
+
+  // Function dyal Forgot Password / Reset
+  const handleForgotSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setForgotLoading(true);
+    setForgotMsg("");
+    setForgotErrorMsg("");
+
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail, {
+        redirectTo: "https://scaleflow.site/appsumo",
+      });
+
+      if (error) throw error;
+
+      setForgotMsg("Password reset link sent! Check your email inbox.");
+    } catch (err: any) {
+      console.error(err);
+      setForgotErrorMsg(err.message || "Failed to send reset link. Try again.");
+    } finally {
+      setForgotLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#030712] text-white selection:bg-blue-500 selection:text-white relative overflow-hidden">
       
@@ -134,7 +212,13 @@ export default function AppSumoLanding() {
             </span>
             <span className="bg-blue-500/10 text-blue-400 text-xs px-2.5 py-1 rounded-full font-bold border border-blue-500/20 tracking-wide uppercase">AppSumo VIP</span>
           </div>
-          <div>
+          <div className="flex items-center gap-3">
+            <button 
+              onClick={() => setIsLoginModalOpen(true)} 
+              className="text-slate-300 hover:text-white text-xs font-semibold px-3 py-2 cursor-pointer transition-colors"
+            >
+              Sign In
+            </button>
             <button 
               onClick={() => setIsModalOpen(true)} 
               className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-sm font-extrabold transition-all shadow-lg shadow-blue-600/30 cursor-pointer"
@@ -1013,6 +1097,154 @@ export default function AppSumoLanding() {
           </div>
         </div>
       )}
+
+      {/* LOGIN MODAL POPUP (SIGN IN) */}
+      {isLoginModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="bg-[#0B0F19] border border-gray-800 rounded-3xl p-8 max-w-md w-full relative shadow-2xl">
+            <button 
+              onClick={() => setIsLoginModalOpen(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white text-xl font-bold cursor-pointer"
+            >
+              &times;
+            </button>
+
+            <h3 className="text-2xl font-black text-white mb-2">Sign In to ScaleFlow</h3>
+            <p className="text-gray-400 text-sm mb-6">Enter your account credentials to access your dashboard.</p>
+
+            {/* Google Sign-In Button */}
+            <button 
+              type="button" 
+              onClick={handleGoogleLogin}
+              className="w-full py-3 px-4 bg-white hover:bg-gray-100 text-gray-900 font-bold rounded-xl transition-all flex items-center justify-center gap-3 cursor-pointer mb-5 shadow-sm text-sm"
+            >
+              <svg className="w-5 h-5" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.13 0-5.78-2.11-6.73-4.96H1.19v3.15C3.18 21.38 7.27 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.24c-.25-.72-.39-1.5-.39-2.24s.14-1.52.39-2.24V6.6H1.19C.43 8.13 0 9.87 0 11.7c0 1.83.43 3.57 1.19 5.1l4.08-2.56z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.27 0 3.18 2.62 1.19 6.6l4.08 3.15c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              Continue with Google
+            </button>
+
+            <div className="relative flex py-2 items-center mb-4">
+              <div className="flex-grow border-t border-gray-800"></div>
+              <span className="flex-shrink mx-4 text-gray-500 text-xs uppercase tracking-wider">Or email</span>
+              <div className="flex-grow border-t border-gray-800"></div>
+            </div>
+
+            <form onSubmit={handleLoginSubmit} className="space-y-4">
+              {loginErrorMsg && (
+                <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-xl text-xs font-semibold">
+                  {loginErrorMsg}
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Email Address</label>
+                <input 
+                  type="email" 
+                  required
+                  value={loginEmail}
+                  onChange={(e) => setLoginEmail(e.target.value)}
+                  placeholder="media.buyer@store.com"
+                  className="w-full bg-[#030712] border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">Password</label>
+                  <button 
+                    type="button" 
+                    onClick={() => { setIsLoginModalOpen(false); setIsForgotModalOpen(true); }}
+                    className="text-xs text-blue-400 hover:underline cursor-pointer"
+                  >
+                    Forgot Password?
+                  </button>
+                </div>
+                <input 
+                  type="password" 
+                  required
+                  value={loginPassword}
+                  onChange={(e) => setLoginPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full bg-[#030712] border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loginLoading}
+                className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-xl transition-all shadow-lg shadow-blue-600/30 cursor-pointer mt-4 disabled:opacity-50"
+              >
+                {loginLoading ? "Signing In..." : "Sign In to Dashboard"}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* FORGOT PASSWORD MODAL */}
+      {isForgotModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="bg-[#0B0F19] border border-gray-800 rounded-3xl p-8 max-w-md w-full relative shadow-2xl">
+            <button 
+              onClick={() => setIsForgotModalOpen(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white text-xl font-bold cursor-pointer"
+            >
+              &times;
+            </button>
+
+            <h3 className="text-2xl font-black text-white mb-2">Reset Password</h3>
+            <p className="text-gray-400 text-sm mb-6">Enter your email address and we will send you a link to reset your password.</p>
+
+            <form onSubmit={handleForgotSubmit} className="space-y-4">
+              {forgotMsg && (
+                <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-3 rounded-xl text-xs font-semibold">
+                  {forgotMsg}
+                </div>
+              )}
+              {forgotErrorMsg && (
+                <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-xl text-xs font-semibold">
+                  {forgotErrorMsg}
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Email Address</label>
+                <input 
+                  type="email" 
+                  required
+                  value={forgotEmail}
+                  onChange={(e) => setForgotEmail(e.target.value)}
+                  placeholder="media.buyer@store.com"
+                  className="w-full bg-[#030712] border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={forgotLoading}
+                className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-xl transition-all shadow-lg shadow-blue-600/30 cursor-pointer mt-4 disabled:opacity-50"
+              >
+                {forgotLoading ? "Sending Link..." : "Send Password Reset Link"}
+              </button>
+
+              <div className="text-center mt-3">
+                <button 
+                  type="button" 
+                  onClick={() => { setIsForgotModalOpen(false); setIsLoginModalOpen(true); }}
+                  className="text-xs text-gray-400 hover:text-white cursor-pointer"
+                >
+                  &larr; Back to Sign In
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
