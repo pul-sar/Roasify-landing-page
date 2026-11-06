@@ -1007,12 +1007,11 @@ export default function AppSumoLanding() {
               </ul>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-white">AppSumo Legal & Support</h4>
+              <h4 className="text-sm font-semibold text-white">AppSumo Legal</h4>
               <ul className="mt-4 space-y-3">
                 <li><a href="/appsumo/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
                 <li><a href="/appsumo/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
                 <li><a href="/appsumo/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy (60 Days)</a></li>
-                <li><a href="/appsumo/contact" className="text-sm text-slate-400 hover:text-blue-300">Contact & Support</a></li>
               </ul>
             </div>
           </div>
