@@ -1,7 +1,7 @@
 export function Contact() {
   return (
     <div className="min-h-screen bg-slate-950 text-white p-6 lg:p-16 max-w-4xl mx-auto font-sans leading-relaxed selection:bg-blue-500/30">
-      <h1 className="text-3xl font-bold mb-2">Contact & Support</h1>
+      <h1 className="text-3xl font-bold mb-2 text-white">Contact & Support</h1>
       <p className="text-sm text-slate-400 mb-8">Last Updated: October 28, 2026</p>
 
       {/* We're Here to Help */}
