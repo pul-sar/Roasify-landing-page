@@ -17,6 +17,7 @@ import {
   Activity,
   Image as ImageIcon,
   AlertCircle,
+  Mail,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Testimonials } from "@/components/Testimonials";
@@ -54,6 +55,14 @@ export default function AppSumoLanding() {
   const [forgotLoading, setForgotLoading] = useState(false);
   const [forgotMsg, setForgotMsg] = useState("");
   const [forgotErrorMsg, setForgotErrorMsg] = useState("");
+
+  // دالة التنقل الفوري المحدثة لتفادي أخطاء Vercel والصفحة البيضاء
+  const handleNavigation = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    window.history.pushState({}, "", path);
+    window.dispatchEvent(new Event("popstate"));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const handleRedeemSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -952,6 +961,7 @@ export default function AppSumoLanding() {
             { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
             { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
             { q: "What is the AppSumo refund policy?", a: "You are fully covered by AppSumo's 60-day money-back guarantee. If you're not completely satisfied, you can request a refund directly through AppSumo within 60 days." },
+            { q: "How can I contact support?", a: "For any assistance or questions regarding your AppSumo lifetime deal, reach out directly to our support team at support@scaleflow.site." },
           ].map((item, i) => (
             <div
               key={i}
@@ -981,7 +991,7 @@ export default function AppSumoLanding() {
         </div>
       </section>
 
-      {/* FOOTER */}
+      {/* FOOTER - Updated with handleNavigation and Support Email */}
       <footer className="border-t border-white/5 bg-slate-950/50">
         <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
@@ -997,6 +1007,10 @@ export default function AppSumoLanding() {
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
                 AI-powered Facebook Ads profitability analysis for performance marketers and agencies.
               </p>
+              <div className="mt-4 flex items-center gap-2 text-xs text-slate-300">
+                <Mail className="h-4 w-4 text-blue-400" />
+                <span>Support Email: <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></span>
+              </div>
             </div>
             <div>
               <h4 className="text-sm font-semibold text-white">Product</h4>
@@ -1009,15 +1023,39 @@ export default function AppSumoLanding() {
             <div>
               <h4 className="text-sm font-semibold text-white">AppSumo Legal</h4>
               <ul className="mt-4 space-y-3">
-                <li><a href="/appsumo/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
-                <li><a href="/appsumo/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
-                <li><a href="/appsumo/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy (60 Days)</a></li>
+                <li>
+                  <a 
+                    href="/appsumo/terms" 
+                    onClick={(e) => handleNavigation(e, "/appsumo/terms")} 
+                    className="text-sm text-slate-400 hover:text-blue-300"
+                  >
+                    Terms of Service
+                  </a>
+                </li>
+                <li>
+                  <a 
+                    href="/appsumo/privacy" 
+                    onClick={(e) => handleNavigation(e, "/appsumo/privacy")} 
+                    className="text-sm text-slate-400 hover:text-blue-300"
+                  >
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a 
+                    href="/appsumo/refund" 
+                    onClick={(e) => handleNavigation(e, "/appsumo/refund")} 
+                    className="text-sm text-slate-400 hover:text-blue-300"
+                  >
+                    Refund Policy (60 Days)
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
           <div className="mt-12 border-t border-white/5 pt-8 text-center">
             <p className="text-sm text-slate-500">
-              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Official AppSumo Lifetime Partner Offer.
+              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Official AppSumo Lifetime Partner Offer. EPRENEUR LTD (UK Reg: 15935515).
             </p>
           </div>
         </div>
