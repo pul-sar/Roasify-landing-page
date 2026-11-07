@@ -1018,7 +1018,7 @@ export function Hero() {
                 <li><a href="/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
                 <li><a href="/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
                 <li><a href="/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy</a></li>
-                <li><a href="/contact" className="text-sm text-blue-400 hover:text-blue-300 font-medium">Contact & Support</a></li>
+                <li><a href="/contact" className="text-sm text-slate-400 hover:text-blue-300">Contact</a></li>
               </ul>
             </div>
           </div>
