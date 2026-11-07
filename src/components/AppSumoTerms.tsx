@@ -21,10 +21,10 @@ export default function AppSumoTerms() {
       </div>
 
       <p className="text-slate-300 text-sm mb-3">
-        These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the ScaleFlow platform, web application, and lifetime deal features obtained via AppSumo (collectively, the &ldquo;Service&rdquo;).
+        These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the ScaleFlow website, web application, and related lifetime features obtained via AppSumo (collectively, the &ldquo;Service&rdquo;).
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        ScaleFlow is an AI-powered software tool designed to help users analyze Meta advertising campaign data, evaluate true net profit margins, identify budget bleed, and generate financial verdicts.
+        ScaleFlow is an AI-powered software tool designed to help users analyze Meta advertising campaign data, evaluate performance, identify issues, and generate financial verdicts.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         By redeeming your AppSumo license key, creating an account, or using the Service, you agree to these Terms. If you do not agree, you must not access or use the Service.
@@ -36,7 +36,7 @@ export default function AppSumoTerms() {
         You must be at least 18 years old and legally capable of entering into a binding agreement to use ScaleFlow.
       </p>
       <p className="text-slate-300 text-sm mb-2">
-        To activate your AppSumo lifetime license, you must create an account by providing your email address, setting a secure password, and submitting a valid AppSumo license key.
+        To activate your lifetime license, you must create an account using your email address, password, and a valid AppSumo license key.
       </p>
       <p className="text-slate-300 text-sm mb-2">You agree to:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
@@ -53,17 +53,17 @@ export default function AppSumoTerms() {
       {/* 3. Individual Account and Account Sharing */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">3. Individual Account and Account Sharing</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ScaleFlow AppSumo lifetime licenses are intended for individual users or designated team tiers as specified by your purchased AppSumo tier plan.
+        ScaleFlow AppSumo licenses are intended for individual users or designated tiers as specified by your purchase. Each license permits access to the Service through a single user profile.
       </p>
-      <p className="text-slate-300 text-sm mb-2">Unless expressly authorized under your specific tier, you must not:</p>
+      <p className="text-slate-300 text-sm mb-2">Unless we expressly authorize otherwise in writing, you must not:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
-        <li>Share your login credentials with unauthorized individuals.</li>
-        <li>Allow outside parties to bypass active seat limits.</li>
-        <li>Resell, sublicense, or transfer your lifetime account or license key to another person once redeemed.</li>
+        <li>Share your login credentials with other people.</li>
+        <li>Allow unauthorized third parties to use your account.</li>
+        <li>Resell, sublicense, or transfer your account or license key to another person.</li>
         <li>Circumvent account access restrictions or tier limits.</li>
       </ul>
       <p className="text-slate-300 text-sm mb-6">
-        We reserve the right to restrict or suspend accounts involved in severe abuse, malicious sharing, or fraudulent key redemptions.
+        We may restrict or suspend accounts involved in unauthorized sharing or key abuse, subject to applicable law.
       </p>
 
       {/* 4. Description of the Service */}
@@ -71,161 +71,158 @@ export default function AppSumoTerms() {
       <p className="text-slate-300 text-sm mb-3">
         ScaleFlow provides tools for analyzing user-provided Meta advertising campaign data via high-speed CSV exports.
       </p>
-      <p className="text-slate-300 text-sm mb-2">Depending on your AppSumo tier features, the Service may calculate or display metrics such as:</p>
+      <p className="text-slate-300 text-sm mb-2">Depending on your active AppSumo tier, the Service may calculate or display metrics such as:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
         <li>True net profit and net margin.</li>
         <li>Break-even ROAS and MAAC targets.</li>
-        <li>AI Budget Bleed Protection warnings.</li>
-        <li>AI Creative Fatigue Analysis scores.</li>
-        <li>Automated campaign verdicts (Scale, Optimize, Kill).</li>
+        <li>AI Budget Bleed Protection and Creative Fatigue Analysis.</li>
+        <li>Campaign performance classifications and automated verdicts (Scale, Optimize, Kill).</li>
       </ul>
       <p className="text-slate-300 text-sm mb-6">
-        The Service acts as an analytical decision-support tool and does not manage live ad accounts or execute changes inside advertising networks automatically.
+        The Service is intended to support advertising analysis and decision-making. It does not independently manage live ad campaigns or make modifications on external advertising platforms.
       </p>
 
       {/* 5. User-Provided Campaign Data */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">5. User-Provided Campaign Data</h2>
       <p className="text-slate-300 text-sm mb-3">
-        You are solely responsible for the data you upload to ScaleFlow and for ensuring you have full rights to analyze such data.
+        You are responsible for the data you provide to ScaleFlow and for ensuring that you have the necessary rights and permissions.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        Campaign data is processed locally within your browser environment using application logic and is not permanently uploaded or stored on external servers for analytical tracking.
+        ScaleFlow processes supported campaign data locally within your browser using the application&apos;s built-in analysis logic.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        You acknowledge that result accuracy depends heavily on the accuracy and completeness of your supplied CSV export inputs.
+        Your submitted campaign data is processed locally in your browser and is not uploaded to ScaleFlow servers or transmitted to external services for analysis.
       </p>
 
       {/* 6. Analytical Results and No Guarantee of Performance */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">6. Analytical Results and No Guarantee of Performance</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ScaleFlow provides mathematical insights and AI recommendations based on user inputs. We do not guarantee specific business profits, revenue spikes, or ad performance outcomes.
+        ScaleFlow analyzes user-provided data to provide insights and recommendations. It is a decision-support tool and does not guarantee specific results, profits, or improvements in campaign performance.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        You retain sole responsibility for your financial, media buying, and advertising scaling decisions.
+        You remain responsible for evaluating the analysis and making your own advertising and business decisions.
       </p>
 
-      {/* 7. No Affiliation with Meta */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">7. No Affiliation with Meta</h2>
+      {/* 7. No Affiliation with Meta or AppSumo */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">7. Independent Service</h2>
       <p className="text-slate-300 text-sm mb-6">
-        ScaleFlow is an independent software tool and is not affiliated with, endorsed by, or sponsored by Meta Platforms, Inc., Facebook, Instagram, or AppSumo Inc. (beyond official partnership collaboration programs).
+        ScaleFlow is an independent software service, not officially affiliated with Meta Platforms, Inc. AppSumo acts as our official lifetime distribution and partnership platform.
       </p>
 
-      {/* 8. AppSumo Lifetime Access & License Redemption */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. AppSumo Lifetime Access & License Redemption</h2>
+      {/* 8. AppSumo Lifetime License & Access */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. AppSumo Lifetime License & Access</h2>
       <p className="text-slate-300 text-sm mb-3">
-        Purchasing an AppSumo lifetime deal grants you perpetual access to ScaleFlow according to the terms and feature limits of the specific tier you purchased.
+        Purchasing through AppSumo grants you perpetual lifetime access to ScaleFlow according to the features of your purchased tier plan.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Lifetime access applies to the lifetime of the product roadmap. Each unique license key can only be redeemed once and tied to a single user profile.
+        Each license key can be redeemed once per account. Lifetime access refers to the operational lifetime of the ScaleFlow product roadmap.
       </p>
 
-      {/* 9. Pricing and Plan Tiers */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">9. AppSumo Plan Tiers</h2>
-      <p className="text-slate-300 text-sm mb-2">Features and limits are defined by your active AppSumo tier:</p>
-      <ul className="list-disc pl-5 text-slate-300 text-sm mb-6 space-y-1">
-        <li><strong>Tier 1:</strong> Starter License with core audit features and standard account limits.</li>
-        <li><strong>Tier 2:</strong> Pro License with extended history, creative fatigue predictor, and advanced features.</li>
-        <li><strong>Tier 3:</strong> Scale License with multi-account scaling, team collaboration capabilities, and VIP privileges.</li>
-      </ul>
+      {/* 9. Pricing and Tier Plans */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">9. Tier Plans and Features</h2>
+      <p className="text-slate-300 text-sm mb-2">ScaleFlow offers lifetime tiers via AppSumo (Tier 1, Tier 2, and Tier 3), granting specific account limits, data history lengths, and feature sets as described on the deal page.</p>
+      <p className="text-slate-300 text-sm mb-6">
+        No recurring subscription fees apply to lifetime license holders.
+      </p>
 
-      {/* 10. Billing and Payments (AppSumo Handled) */}
+      {/* 10. Billing and Transactions */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">10. Billing and Transactions</h2>
       <p className="text-slate-300 text-sm mb-6">
-        All initial purchases, billing inquiries, and tier upgrades related to the lifetime deal are processed securely through AppSumo in accordance with their checkout guidelines.
+        All initial checkout and payment transactions are processed securely through AppSumo as the merchant of record.
       </p>
 
-      {/* 11. Cancellation and Account Closure */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">11. Cancellation and Account Closure</h2>
+      {/* 11. Account Termination */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">11. Account Termination</h2>
       <p className="text-slate-300 text-sm mb-6">
-        You may discontinue your use or close your account at any time by contacting our support team.
+        You may discontinue your use of ScaleFlow or request account deletion at any time by contacting our support team.
       </p>
 
-      {/* 12. Refunds (AppSumo 60-Day Policy) */}
+      {/* 12. Refunds */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">12. Refunds</h2>
       <p className="text-slate-300 text-sm mb-6">
-        All AppSumo purchases are fully backed by AppSumo&apos;s standard 60-day money-back guarantee. Refund requests must be initiated directly through AppSumo within the active 60-day refund window.
+        All lifetime purchases are covered by AppSumo&apos;s standard 60-day money-back guarantee. Refund requests must be requested directly through AppSumo within 60 days of purchase.
       </p>
 
       {/* 13. Acceptable Use */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">13. Acceptable Use</h2>
-      <p className="text-slate-300 text-sm mb-3">
-        You agree to use ScaleFlow strictly for lawful professional and business purposes. Reverse engineering, scraping, code extraction, or infrastructure abuse is strictly prohibited.
+      <p className="text-slate-300 text-sm mb-6">
+        You agree to use ScaleFlow only for lawful purposes. Reverse engineering, code extraction, unauthorized account sharing, or infrastructure abuse is strictly prohibited.
       </p>
 
       {/* 14. Intellectual Property */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">14. Intellectual Property</h2>
       <p className="text-slate-300 text-sm mb-6">
-        All proprietary software, design architecture, branding, and documentation belong exclusively to EPRENEUR LTD.
+        ScaleFlow and its underlying software, design, and branding are owned by EPRENEUR LTD and protected by applicable intellectual property laws.
       </p>
 
       {/* 15. Third-Party Services */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">15. Third-Party Services</h2>
       <p className="text-slate-300 text-sm mb-6">
-        The platform relies on secure cloud infrastructure and authentication providers (such as Supabase and Google OAuth) to deliver seamless account management.
+        We rely on trusted third-party providers (such as Supabase, Google OAuth, and Vercel) for authentication, hosting, and secure infrastructure.
       </p>
 
-      {/* 16. Availability and Changes */}
+      {/* 16. Availability */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">16. Availability and Changes</h2>
       <p className="text-slate-300 text-sm mb-6">
-        We strive for continuous uptime but do not guarantee uninterrupted access due to routine maintenance or updates.
+        We aim to keep the Service available continuously, though occasional maintenance or updates may result in brief service interruptions.
       </p>
 
       {/* 17. Disclaimer of Warranties */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">17. Disclaimer of Warranties</h2>
       <p className="text-slate-300 text-sm mb-6">
-        The Service is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind, express or implied.
+        To the maximum extent permitted by law, ScaleFlow is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind.
       </p>
 
       {/* 18. Limitation of Liability */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">18. Limitation of Liability</h2>
       <p className="text-slate-300 text-sm mb-6">
-        To the maximum extent permitted by law, EPRENEUR LTD shall not be held liable for any indirect, incidental, or consequential business losses arising from your use of the platform.
+        EPRENEUR LTD will not be liable for indirect, incidental, or consequential damages, or loss of profits arising from your use of the Service.
       </p>
 
-      {/* 19. Suspension and Termination */}
+      {/* 19. Suspension */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">19. Suspension and Termination</h2>
       <p className="text-slate-300 text-sm mb-6">
-        We reserve the right to suspend accounts that violate our terms, security policies, or engage in fraudulent activities.
+        We may suspend access if an account violates these Terms or engages in malicious or fraudulent activities.
       </p>
 
       {/* 20. Privacy */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">20. Privacy</h2>
       <p className="text-slate-300 text-sm mb-6">
-        Your privacy is paramount. Please review our Privacy Policy for full details on how account information is handled.
+        Your use of ScaleFlow is also governed by our Privacy Policy. Please review it for details on data handling.
       </p>
 
-      {/* 21. Changes to These Terms */}
+      {/* 21. Changes to Terms */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">21. Changes to These Terms</h2>
       <p className="text-slate-300 text-sm mb-6">
-        We may update these terms periodically. Continued use of the platform constitutes acceptance of any modified conditions.
+        We may update these Terms from time to time. Continued use of the Service constitutes acceptance of the revised conditions.
       </p>
 
       {/* 22. Governing Law */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">22. Governing Law and Disputes</h2>
       <p className="text-slate-300 text-sm mb-6">
-        These Terms are governed by the laws of the United Kingdom and applicable regulations for EPRENEUR LTD.
+        These Terms are subject to the laws applicable to EPRENEUR LTD in the United Kingdom.
       </p>
 
       {/* 23. Severability */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">23. Severability</h2>
       <p className="text-slate-300 text-sm mb-6">
-        If any clause is found unenforceable, the remainder of these terms shall remain in full force and effect.
+        If any provision is found invalid, the remaining provisions will remain in full effect.
       </p>
 
       {/* 24. Entire Agreement */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">24. Entire Agreement</h2>
       <p className="text-slate-300 text-sm mb-6">
-        These Terms constitute the entire agreement between you and EPRENEUR LTD regarding ScaleFlow.
+        These Terms and our Privacy Policy constitute the entire agreement regarding your use of ScaleFlow.
       </p>
 
       {/* 25. Contact Information */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">25. Contact Information</h2>
       <p className="text-slate-300 text-sm mb-3">
-        For support, questions, or assistance with your AppSumo lifetime account, reach out to us:
+        If you have questions about these Terms, contact us at:
       </p>
       <div className="my-3 rounded-xl border border-white/10 bg-slate-900/50 p-4 text-sm text-slate-300 space-y-1">
         <p><strong className="text-slate-200">Company:</strong> EPRENEUR LTD</p>
-        <p><strong className="text-slate-200">Company Registration Number:</strong> 15935515</p>
+        <p><strong className="text-slate-200">Registration Number:</strong> 15935515</p>
         <p><strong className="text-slate-200">Registered Address:</strong> 20 Wenlock Road, London, United Kingdom, N1 7GU</p>
         <p><strong className="text-slate-200">Email:</strong> <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></p>
       </div>
