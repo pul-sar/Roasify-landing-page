@@ -73,7 +73,7 @@ export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
           >
             <span className="relative z-10 flex items-center">
               <Zap className="mr-2 h-4 w-4 fill-blue-200 text-blue-100" />
-              Start 7-Day Free Trial
+              Start 3-Day Free Trial
             </span>
           </Button>
         </div>
@@ -128,7 +128,7 @@ export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
                   style={{ boxShadow: "0 0 20px rgba(59,130,246,0.4)" }}
                 >
                   <Zap className="mr-2 h-4 w-4 fill-blue-200 text-blue-100" />
-                  Start 7-Day Free Trial
+                  Start 3-Day Free Trial
                 </Button>
               </div>
             </div>
