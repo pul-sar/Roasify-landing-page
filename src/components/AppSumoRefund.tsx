@@ -7,75 +7,62 @@ export default function AppSumoRefund() {
       <p className="text-sm text-slate-400 mb-8">Last updated: October 28, 2026</p>
 
       <p className="text-slate-300 text-sm mb-6">
-        This Refund & Cancellation Policy applies to all subscriptions to ScaleFlow (&ldquo;ScaleFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). By subscribing to our service, you agree to the terms outlined below, subject to applicable law and the terms of our payment provider, AppSumo.
+        This Refund & Cancellation Policy applies to all lifetime deal licenses of ScaleFlow (&ldquo;ScaleFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). By purchasing our service through AppSumo, you agree to the terms outlined below, subject to applicable law and the terms of our distribution partner, AppSumo.
       </p>
 
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">1. Free Trial</h2>
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">1. AppSumo 60-Day Money-Back Guarantee</h2>
       <p className="text-slate-300 text-sm mb-2">
-        ScaleFlow may offer a 7-day free trial for eligible subscriptions. During the trial, you can access the features included in your selected plan.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        Unless you cancel before the trial ends, your subscription will automatically convert to a paid subscription at the price and billing interval displayed at checkout. By starting a trial, you authorize the applicable payment to be collected when the trial ends.
+        ScaleFlow offers a 60-day money-back guarantee for lifetime purchases made through AppSumo. If you are not satisfied with your purchase, you can request a refund directly through AppSumo within 60 days.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        You can cancel your subscription before the trial expires to avoid being charged. If you are charged after the trial, our standard refund policy below applies, subject to applicable law.
+        After the 60-day period has passed, all lifetime purchases are final and non-refundable, except where required by applicable law.
       </p>
 
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">2. Subscription Billing and Renewal</h2>
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">2. Lifetime Access and Account Activation</h2>
       <p className="text-slate-300 text-sm mb-2">
-        Subscriptions are billed in advance according to the billing interval selected at checkout, such as monthly or annually.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        Unless canceled, subscriptions renew automatically at the end of each billing period. The applicable price and renewal terms are disclosed at checkout.
+        AppSumo purchases provide lifetime access to ScaleFlow based on the tier and features selected at the time of purchase.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        You are responsible for managing your subscription and canceling it before the next renewal date if you do not wish to continue.
+        Once your license key is redeemed, you retain access to the service for the lifetime of the product, subject to these terms and acceptable use guidelines.
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">3. Cancellation Policy</h2>
       <p className="text-slate-300 text-sm mb-2">
-        You may cancel your subscription through the available subscription management options or by contacting our support team at <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong>.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        Cancellation stops future automatic renewals. Unless otherwise required by applicable law or stated in your checkout terms, you will retain access to the paid features until the end of your current billing period.
+        Because AppSumo purchases are lifetime licenses rather than recurring subscriptions, there are no recurring subscription renewals to cancel.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Canceling a subscription does not automatically entitle you to a refund for the current billing period or any unused portion of that period.
+        If you wish to stop using ScaleFlow or request account deletion, you may contact our support team at <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong>.
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">4. General Refund Policy</h2>
       <p className="text-slate-300 text-sm mb-2">
-        As a general policy, subscription payments are non-refundable once a paid billing period has started, except where a refund is required by applicable law or approved under the circumstances described below.
+        Outside of the 60-day AppSumo refund window, payments are non-refundable, except where a refund is required by applicable law or approved under the circumstances described below.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Because ScaleFlow provides access to digital software, the fact that you have not used the service during a paid billing period does not, by itself, guarantee eligibility for a refund.
+        Because ScaleFlow provides access to digital software, the fact that you have not used the service does not guarantee eligibility for a refund outside the official guarantee window.
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">5. Circumstances in Which a Refund May Be Considered</h2>
       <p className="text-slate-300 text-sm mb-3">
-        You may contact us to request a refund if one of the following circumstances applies:
+        You may contact us to request assistance if one of the following circumstances applies:
       </p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-6 space-y-2">
-        <li><strong className="text-white">Duplicate payment:</strong> You were charged more than once for the same subscription or billing period.</li>
-        <li><strong className="text-white">Incorrect charge:</strong> You were charged an amount that differs from the amount properly due under the terms presented at checkout.</li>
+        <li><strong className="text-white">Duplicate purchase:</strong> You purchased multiple licenses for the same account by mistake.</li>
         <li><strong className="text-white">Significant technical issue:</strong> A material technical problem on our side prevents you from accessing or using the core features of ScaleFlow, and we are unable to resolve it within a reasonable period after you report it.</li>
-        <li><strong className="text-white">Exceptional circumstances:</strong> Other circumstances that, following an individual review, justify a refund.</li>
         <li><strong className="text-white">Legal entitlement:</strong> A refund is required under applicable consumer protection law or other applicable legal requirements.</li>
       </ul>
       <p className="text-slate-300 text-sm mb-6">
-        Submitting a request does not guarantee approval. Each request will be reviewed fairly based on the circumstances, relevant payment information, and applicable legal requirements.
+        Submitting a request does not guarantee approval outside of AppSumo&apos;s policy. Each request will be reviewed fairly based on the circumstances.
       </p>
 
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">6. Situations That Do Not Automatically Qualify for a Refund</h2>
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">6. Situations That Do Not Qualify for a Refund</h2>
       <p className="text-slate-300 text-sm mb-3">
-        A refund is not automatically granted in the following situations:
+        A refund is not granted in the following situations:
       </p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-6 space-y-2">
-        <li>You purchased a subscription but did not use ScaleFlow.</li>
-        <li>You forgot to cancel before the end of your free trial or before a renewal date.</li>
-        <li>You no longer need the service or decide that it is not suitable for your business.</li>
+        <li>You purchased a lifetime license but did not use ScaleFlow after the 60-day window.</li>
+        <li>You no longer need the service or decide that it is not suitable for your business after 60 days.</li>
         <li>You did not achieve a particular advertising performance, financial result, or business outcome.</li>
-        <li>You cancel partway through a paid billing period.</li>
       </ul>
       <p className="text-slate-300 text-sm mb-6">
         These circumstances remain subject to any refund rights that cannot legally be excluded.
@@ -83,30 +70,26 @@ export default function AppSumoRefund() {
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">7. How to Request a Refund</h2>
       <p className="text-slate-300 text-sm mb-3">
-        To request a refund, email <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong> with the following information:
+        To request a refund within the 60-day guarantee period, please contact AppSumo support directly through your AppSumo account. For other inquiries, email <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong> with the following information:
       </p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-4 space-y-2">
         <li>The email address used for your purchase.</li>
-        <li>Your order or subscription reference, if available.</li>
-        <li>The date and amount of the charge.</li>
+        <li>Your AppSumo order reference or invoice ID.</li>
         <li>A clear explanation of the reason for your request.</li>
       </ul>
-      <p className="text-slate-300 text-sm mb-2">
-        Please contact us as soon as reasonably possible after identifying the issue. We may request additional information reasonably necessary to review your request.
-      </p>
       <p className="text-slate-300 text-sm mb-6">
         We will assess your request and respond within a reasonable period.
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. AppSumo Payment Processing</h2>
       <p className="text-slate-300 text-sm mb-2">
-        Payments for ScaleFlow subscriptions are processed through AppSumo, our payment provider.
+        Payments for ScaleFlow lifetime deals are processed through AppSumo, our distribution partner.
       </p>
       <p className="text-slate-300 text-sm mb-2">
-        AppSumo may have its own buyer terms, payment procedures, and refund or chargeback processes. Nothing in this policy limits any rights or powers AppSumo retains under its applicable terms, including its ability to issue refunds where permitted.
+        AppSumo maintains its own buyer terms, payment procedures, and refund or chargeback processes. 
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        If a refund is approved, it will generally be processed through the original payment method, subject to the payment provider&apos;s procedures and processing times.
+        If a refund is approved through AppSumo, it will be processed through your original payment method, subject to their procedures and processing times.
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">9. Consumer Rights and Applicable Law</h2>
@@ -114,12 +97,12 @@ export default function AppSumoRefund() {
         Nothing in this policy excludes, restricts, or overrides any consumer right or legal protection that cannot lawfully be excluded or restricted under applicable law.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Where applicable law grants you a mandatory right to cancel a purchase or receive a refund, that right will prevail over any conflicting provision in this policy.
+        Where applicable law grants you a mandatory right to a refund, that right will prevail over any conflicting provision in this policy.
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">10. Contact Information</h2>
       <p className="text-slate-300 text-sm mb-2">
-        For questions about cancellations, billing, or refund requests, contact:
+        For questions about lifetime access, billing, or support requests, contact:
       </p>
       <p className="text-slate-300 text-sm mb-1">
         <strong className="text-white">ScaleFlow Support</strong>
@@ -127,7 +110,7 @@ export default function AppSumoRefund() {
       <p className="text-slate-300 text-sm mb-6">
         Email: <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong>
         <br />
-        <span className="text-slate-400 text-xs">Please include &ldquo;Refund Request&rdquo; or &ldquo;Subscription Cancellation&rdquo; in your email subject line to help us identify your request.</span>
+        <span className="text-slate-400 text-xs">Please include &ldquo;Refund Request&rdquo; or &ldquo;Support Inquiry&rdquo; in your email subject line to help us identify your request.</span>
       </p>
 
       <div className="mt-12 pt-6 border-t border-white/10">
