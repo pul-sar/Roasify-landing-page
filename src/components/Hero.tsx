@@ -85,7 +85,7 @@ export function Hero() {
               className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
               style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
             >
-              Start 7-Day Free Trial
+              Start 3-Day Free Trial
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </motion.div>
@@ -97,7 +97,7 @@ export function Hero() {
             transition={{ delay: 0.4 }}
             className="mt-6 text-sm text-slate-500"
           >
-            7-day free trial · Credit card required · Cancel anytime
+            3-day free trial · Credit card required · Cancel anytime
           </motion.p>
         </div>
 
@@ -976,11 +976,11 @@ export function Hero() {
                 className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
-                Start 7-Day Free Trial
+                Start 3-Day Free Trial
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
               <p className="text-xs text-slate-500">
-                7-day free trial · Credit card required · Cancel anytime
+                3-day free trial · Credit card required · Cancel anytime
               </p>
             </div>
           </div>
