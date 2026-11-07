@@ -7,7 +7,7 @@ export function Contact() {
       {/* We're Here to Help */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">We&apos;re Here to Help</h2>
       <p className="text-slate-300 text-sm mb-3">
-        Need help with ROASify, your subscription, billing, or account? We&apos;re here to help.
+        Need help with ScaleFlow, your subscription, billing, or account? We&apos;re here to help.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         Whether you have a question about analyzing your Meta Ads campaigns, accessing your account, managing your subscription, or resolving a technical issue, please contact our support team.
@@ -33,15 +33,15 @@ export function Contact() {
       
       <h3 className="text-lg font-medium mt-4 mb-2 text-white">Account and Login Issues</h3>
       <p className="text-slate-300 text-sm mb-4">
-        Contact us if you have trouble registering, signing in, accessing your account, or using ROASify.
+        Contact us if you have trouble registering, signing in, accessing your account, or using ScaleFlow.
       </p>
 
       <h3 className="text-lg font-medium mt-4 mb-2 text-white">Subscription and Billing</h3>
       <p className="text-slate-300 text-sm mb-3">
-        If you have questions about your subscription, free trial, renewal, cancellation, or a payment, contact us using the email address associated with your ROASify account.
+        If you have questions about your subscription, free trial, renewal, cancellation, or a payment, contact us using the email address associated with your ScaleFlow account.
       </p>
       <p className="text-slate-300 text-sm mb-4">
-        ROASify subscriptions are offered through our checkout provider, Lemon Squeezy. Depending on your request, we may direct you to the relevant checkout or billing management page to manage your subscription or review a payment.
+        ScaleFlow subscriptions and payments are conducted by our online reseller and Merchant of Record, Paddle (Paddle.com). Depending on your request, we may direct you to Paddle or the relevant billing management portal to manage your subscription or review a payment.
       </p>
 
       <h3 className="text-lg font-medium mt-4 mb-2 text-white">Refund and Cancellation Requests</h3>
@@ -54,7 +54,7 @@ export function Contact() {
 
       <h3 className="text-lg font-medium mt-4 mb-2 text-white">Technical Issues</h3>
       <p className="text-slate-300 text-sm mb-3">
-        If ROASify is not working as expected, please describe the issue and include the steps needed to reproduce it. Screenshots or error messages may help us investigate.
+        If ScaleFlow is not working as expected, please describe the issue and include the steps needed to reproduce it. Screenshots or error messages may help us investigate.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         For your security, do not email passwords, full payment card details, or other sensitive authentication information.
@@ -64,7 +64,7 @@ export function Contact() {
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">Before Contacting Support</h2>
       <p className="text-slate-300 text-sm mb-2">To help us resolve your request efficiently, please include:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
-        <li>The email address associated with your ROASify account.</li>
+        <li>The email address associated with your ScaleFlow account.</li>
         <li>A clear description of your question or issue.</li>
         <li>The date of the relevant payment or transaction, if applicable.</li>
         <li>Any relevant error message or screenshot, if applicable.</li>
@@ -76,7 +76,7 @@ export function Contact() {
       {/* Data and Privacy */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">Data and Privacy</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify processes the Meta Ads campaign data you submit for analysis locally in your browser. ROASify does not upload that submitted campaign data to its servers or transmit it to external services for analysis.
+        ScaleFlow processes the Meta Ads campaign data you submit for analysis locally in your browser. ScaleFlow does not upload that submitted campaign data to its servers or transmit it to external services for analysis.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         For more information about personal information and account data, please read our Privacy Policy.
@@ -85,10 +85,10 @@ export function Contact() {
       {/* Important Notice */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">Important Notice</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify is an independent advertising analysis tool and is not affiliated with, endorsed by, or officially connected to Meta Platforms, Inc.
+        ScaleFlow is an independent advertising analysis tool and is not affiliated with, endorsed by, or officially connected to Meta Platforms, Inc.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Subscription payments and checkout transactions may be processed by Lemon Squeezy, which may provide separate payment-related assistance where applicable.
+        Subscription payments and checkout transactions are processed by Paddle (Paddle.com), our Merchant of Record, which may provide separate payment-related assistance where applicable.
       </p>
 
       {/* Legal Information */}
