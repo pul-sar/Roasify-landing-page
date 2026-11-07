@@ -1,6 +1,11 @@
-import { Link } from "react-router-dom";
-
 export default function AppSumoRefund() {
+  const handleNavigation = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    window.history.pushState({}, "", path);
+    window.dispatchEvent(new Event("popstate"));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-white p-6 lg:p-16 max-w-4xl mx-auto font-sans leading-relaxed selection:bg-blue-500/30">
       <h1 className="text-3xl font-bold mb-2">Refund & Cancellation Policy</h1>
@@ -114,7 +119,13 @@ export default function AppSumoRefund() {
       </p>
 
       <div className="mt-12 pt-6 border-t border-white/10">
-        <Link to="/appsumo" className="text-blue-400 hover:text-blue-300 text-sm font-medium">&larr; Back to AppSumo Offer</Link>
+        <a 
+          href="/appsumo" 
+          onClick={(e) => handleNavigation(e, "/appsumo")}
+          className="text-blue-400 hover:text-blue-300 text-sm font-medium"
+        >
+          &larr; Back to AppSumo Offer
+        </a>
       </div>
     </div>
   );
