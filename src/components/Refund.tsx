@@ -5,12 +5,12 @@ export function Refund() {
       <p className="text-sm text-slate-400 mb-8">Last updated: October 28, 2026</p>
 
       <p className="text-slate-300 text-sm mb-6">
-        This Refund & Cancellation Policy applies to all subscriptions to ROASify (&ldquo;ROASify,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). By subscribing to our service, you agree to the terms outlined below, subject to applicable law and the terms of our payment provider, Lemon Squeezy.
+        This Refund & Cancellation Policy applies to all subscriptions to ScaleFlow (&ldquo;ScaleFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). By subscribing to our service, you agree to the terms outlined below, subject to applicable law and the terms of our online reseller and Merchant of Record, Paddle (Paddle.com).
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">1. Free Trial</h2>
       <p className="text-slate-300 text-sm mb-2">
-        ROASify may offer a 7-day free trial for eligible subscriptions. During the trial, you can access the features included in your selected plan.
+        ScaleFlow may offer a 3-day free trial for eligible subscriptions. During the trial, you can access the features included in your selected plan.
       </p>
       <p className="text-slate-300 text-sm mb-2">
         Unless you cancel before the trial ends, your subscription will automatically convert to a paid subscription at the price and billing interval displayed at checkout. By starting a trial, you authorize the applicable payment to be collected when the trial ends.
@@ -46,7 +46,7 @@ export function Refund() {
         As a general policy, subscription payments are non-refundable once a paid billing period has started, except where a refund is required by applicable law or approved under the circumstances described below.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Because ROASify provides access to digital software, the fact that you have not used the service during a paid billing period does not, by itself, guarantee eligibility for a refund.
+        Because ScaleFlow provides access to digital software, the fact that you have not used the service during a paid billing period does not, by itself, guarantee eligibility for a refund.
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">5. Circumstances in Which a Refund May Be Considered</h2>
@@ -56,7 +56,7 @@ export function Refund() {
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-6 space-y-2">
         <li><strong className="text-white">Duplicate payment:</strong> You were charged more than once for the same subscription or billing period.</li>
         <li><strong className="text-white">Incorrect charge:</strong> You were charged an amount that differs from the amount properly due under the terms presented at checkout.</li>
-        <li><strong className="text-white">Significant technical issue:</strong> A material technical problem on our side prevents you from accessing or using the core features of ROASify, and we are unable to resolve it within a reasonable period after you report it.</li>
+        <li><strong className="text-white">Significant technical issue:</strong> A material technical problem on our side prevents you from accessing or using the core features of ScaleFlow, and we are unable to resolve it within a reasonable period after you report it.</li>
         <li><strong className="text-white">Exceptional circumstances:</strong> Other circumstances that, following an individual review, justify a refund.</li>
         <li><strong className="text-white">Legal entitlement:</strong> A refund is required under applicable consumer protection law or other applicable legal requirements.</li>
       </ul>
@@ -69,7 +69,7 @@ export function Refund() {
         A refund is not automatically granted in the following situations:
       </p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-6 space-y-2">
-        <li>You purchased a subscription but did not use ROASify.</li>
+        <li>You purchased a subscription but did not use ScaleFlow.</li>
         <li>You forgot to cancel before the end of your free trial or before a renewal date.</li>
         <li>You no longer need the service or decide that it is not suitable for your business.</li>
         <li>You did not achieve a particular advertising performance, financial result, or business outcome.</li>
@@ -96,15 +96,15 @@ export function Refund() {
         We will assess your request and respond within a reasonable period.
       </p>
 
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. Lemon Squeezy Payment Processing</h2>
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. Paddle Payment Processing</h2>
       <p className="text-slate-300 text-sm mb-2">
-        Payments for ROASify subscriptions are processed through Lemon Squeezy, our payment provider.
+        Our order process is conducted by our online reseller Paddle.com. Paddle is the Merchant of Record for all our orders. Paddle handles all payment processing, billing, tax compliance, and customer service inquiries related to payments.
       </p>
       <p className="text-slate-300 text-sm mb-2">
-        Lemon Squeezy may have its own buyer terms, payment procedures, and refund or chargeback processes. Nothing in this policy limits any rights or powers Lemon Squeezy retains under its applicable terms, including its ability to issue refunds where permitted.
+        Paddle has its own buyer terms, payment procedures, and refund policies. Nothing in this policy limits any rights or powers Paddle retains under its applicable terms, including its ability to issue refunds where permitted.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        If a refund is approved, it will generally be processed through the original payment method, subject to the payment provider&apos;s procedures and processing times.
+        If a refund is approved, it will generally be processed through the original payment method by Paddle according to their procedures and processing times.
       </p>
 
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">9. Consumer Rights and Applicable Law</h2>
@@ -120,7 +120,7 @@ export function Refund() {
         For questions about cancellations, billing, or refund requests, contact:
       </p>
       <p className="text-slate-300 text-sm mb-1">
-        <strong className="text-white">ROASify Support</strong>
+        <strong className="text-white">ScaleFlow Support</strong>
       </p>
       <p className="text-slate-300 text-sm mb-6">
         Email: <strong className="text-white"><a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></strong>
