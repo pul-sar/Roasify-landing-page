@@ -7,7 +7,7 @@ export function Terms() {
       {/* 1. Introduction */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">1. Introduction</h2>
       <p className="text-slate-300 text-sm mb-3">
-        Welcome to ROASify (&ldquo;ROASify,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), operated by EPRENEUR LTD, a company registered in the United Kingdom.
+        Welcome to ScaleFlow (&ldquo;ScaleFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), operated by EPRENEUR LTD, a company registered in the United Kingdom.
       </p>
       
       <div className="my-4 rounded-xl border border-white/10 bg-slate-900/50 p-4 text-sm text-slate-300 space-y-1">
@@ -19,10 +19,10 @@ export function Terms() {
       </div>
 
       <p className="text-slate-300 text-sm mb-3">
-        These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the ROASify website, web application, and related features (collectively, the &ldquo;Service&rdquo;).
+        These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the ScaleFlow website, web application, and related features (collectively, the &ldquo;Service&rdquo;).
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify is a software tool designed to help users analyze Meta advertising campaign data, evaluate advertising performance, identify potential issues, and generate insights and recommendations.
+        ScaleFlow is a software tool designed to help users analyze Meta advertising campaign data, evaluate advertising performance, identify potential issues, and generate insights and recommendations.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         By creating an account, starting a free trial, purchasing a subscription, or using the Service, you agree to these Terms. If you do not agree, you must not access or use the Service.
@@ -31,7 +31,7 @@ export function Terms() {
       {/* 2. Eligibility and Account Registration */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">2. Eligibility and Account Registration</h2>
       <p className="text-slate-300 text-sm mb-3">
-        You must be at least 18 years old and legally capable of entering into a binding agreement to use ROASify.
+        You must be at least 18 years old and legally capable of entering into a binding agreement to use ScaleFlow.
       </p>
       <p className="text-slate-300 text-sm mb-2">
         To access certain features, you must create an account using an available registration method, which may include email and password or Google sign-in.
@@ -51,7 +51,7 @@ export function Terms() {
       {/* 3. Individual Account and Account Sharing */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">3. Individual Account and Account Sharing</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify subscriptions are intended for individual users. Each subscription permits one individual user to access the Service through their own account.
+        ScaleFlow subscriptions are intended for individual users. Each subscription permits one individual user to access the Service through their own account.
       </p>
       <p className="text-slate-300 text-sm mb-2">Unless we expressly authorize otherwise in writing, you must not:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
@@ -62,7 +62,7 @@ export function Terms() {
         <li>Circumvent account access restrictions or subscription limits.</li>
       </ul>
       <p className="text-slate-300 text-sm mb-3">
-        If multiple members of an agency or business want to use ROASify, each user must have a separate subscription unless a team or agency plan is expressly offered.
+        If multiple members of an agency or business want to use ScaleFlow, each user must have a separate subscription unless a team or agency plan is expressly offered.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         We may restrict or suspend accounts involved in unauthorized sharing or subscription abuse, subject to applicable law.
@@ -71,7 +71,7 @@ export function Terms() {
       {/* 4. Description of the Service */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">4. Description of the Service</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify provides tools for analyzing user-provided Meta advertising campaign data.
+        ScaleFlow provides tools for analyzing user-provided Meta advertising campaign data.
       </p>
       <p className="text-slate-300 text-sm mb-2">Depending on the features available, the Service may calculate or display metrics such as:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
@@ -85,7 +85,7 @@ export function Terms() {
         <li>Potential issues, insights, and recommendations.</li>
       </ul>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify uses built-in calculations, analytical rules, and performance indicators to evaluate the data supplied by users.
+        ScaleFlow uses built-in calculations, analytical rules, and performance indicators to evaluate the data supplied by users.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         The Service is intended to support advertising analysis and decision-making. It does not independently manage advertising campaigns or make advertising decisions on behalf of users.
@@ -97,13 +97,13 @@ export function Terms() {
       {/* 5. User-Provided Campaign Data */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">5. User-Provided Campaign Data</h2>
       <p className="text-slate-300 text-sm mb-3">
-        You are responsible for the data you provide to ROASify and for ensuring that you have the necessary rights, permissions, and legal basis to use that data.
+        You are responsible for the data you provide to ScaleFlow and for ensuring that you have the necessary rights, permissions, and legal basis to use that data.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify processes supported campaign data locally within your browser using the application&apos;s built-in rules, calculations, and analysis logic.
+        ScaleFlow processes supported campaign data locally within your browser using the application&apos;s built-in rules, calculations, and analysis logic.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        Your submitted campaign data is processed in your browser and is not uploaded to ROASify servers or transmitted to external services by ROASify for analysis.
+        Your submitted campaign data is processed in your browser and is not uploaded to ScaleFlow servers or transmitted to external services by ScaleFlow for analysis.
       </p>
       <p className="text-slate-300 text-sm mb-2">You acknowledge that:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
@@ -118,12 +118,12 @@ export function Terms() {
       {/* 6. Analytical Results and No Guarantee of Performance */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">6. Analytical Results and No Guarantee of Performance</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify analyzes user-provided Meta advertising campaign data using built-in calculations, analytical rules, and performance indicators. It provides insights, identifies potential performance issues, and offers recommendations to help users make informed advertising decisions.
+        ScaleFlow analyzes user-provided Meta advertising campaign data using built-in calculations, analytical rules, and performance indicators. It provides insights, identifies potential performance issues, and offers recommendations to help users make informed advertising decisions.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify is a decision-support tool. It does not make advertising decisions on behalf of users or guarantee specific results, profits, or improvements in campaign performance.
+        ScaleFlow is a decision-support tool. It does not make advertising decisions on behalf of users or guarantee specific results, profits, or improvements in campaign performance.
       </p>
-      <p className="text-slate-300 text-sm mb-2">In particular, ROASify does not guarantee:</p>
+      <p className="text-slate-300 text-sm mb-2">In particular, ScaleFlow does not guarantee:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
         <li>Increased revenue, profit, or return on ad spend.</li>
         <li>Lower advertising or acquisition costs.</li>
@@ -145,22 +145,22 @@ export function Terms() {
       {/* 7. No Affiliation with Meta */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">7. No Affiliation with Meta</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify is an independent third-party software service.
+        ScaleFlow is an independent third-party software service.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify is not affiliated with, endorsed by, sponsored by, or officially connected with Meta Platforms, Inc., Facebook, Instagram, or their respective affiliates.
+        ScaleFlow is not affiliated with, endorsed by, sponsored by, or officially connected with Meta Platforms, Inc., Facebook, Instagram, or their respective affiliates.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        All relevant third-party names and trademarks belong to their respective owners. References to Meta advertising products describe the intended use of ROASify only.
+        All relevant third-party names and trademarks belong to their respective owners. References to Meta advertising products describe the intended use of ScaleFlow only.
       </p>
 
       {/* 8. Free Trial */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. Free Trial</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify may offer a seven-day free trial to eligible users.
+        ScaleFlow may offer a 3-day free trial to eligible users.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        To start a trial that automatically converts to a paid subscription, you must provide a valid payment method through the applicable Lemon Squeezy checkout process.
+        To start a trial that automatically converts to a paid subscription, you must provide a valid payment method through the applicable Paddle checkout process.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         During the trial, you may access the features included in the trial offer, subject to these Terms.
@@ -183,7 +183,7 @@ export function Terms() {
 
       {/* 9. Subscription Plans and Pricing */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">9. Subscription Plans and Pricing</h2>
-      <p className="text-slate-300 text-sm mb-2">ROASify offers the following subscription plans, subject to availability and the prices displayed at checkout:</p>
+      <p className="text-slate-300 text-sm mb-2">ScaleFlow offers the following subscription plans, subject to availability and the prices displayed at checkout:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
         <li>Monthly Plan: US$99 per month.</li>
         <li>Annual Plan: US$948 per year.</li>
@@ -216,19 +216,19 @@ export function Terms() {
         By starting a paid subscription or a free trial that automatically converts to a paid subscription, you authorize the recurring charges disclosed during checkout.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        Lemon Squeezy processes checkout and payment transactions as the merchant of record for purchases made through its checkout.
+        Paddle (Paddle.com) processes checkout and payment transactions as our online reseller and Merchant of Record for purchases made through its checkout.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         You are responsible for reviewing the selected plan, price, billing interval, trial duration, and renewal terms before completing checkout.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        If a payment fails, the payment provider may retry the charge or apply its own payment procedures. ROASify may restrict access to paid features while a subscription is unpaid or inactive.
+        If a payment fails, the payment provider may retry the charge or apply its own payment procedures. ScaleFlow may restrict access to paid features while a subscription is unpaid or inactive.
       </p>
 
       {/* 11. Cancellation */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">11. Cancellation</h2>
       <p className="text-slate-300 text-sm mb-3">
-        You may cancel your subscription using the available subscription management options provided through Lemon Squeezy or by contacting the appropriate support channel.
+        You may cancel your subscription using the available subscription management options provided through Paddle or by contacting the appropriate support channel.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         If you cancel during a free trial, you must complete the cancellation before the trial expires to avoid the automatic paid conversion.
@@ -249,7 +249,7 @@ export function Terms() {
       {/* 12. Refunds */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">12. Refunds</h2>
       <p className="text-slate-300 text-sm mb-3">
-        Refund requests are handled in accordance with our separate Refund & Cancellation Policy, applicable Lemon Squeezy terms, and applicable law.
+        Refund requests are handled in accordance with our separate Refund & Cancellation Policy, applicable Paddle terms, and applicable law.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         Unless otherwise required by law or approved under the applicable refund policy, payments for a billing period that has already started are generally non-refundable.
@@ -258,7 +258,7 @@ export function Terms() {
         This general rule does not remove rights that cannot legally be excluded. Refunds or adjustments may be available where required by law or approved under the applicable policies.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        Lemon Squeezy, acting as merchant of record, may have its own authority and obligations concerning refunds, payment disputes, chargebacks, and transaction-related issues.
+        Paddle, acting as our online reseller and Merchant of Record, may have its own authority and obligations concerning refunds, payment disputes, chargebacks, and transaction-related issues.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         Please review our Refund & Cancellation Policy for further information.
@@ -267,7 +267,7 @@ export function Terms() {
       {/* 13. Acceptable Use */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">13. Acceptable Use</h2>
       <p className="text-slate-300 text-sm mb-3">
-        You agree to use ROASify only for lawful purposes and in accordance with these Terms.
+        You agree to use ScaleFlow only for lawful purposes and in accordance with these Terms.
       </p>
       <p className="text-slate-300 text-sm mb-2">You must not:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
@@ -281,7 +281,7 @@ export function Terms() {
         <li>Circumvent subscription restrictions, access controls, or free-trial limitations.</li>
         <li>Use automated methods to abuse the Service or impose unreasonable demands on its infrastructure.</li>
         <li>Infringe the intellectual property, privacy, or other legal rights of another person.</li>
-        <li>Misrepresent ROASify&apos;s capabilities, results, or affiliation with third parties.</li>
+        <li>Misrepresent ScaleFlow&apos;s capabilities, results, or affiliation with third parties.</li>
       </ul>
       <p className="text-slate-300 text-sm mb-6">
         We may investigate suspected violations and take appropriate action, including restricting or suspending access where reasonably necessary and legally permitted.
@@ -290,40 +290,40 @@ export function Terms() {
       {/* 14. Intellectual Property */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">14. Intellectual Property</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify and its underlying software, design, branding, interface, documentation, and original content are owned by or licensed to the relevant rights holders and are protected by applicable intellectual property laws.
+        ScaleFlow and its underlying software, design, branding, interface, documentation, and original content are owned by or licensed to the relevant rights holders and are protected by applicable intellectual property laws.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        Subject to these Terms and your active subscription, we grant you a limited, non-exclusive, non-transferable, revocable right to access and use ROASify for your own lawful business or professional purposes.
+        Subject to these Terms and your active subscription, we grant you a limited, non-exclusive, non-transferable, revocable right to access and use ScaleFlow for your own lawful business or professional purposes.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        This license does not give you ownership of the software, source code, branding, or other intellectual property associated with ROASify.
+        This license does not give you ownership of the software, source code, branding, or other intellectual property associated with ScaleFlow.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         You retain the rights you hold in your own source data and other materials that you lawfully provide to the application.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        You must not reproduce or distribute ROASify&apos;s proprietary materials except as expressly permitted by us or applicable law.
+        You must not reproduce or distribute ScaleFlow&apos;s proprietary materials except as expressly permitted by us or applicable law.
       </p>
 
       {/* 15. Third-Party Services */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">15. Third-Party Services</h2>
       <p className="text-slate-300 text-sm mb-3">
-        ROASify may rely on third-party providers for functions such as account authentication, Google sign-in, payment processing, subscription management, and website hosting.
+        ScaleFlow may rely on third-party providers for functions such as account authentication, Google sign-in, payment processing, subscription management, and website hosting.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         Your use of third-party services may be subject to their own terms and privacy policies.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        Lemon Squeezy handles checkout and payment transactions under its applicable terms. These Terms govern your use of ROASify and do not replace Lemon Squeezy&apos;s buyer terms or other applicable transaction conditions.
+        Paddle handles checkout and payment transactions under its applicable terms as our online reseller and Merchant of Record. These Terms govern your use of ScaleFlow and do not replace Paddle&apos;s buyer terms or other applicable transaction conditions.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        ROASify is not responsible for independent third-party services to the extent permitted by applicable law, including outages or changes outside our reasonable control.
+        ScaleFlow is not responsible for independent third-party services to the extent permitted by applicable law, including outages or changes outside our reasonable control.
       </p>
 
       {/* 16. Availability and Changes to the Service */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">16. Availability and Changes to the Service</h2>
       <p className="text-slate-300 text-sm mb-3">
-        We aim to make ROASify available and functional, but we do not guarantee that the Service will always be uninterrupted, error-free, or available at every time or in every location.
+        We aim to make ScaleFlow available and functional, but we do not guarantee that the Service will always be uninterrupted, error-free, or available at every time or in every location.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         The Service may occasionally be unavailable because of maintenance, updates, technical issues, hosting problems, security measures, or circumstances outside our reasonable control.
@@ -338,7 +338,7 @@ export function Terms() {
       {/* 17. Disclaimer of Warranties */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">17. Disclaimer of Warranties</h2>
       <p className="text-slate-300 text-sm mb-3">
-        To the maximum extent permitted by applicable law, ROASify is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis.
+        To the maximum extent permitted by applicable law, ScaleFlow is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         We do not guarantee that the Service will be error-free, uninterrupted, suitable for every purpose, or capable of producing a particular business result.
@@ -353,13 +353,13 @@ export function Terms() {
       {/* 18. Limitation of Liability */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">18. Limitation of Liability</h2>
       <p className="text-slate-300 text-sm mb-3">
-        To the maximum extent permitted by applicable law, ROASify and EPRENEUR LTD will not be liable for indirect, incidental, special, consequential, or punitive damages, or for loss of profits, revenue, business opportunities, goodwill, or data arising from or related to your use of the Service.
+        To the maximum extent permitted by applicable law, ScaleFlow and EPRENEUR LTD will not be liable for indirect, incidental, special, consequential, or punitive damages, or for loss of profits, revenue, business opportunities, goodwill, or data arising from or related to your use of the Service.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         We are not responsible for advertising losses, campaign decisions, inaccurate source data, changes to advertising platforms, or business outcomes resulting from reliance on analytical results, except to the extent liability cannot legally be excluded.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        To the maximum extent permitted by applicable law, our total liability for claims arising out of or relating to the Service will be limited to the amount you paid directly to us for ROASify during the twelve months immediately preceding the event giving rise to the claim.
+        To the maximum extent permitted by applicable law, our total liability for claims arising out of or relating to the Service will be limited to the amount you paid directly to us for ScaleFlow during the twelve months immediately preceding the event giving rise to the claim.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         Nothing in this section excludes or limits liability where such exclusion or limitation is prohibited by law, including liability that cannot lawfully be excluded for fraud, intentional misconduct, or other legally protected claims.
@@ -368,7 +368,7 @@ export function Terms() {
       {/* 19. Suspension and Termination */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">19. Suspension and Termination</h2>
       <p className="text-slate-300 text-sm mb-3">
-        You may stop using ROASify at any time and may cancel your subscription in accordance with these Terms.
+        You may stop using ScaleFlow at any time and may cancel your subscription in accordance with these Terms.
       </p>
       <p className="text-slate-300 text-sm mb-2">We may suspend or terminate your access where reasonably necessary if:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
@@ -391,10 +391,10 @@ export function Terms() {
       {/* 20. Privacy */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">20. Privacy</h2>
       <p className="text-slate-300 text-sm mb-3">
-        Your use of ROASify is also governed by our Privacy Policy, which explains how information is handled.
+        Your use of ScaleFlow is also governed by our Privacy Policy, which explains how information is handled.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        Campaign data submitted for analysis is processed locally within your browser and is not uploaded to ROASify servers or transmitted to external services by ROASify for analysis.
+        Campaign data submitted for analysis is processed locally within your browser and is not uploaded to ScaleFlow servers or transmitted to external services by ScaleFlow for analysis.
       </p>
       <p className="text-slate-300 text-sm mb-3">
         Account authentication, subscription, payment, and certain technical information may be processed by relevant providers as described in our Privacy Policy.
@@ -412,7 +412,7 @@ export function Terms() {
         When we make changes, we will update the &ldquo;Last Updated&rdquo; date at the top of this page.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        Where required by law, we will provide notice of material changes. Your continued use of ROASify after revised Terms take effect constitutes acceptance of the revised Terms to the extent permitted by applicable law.
+        Where required by law, we will provide notice of material changes. Your continued use of ScaleFlow after revised Terms take effect constitutes acceptance of the revised Terms to the extent permitted by applicable law.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         If you do not agree with revised Terms, you should stop using the Service and cancel any subscription you no longer wish to maintain.
@@ -421,10 +421,10 @@ export function Terms() {
       {/* 22. Governing Law and Disputes */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">22. Governing Law and Disputes</h2>
       <p className="text-slate-300 text-sm mb-3">
-        These Terms are subject to the laws applicable to EPRENEUR LTD and the operation of ROASify, without prejudice to mandatory legal protections that apply to you under applicable law.
+        These Terms are subject to the laws applicable to EPRENEUR LTD and the operation of ScaleFlow, without prejudice to mandatory legal protections that apply to you under applicable law.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        Any dispute arising from these Terms or your use of ROASify will be handled by the competent courts or dispute-resolution bodies determined under applicable law.
+        Any dispute arising from these Terms or your use of ScaleFlow will be handled by the competent courts or dispute-resolution bodies determined under applicable law.
       </p>
       <p className="text-slate-300 text-sm mb-6">
         Nothing in this section limits mandatory consumer rights or legal protections that cannot be waived by agreement.
@@ -442,16 +442,16 @@ export function Terms() {
       {/* 24. Entire Agreement */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">24. Entire Agreement</h2>
       <p className="text-slate-300 text-sm mb-3">
-        These Terms, together with the Privacy Policy, Refund & Cancellation Policy, and any additional terms expressly presented for specific features or purchases, form the agreement governing your use of ROASify, subject to applicable law.
+        These Terms, together with the Privacy Policy, Refund & Cancellation Policy, and any additional terms expressly presented for specific features or purchases, form the agreement governing your use of ScaleFlow, subject to applicable law.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        If a specific checkout term or mandatory Lemon Squeezy transaction term governs a payment or subscription matter, that term will apply to the extent relevant and legally controlling.
+        If a specific checkout term or mandatory Paddle transaction term governs a payment or subscription matter, that term will apply to the extent relevant and legally controlling.
       </p>
 
       {/* 25. Contact Information */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">25. Contact Information</h2>
       <p className="text-slate-300 text-sm mb-3">
-        If you have questions about these Terms or need assistance with ROASify, contact us at:
+        If you have questions about these Terms or need assistance with ScaleFlow, contact us at:
       </p>
       <div className="my-3 rounded-xl border border-white/10 bg-slate-900/50 p-4 text-sm text-slate-300 space-y-1">
         <p><strong className="text-slate-200">Company:</strong> EPRENEUR LTD</p>
