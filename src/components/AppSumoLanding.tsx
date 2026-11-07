@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createClient } from "@supabase/supabase-js";
 import {
@@ -38,6 +38,13 @@ export default function AppSumoLanding() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false); // Modal dyal Login
   const [isForgotModalOpen, setIsForgotModalOpen] = useState(false); // Modal dyal Forgot Password
   
+  // New Password Modal States
+  const [isNewPasswordModalOpen, setIsNewPasswordModalOpen] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [newPasswordLoading, setNewPasswordLoading] = useState(false);
+  const [newPasswordMsg, setNewPasswordMsg] = useState("");
+  const [newPasswordError, setNewPasswordError] = useState("");
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [licenseKey, setLicenseKey] = useState("");
@@ -55,6 +62,14 @@ export default function AppSumoLanding() {
   const [forgotLoading, setForgotLoading] = useState(false);
   const [forgotMsg, setForgotMsg] = useState("");
   const [forgotErrorMsg, setForgotErrorMsg] = useState("");
+
+  // Check URL hash for password recovery token on load
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash && hash.includes("type=recovery")) {
+      setIsNewPasswordModalOpen(true);
+    }
+  }, []);
 
   // دالة التنقل الفوري المحدثة لتفادي أخطاء Vercel والصفحة البيضاء
   const handleNavigation = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -191,6 +206,33 @@ export default function AppSumoLanding() {
       setForgotErrorMsg(err.message || "Failed to send reset link. Try again.");
     } finally {
       setForgotLoading(false);
+    }
+  };
+
+  // Function dyal Update / Set New Password
+  const handleUpdatePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setNewPasswordLoading(true);
+    setNewPasswordError("");
+    setNewPasswordMsg("");
+
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+
+      if (error) throw error;
+
+      setNewPasswordMsg("Password updated successfully! Redirecting...");
+      setTimeout(() => {
+        setIsNewPasswordModalOpen(false);
+        window.location.href = "https://scaleflow.site/appsumo";
+      }, 2000);
+    } catch (err: any) {
+      console.error(err);
+      setNewPasswordError(err.message || "Failed to update password.");
+    } finally {
+      setNewPasswordLoading(false);
     }
   };
 
@@ -1278,6 +1320,49 @@ export default function AppSumoLanding() {
                   &larr; Back to Sign In
                 </button>
               </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* NEW PASSWORD MODAL (Mli l-user ki-cliki 3la l-link d reset f email) */}
+      {isNewPasswordModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+          <div className="bg-[#0B0F19] border border-gray-800 rounded-3xl p-8 max-w-md w-full relative shadow-2xl">
+            <h3 className="text-2xl font-black text-white mb-2">Set New Password</h3>
+            <p className="text-gray-400 text-sm mb-6">Enter your new secure password below.</p>
+
+            <form onSubmit={handleUpdatePassword} className="space-y-4">
+              {newPasswordMsg && (
+                <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-3 rounded-xl text-xs font-semibold">
+                  {newPasswordMsg}
+                </div>
+              )}
+              {newPasswordError && (
+                <div className="bg-red-500/10 border border-red-500/30 text-red-400 p-3 rounded-xl text-xs font-semibold">
+                  {newPasswordError}
+                </div>
+              )}
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">New Password</label>
+                <input 
+                  type="password" 
+                  required
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="w-full bg-[#030712] border border-gray-800 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={newPasswordLoading}
+                className="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-extrabold rounded-xl transition-all shadow-lg shadow-blue-600/30 cursor-pointer mt-4 disabled:opacity-50"
+              >
+                {newPasswordLoading ? "Updating Password..." : "Update Password"}
+              </button>
             </form>
           </div>
         </div>
