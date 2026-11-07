@@ -1055,7 +1055,7 @@ export default function AppSumoLanding() {
           </div>
           <div className="mt-12 border-t border-white/5 pt-8 text-center">
             <p className="text-sm text-slate-500">
-              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Official AppSumo Lifetime Partner Offer. EPRENEUR LTD (UK Reg: 15935515).
+              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Official AppSumo Lifetime Partner Offer.
             </p>
           </div>
         </div>
