@@ -3,15 +3,15 @@ import { Link } from "react-router-dom";
 export default function AppSumoPrivacy() {
   return (
     <div className="min-h-screen bg-slate-950 text-white p-6 lg:p-16 max-w-4xl mx-auto font-sans leading-relaxed selection:bg-blue-500/30">
-      <h1 className="text-3xl font-bold mb-2">Privacy Policy</h1>
+      <h1 className="text-3xl font-bold mb-2">Privacy Policy - AppSumo Lifetime Partner</h1>
       <p className="text-sm text-slate-400 mb-8">Last Updated: October 28, 2026</p>
 
       {/* 1. Introduction */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">1. Introduction</h2>
       <p className="text-slate-300 text-sm mb-3">
-        Welcome to ScaleFlow (&ldquo;ScaleFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;).
+        Welcome to ScaleFlow (&ldquo;ScaleFlow,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;), operated by EPRENEUR LTD, a company registered in the United Kingdom.
       </p>
-      
+
       <div className="my-4 rounded-xl border border-white/10 bg-slate-900/50 p-4 text-sm text-slate-300 space-y-1">
         <p className="font-semibold text-white mb-2">Company Information</p>
         <p><strong className="text-slate-200">Company Name:</strong> EPRENEUR LTD</p>
@@ -21,240 +21,155 @@ export default function AppSumoPrivacy() {
       </div>
 
       <p className="text-slate-300 text-sm mb-3">
-        ScaleFlow is a web-based application designed to help users analyze Facebook Ads campaign data, evaluate advertising performance, identify potential issues, and generate campaign insights and reports.
+        ScaleFlow is an AI-powered web application designed to help media buyers and performance marketers analyze Facebook Ads campaign data, evaluate net profit margins, identify budget bleed, and generate actionable financial verdicts.
       </p>
       <p className="text-slate-300 text-sm mb-3">
-        This Privacy Policy explains what information we collect, how we use it, how it is processed and protected, and what rights you may have regarding your information when you use our website and services.
+        This Privacy Policy explains what information we collect, how we process and protect it, and your rights regarding your personal data when using ScaleFlow under our AppSumo Lifetime Deal offering.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        By accessing or using ScaleFlow, you acknowledge that you have read this Privacy Policy.
+        By creating an account, redeeming an AppSumo license key, or using ScaleFlow, you acknowledge that you have read and understood this Privacy Policy.
       </p>
 
       {/* 2. Information We Collect */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">2. Information We Collect</h2>
       <p className="text-slate-300 text-sm mb-4">
-        Depending on how you use ScaleFlow, we may collect the following categories of information.
+        Depending on your interactions with ScaleFlow, we collect the following categories of information.
       </p>
 
       <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.1 Account Information</h3>
       <p className="text-slate-300 text-sm mb-2">
-        When you create an account, we may collect information such as:
+        When you create an account to activate your AppSumo license, we collect information such as:
       </p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
-        <li>Name</li>
         <li>Email address</li>
-        <li>Authentication information required to create and access your account</li>
-        <li>Account identifiers and related account information</li>
+        <li>Password (encrypted and managed securely)</li>
+        <li>Authentication identifiers required to maintain your active account session</li>
       </ul>
       <p className="text-slate-300 text-sm mb-4">
-        If you register or sign in using Google, certain account information may be provided by Google according to your authentication settings and permissions.
+        If you sign in using Google OAuth, authentication details are handled securely according to your Google permissions.
       </p>
 
-      <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.2 Subscription and Payment Information</h3>
+      <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.2 AppSumo License & Redemption Information</h3>
       <p className="text-slate-300 text-sm mb-2">
-        If you purchase an AppSumo lifetime deal, payment and billing information is processed securely by AppSumo.
+        When activating your lifetime access, we verify and store details regarding your AppSumo purchase, including:
       </p>
-      <p className="text-slate-300 text-sm mb-2">
-        We may receive limited information about your subscription or license tier, such as your status, billing plan, transaction status, and customer identifier, to manage your access to ScaleFlow.
-      </p>
+      <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
+        <li>Submitted AppSumo license key (e.g., AS-XXXX-YYYY-ZZZZ)</li>
+        <li>Assigned Tier Plan level (Tier 1, Tier 2, or Tier 3)</li>
+        <li>Redemption status and activation timestamp</li>
+      </ul>
       <p className="text-slate-300 text-sm mb-4">
-        Your payment card details are handled by AppSumo according to its own privacy and security practices. ScaleFlow does not store complete payment card details on its own servers.
+        Financial transactions and payment processing for AppSumo deals are conducted exclusively on AppSumo&apos;s platform. ScaleFlow does not collect or store credit card details or payment billing information.
       </p>
 
       <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.3 Facebook Ads Campaign Data</h3>
       <p className="text-slate-300 text-sm mb-2">
-        You may provide Facebook Ads campaign data by uploading a supported file or entering or pasting data into the application, depending on the available features.
+        You may upload Facebook Ads CSV exports or paste campaign data into ScaleFlow for AI profitability auditing.
       </p>
       <p className="text-slate-300 text-sm mb-2">
-        This data may contain advertising metrics such as spend, impressions, clicks, purchases, revenue, and other campaign performance information.
+        This data may contain metrics such as spend, impressions, clicks, purchases, ROAS, CPA, and custom product COGS figures.
       </p>
-      <p className="text-slate-300 text-sm mb-2">
-        The campaign data you submit for analysis is processed locally within your browser. ScaleFlow does not upload this submitted campaign data to its servers or transmit it to external services for analysis.
-      </p>
-      <p className="text-slate-300 text-sm mb-4">
-        Please ensure that any data you provide is appropriate for your use of ScaleFlow and that you have the necessary rights or permissions to use it.
+      <p className="text-slate-300 text-sm mb-4 font-semibold text-blue-300">
+        🔒 Local Browser Processing: All uploaded campaign CSV data is processed locally within your client browser session. ScaleFlow does not transmit or permanently store your raw ad export files on external servers for analysis.
       </p>
 
-      <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.4 Technical and Usage Information</h3>
-      <p className="text-slate-300 text-sm mb-2">
-        When you access the website, certain technical information may be processed by the website infrastructure or service providers. Depending on the services and configurations in use, this may include information such as browser type, device information, basic diagnostic data, and security-related logs.
-      </p>
+      <h3 className="text-lg font-medium mt-4 mb-2 text-white">2.4 Technical & Usage Data</h3>
       <p className="text-slate-300 text-sm mb-6">
-        We use such information only where necessary for purposes such as operating the website, maintaining security, troubleshooting technical issues, and improving service reliability.
+        Basic technical information (such as browser type, basic device information, and security logs) may be processed strictly for system security, anti-fraud checks, and preventing code redemption abuse.
       </p>
 
       {/* 3. Account Registration and Authentication */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">3. Account Registration and Authentication</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        ScaleFlow uses Supabase Authentication to support account registration and sign-in.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        You may be able to create an account using your name, email address, and password, or sign in using Google if that option is available.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        Authentication information is processed by the authentication provider to verify your identity and maintain your account session. We use the information necessary to manage account access and provide the service.
+      <p className="text-slate-300 text-sm mb-3">
+        ScaleFlow utilizes Supabase Authentication to manage user registration, password encryption, and secure sign-ins.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Your account information is handled separately from the Facebook Ads campaign data that you submit for local browser-based analysis.
+        Authentication details are stored separately from local campaign audit data to preserve privacy and session security.
       </p>
 
       {/* 4. How We Use Information */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">4. How We Use Information</h2>
       <p className="text-slate-300 text-sm mb-2">
-        We may use information collected through ScaleFlow to:
+        We use collected information solely to:
       </p>
-      <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
-        <li>Create and manage user accounts.</li>
-        <li>Authenticate users and maintain secure access.</li>
-        <li>Manage AppSumo lifetime licenses and verify access status.</li>
-        <li>Provide access to features available under your tier.</li>
-        <li>Respond to support requests and user inquiries.</li>
-        <li>Maintain website functionality, security, and reliability.</li>
-        <li>Diagnose technical problems and prevent misuse.</li>
-        <li>Comply with applicable legal obligations.</li>
+      <ul className="list-disc pl-5 text-slate-300 text-sm mb-6 space-y-1">
+        <li>Create and maintain your lifetime user profile.</li>
+        <li>Verify and bind AppSumo license keys to appropriate tier limits.</li>
+        <li>Provide access to feature suites (e.g., Creative Fatigue Predictor, PDF Export Reports).</li>
+        <li>Deliver customer support regarding account access or license queries.</li>
+        <li>Ensure system security and prevent unauthorized license key resale or sharing.</li>
       </ul>
-      <p className="text-slate-300 text-sm mb-6">
-        We do not use your submitted Facebook Ads campaign data for server-side analysis. That data is processed locally in your browser to generate the results you request.
-      </p>
 
       {/* 5. Cookies and Similar Technologies */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">5. Cookies and Similar Technologies</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        ScaleFlow and its service providers may use cookies, browser storage, or similar technologies where necessary to support authentication, maintain sessions, remember relevant settings, protect the website, or provide essential functionality.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        The specific technologies used may depend on the website configuration and the services enabled.
-      </p>
       <p className="text-slate-300 text-sm mb-6">
-        You can manage cookies through your browser settings. Disabling certain cookies or browser storage may affect your ability to sign in or use some features.
+        ScaleFlow uses essential cookies and browser storage strictly required for keeping you signed in and preserving user interface preferences. We do not sell tracking cookies to third-party ad networks.
       </p>
 
       {/* 6. Data Processing, Storage, and Retention */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">6. Data Processing, Storage, and Retention</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        ScaleFlow processes the Facebook Ads campaign data you provide directly within your browser to generate campaign performance analyses, metrics, insights, and reports.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        Your submitted campaign data is processed locally in your browser and is not uploaded to ScaleFlow servers or transmitted to external services by ScaleFlow for analysis. We do not store your submitted campaign data as persistent campaign records.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        The sample campaign data displayed in ScaleFlow is predefined demonstration data included in the application. It is separate from the campaign data you submit for analysis.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        Account registration and authentication information are handled separately through Supabase Authentication. This account information is distinct from the Facebook Ads campaign data processed locally in your browser.
+      <p className="text-slate-300 text-sm mb-3">
+        Account credentials and tier access records are retained for the duration of your active AppSumo lifetime account to ensure continuous service availability.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        Information associated with your account, subscription, payments, and technical operation may be retained for as long as reasonably necessary to provide the service, manage your subscription, maintain security, resolve disputes, and comply with applicable legal obligations. The retention practices of third-party service providers are governed by their respective policies.
+        Ad export data remains inside your browser environment and is cleared upon ending your session or resetting the application dashboard.
       </p>
 
       {/* 7. Third-Party Service Providers */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">7. Third-Party Service Providers</h2>
       <p className="text-slate-300 text-sm mb-2">
-        ScaleFlow relies on certain third-party providers to support its operations. Depending on the features you use and the website configuration, these may include:
+        We integrate with select infrastructure providers to operate ScaleFlow:
       </p>
-      <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
-        <li><strong className="text-white">Supabase:</strong> for account authentication and related authentication services.</li>
-        <li><strong className="text-white">Google:</strong> for Google sign-in, if you choose to use that option.</li>
-        <li><strong className="text-white">AppSumo:</strong> for lifetime deal distribution and verification.</li>
-        <li><strong className="text-white">Website hosting and infrastructure providers:</strong> to make the website available and maintain its technical operation.</li>
+      <ul className="list-disc pl-5 text-slate-300 text-sm mb-6 space-y-1">
+        <li><strong className="text-white">Supabase:</strong> Cloud database & authentication infrastructure.</li>
+        <li><strong className="text-white">Google OAuth:</strong> Optional single sign-in integration.</li>
+        <li><strong className="text-white">AppSumo:</strong> Official lifetime distribution partner for code validation.</li>
+        <li><strong className="text-white">Vercel:</strong> Web application hosting and CDN infrastructure.</li>
       </ul>
-      <p className="text-slate-300 text-sm mb-2">
-        These providers may process information necessary to perform their services. Their processing of personal information is governed by their respective privacy policies and terms.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        ScaleFlow does not transmit your submitted Facebook Ads campaign data to these providers for analysis.
-      </p>
-      <p className="text-slate-300 text-sm mb-6">
-        We encourage you to review the relevant third-party privacy policies before using their services.
-      </p>
 
       {/* 8. Data Security */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. Data Security</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        We take reasonable measures to protect the information associated with ScaleFlow against unauthorized access, misuse, alteration, or disclosure.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        These measures may include the use of authentication services, access controls, and security practices appropriate to the website&apos;s operation.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        However, no website, internet transmission, or electronic storage method can be guaranteed to be completely secure. We cannot guarantee absolute security.
-      </p>
       <p className="text-slate-300 text-sm mb-6">
-        You are responsible for maintaining the confidentiality of your login credentials and for using a secure device and browser when accessing your account.
+        We implement industry-standard encryption protocols (HTTPS, SSL, database row-level security) to protect account data against unauthorized access or breaches.
       </p>
 
       {/* 9. Data Sharing and Disclosure */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">9. Data Sharing and Disclosure</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        We do not sell your personal information.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        We may share limited information when necessary with service providers that support account authentication, subscription management, payments, website hosting, and security, as described in this Privacy Policy.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        We may also disclose information where required by law, where necessary to respond to valid legal requests, to protect the rights and security of ScaleFlow or its users, or to address suspected fraud or abuse.
-      </p>
       <p className="text-slate-300 text-sm mb-6">
-        Your submitted Facebook Ads campaign data is processed locally in your browser and is not shared with external parties by ScaleFlow for analysis.
+        We do not sell, rent, or trade your personal data to third parties. Information is only disclosed if required by law or to protect legal company rights under EPRENEUR LTD.
       </p>
 
       {/* 10. Your Privacy Rights */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">10. Your Privacy Rights</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        Depending on your location and applicable law, you may have rights regarding your personal information, which may include the right to:
-      </p>
-      <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
-        <li>Request access to personal information associated with your account.</li>
-        <li>Request correction of inaccurate personal information.</li>
-        <li>Request deletion of your account or personal information, subject to applicable legal and operational requirements.</li>
-        <li>Object to or request restrictions on certain processing activities where applicable.</li>
-        <li>Withdraw consent where processing is based on consent.</li>
-        <li>Submit a privacy-related complaint to the relevant data protection authority.</li>
-      </ul>
-      <p className="text-slate-300 text-sm mb-2">
-        To make a privacy-related request, contact us using the email address provided in the Contact section below.
+      <p className="text-slate-300 text-sm mb-3">
+        Subject to applicable UK GDPR and data protection laws, you have the right to request access to your account profile, request corrections, or request total account deletion.
       </p>
       <p className="text-slate-300 text-sm mb-6">
-        We may need to verify your identity before responding to certain requests. Some information may need to be retained where required by law or where a legitimate operational or legal reason applies.
+        To exercise any data rights, please email us directly at <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a>.
       </p>
 
       {/* 11. Children's Privacy */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">11. Children&apos;s Privacy</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        ScaleFlow is not intended for children who are below the minimum age required to use the service under applicable law.
-      </p>
       <p className="text-slate-300 text-sm mb-6">
-        We do not knowingly collect personal information from children in violation of applicable legal requirements. If you believe a child has provided personal information to us inappropriately, please contact us so that we can review the matter and take appropriate action.
+        ScaleFlow is designed strictly for business professionals and media buyers aged 18 and older. We do not knowingly collect data from minors.
       </p>
 
       {/* 12. International Data Processing */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">12. International Data Processing</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        ScaleFlow and its third-party service providers may operate in different countries. As a result, account, subscription, payment, or technical information may be processed in countries other than the country where you live, subject to the applicable providers&apos; practices and relevant legal requirements.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        Where required, appropriate safeguards will be applied to international transfers of personal information.
-      </p>
       <p className="text-slate-300 text-sm mb-6">
-        The Facebook Ads campaign data you submit for analysis is processed locally in your browser and is not transmitted to external services by ScaleFlow for analysis.
+        Account records managed by EPRENEUR LTD may be processed on secure cloud servers complying with international standard data protection clauses.
       </p>
 
       {/* 13. Changes to This Privacy Policy */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">13. Changes to This Privacy Policy</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        We may update this Privacy Policy from time to time to reflect changes in ScaleFlow, our service providers, our practices, or applicable legal requirements.
-      </p>
-      <p className="text-slate-300 text-sm mb-2">
-        When we make changes, we will update the &ldquo;Last Updated&rdquo; date at the top of this page. Where required by law, we will provide additional notice of significant changes.
-      </p>
       <p className="text-slate-300 text-sm mb-6">
-        Your continued use of ScaleFlow after an updated Privacy Policy becomes effective indicates your acknowledgment of the revised policy, to the extent permitted by applicable law.
+        We reserve the right to update this policy as feature updates occur. Revised terms will reflect an updated timestamp at the top of this document.
       </p>
 
       {/* 14. Contact Us */}
       <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">14. Contact Us</h2>
-      <p className="text-slate-300 text-sm mb-2">
-        If you have questions about this Privacy Policy or wish to make a privacy-related request, contact us at:
+      <p className="text-slate-300 text-sm mb-3">
+        If you have questions regarding this Privacy Policy or AppSumo lifetime data management, reach out to us:
       </p>
       <div className="my-3 rounded-xl border border-white/10 bg-slate-900/50 p-4 text-sm text-slate-300 space-y-1">
         <p><strong className="text-slate-200">Company:</strong> EPRENEUR LTD</p>
@@ -262,9 +177,6 @@ export default function AppSumoPrivacy() {
         <p><strong className="text-slate-200">Registered Address:</strong> 20 Wenlock Road, London, United Kingdom, N1 7GU</p>
         <p><strong className="text-slate-200">Support Email:</strong> <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a></p>
       </div>
-      <p className="text-slate-300 text-sm mb-6">
-        <span className="text-slate-400 text-xs">Please use this email address for privacy questions, account-related requests, or concerns about how information is handled.</span>
-      </p>
 
       {/* Back to AppSumo Offer Button */}
       <div className="mt-12 pt-6 border-t border-white/10">
