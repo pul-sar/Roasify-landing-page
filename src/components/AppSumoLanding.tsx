@@ -87,7 +87,7 @@ export default function AppSumoLanding() {
     try {
       const cleanKey = licenseKey.trim().toUpperCase();
 
-      // 1. T-t-2kd mn al-code f table appsumo_codes
+      // 1. التحقق من الكود في جدول appsumo_codes وجلب الـ Tier الحقيقي
       const { data: codeData, error: codeErr } = await supabase
         .from("appsumo_codes")
         .select("tier, is_used")
@@ -101,7 +101,9 @@ export default function AppSumoLanding() {
         throw new Error("This license key has already been activated.");
       }
 
-      // 2. Création d'compte f Supabase Auth
+      const planTier = codeData.tier; // سيجلب مثلاً tier_1 أو tier_2 أو tier_3
+
+      // 2. إنشاء حساب جديد في Supabase Auth
       const { data: authData, error: authErr } = await supabase.auth.signUp({
         email,
         password,
@@ -111,7 +113,7 @@ export default function AppSumoLanding() {
       const userId = authData.user?.id;
       if (!userId) throw new Error("Could not create user account.");
 
-      // 3. Update status d-code l USED
+      // 3. تحديث حالة الكود في appsumo_codes لكي يصبح مستعملاً (is_used = true)
       const { error: updateCodeErr } = await supabase
         .from("appsumo_codes")
         .update({ is_used: true })
@@ -119,19 +121,33 @@ export default function AppSumoLanding() {
 
       if (updateCodeErr) throw updateCodeErr;
 
-      // 4. Update/Upsert f-profile d-user m3a al-Tier
+      // 4. التسجيل في الجدول الجديد appsumo_profiles (الذي قمت بإنشائه)
+      const { error: appsumoProfileErr } = await supabase
+        .from("appsumo_profiles")
+        .upsert({
+          user_id: userId,
+          email: email,
+          license_key: cleanKey,
+          plan_tier: planTier,
+          status: "active",
+          redemption_date: new Date().toISOString(),
+        });
+
+      if (appsumoProfileErr) throw appsumoProfileErr;
+
+      // 5. التحديث الاحتياطي في profiles العادي (لضمان توافق النظام الأساسي)
       const { error: profileErr } = await supabase
         .from("profiles")
         .upsert({
           id: userId,
           email: email,
-          appsumo_tier: codeData.tier,
+          appsumo_tier: planTier,
           updated_at: new Date().toISOString(),
         });
 
       if (profileErr) throw profileErr;
 
-      // 5. Success + Redirect l Dashboard d Platform
+      // 6. النجاح والتوجه إلى Dashboard المنصة
       setSuccess(true);
       setTimeout(() => {
         window.location.href = "https://platform.scaleflow.site/";
