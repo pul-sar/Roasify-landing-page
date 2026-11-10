@@ -42,16 +42,17 @@ export function Hero() {
 
   return (
     <>
-      {/* HERO SECTION */}
+      {/* HERO SECTION - Optimized with High-Volume & High-Intent Keywords */}
       <section className="relative mx-auto max-w-7xl px-6 pt-20 pb-12 lg:px-8 lg:pt-28">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
               <Sparkles className="h-3.5 w-3.5" />
-              AI-Powered Facebook Ads Audit & Profit Intelligence
+              Real-Time Ad Fatigue Detection & Profit Intelligence
             </span>
           </motion.div>
 
+          {/* H1 - Primary High-Volume Keyword */}
           <motion.h1
             variants={fadeUp}
             initial="hidden"
@@ -59,9 +60,10 @@ export function Hero() {
             transition={{ delay: 0.1 }}
             className="mt-6 font-serif text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl"
           >
-            Clear Net Profit Verdicts For Media Buyers & Agencies.
+            The Ultimate <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Facebook Ads Analytics Software</span>
           </motion.h1>
 
+          {/* H2 - Secondary High-Intent Keywords */}
           <motion.p
             variants={fadeUp}
             initial="hidden"
@@ -69,7 +71,7 @@ export function Hero() {
             transition={{ delay: 0.2 }}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-400"
           >
-            Upload your Facebook Ads exports, let our AI Profit Engine factor in true COGS, and get instant financial verdicts: Scale, Optimize, or Kill.
+            ScaleFlow is the powerful <strong>E-commerce Profit Tracker</strong> and <strong>ROAS Tracking Software</strong> built to stop ad spend bleed, automate true net margins, and scale your brand.
           </motion.p>
 
           <motion.div
@@ -101,7 +103,7 @@ export function Hero() {
           </motion.p>
         </div>
 
-        {/* REAL PRODUCT PREVIEW MOKAMAL B 3 DYAL LES CAMPAGNES */}
+        {/* REAL PRODUCT PREVIEW */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -215,7 +217,7 @@ export function Hero() {
         </motion.div>
       </section>
 
-      {/* PROBLEM SECTION / Stop Scaling Losses */}
+      {/* PROBLEM SECTION */}
       <section id="features" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -246,7 +248,7 @@ export function Hero() {
           ))}
         </div>
 
-        {/* AI Creative Fatigue Analysis Section */}
+        {/* AI Creative Fatigue Analysis */}
         <div className="mt-12 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
             <div className="flex gap-2">
@@ -328,7 +330,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* AI Budget Bleed Protection Section */}
+        {/* AI Budget Bleed Protection */}
         <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-white/5 bg-slate-950/60 px-4 py-3">
             <div className="flex gap-2">
@@ -508,7 +510,7 @@ export function Hero() {
         </div>
       </section>
 
-      {/* AI-Driven Financial Verdicts For Every Campaign */}
+      {/* AI-Driven Financial Verdicts */}
       <section className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -594,7 +596,7 @@ export function Hero() {
       {/* TESTIMONIALS SECTION */}
       <Testimonials />
 
-      {/* PRICING SECTION - DYNAMICALLY SWITCHES BETWEEN MONTHLY & ANNUAL PLANS */}
+      {/* PRICING SECTION - Updated with Clean ScaleFlow Branding & High-Ticket Positioning */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -632,12 +634,12 @@ export function Hero() {
           </div>
         </div>
 
-        {/* PLANS GRID (CHANGES BASED ON MONTHLY OR ANNUAL TOGGLE) */}
+        {/* PLANS GRID */}
         <div className={`mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl items-stretch ${isAnnual ? 'lg:grid-cols-2 max-w-5xl' : 'lg:grid-cols-3'}`}>
           
           {!isAnnual ? (
             <>
-              {/* 1. STARTER PLAN ($59/mo - Monthly) */}
+              {/* 1. STARTER PLAN ($59/mo) */}
               <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-slate-700">
                 <div>
                   <h3 className="text-xl font-semibold text-white">Starter Media Buyer</h3>
@@ -679,7 +681,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 2. PRO PLAN MONTHLY ($99/mo - Monthly) */}
+              {/* 2. PRO PLAN MONTHLY ($99/mo) */}
               <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-blue-500/30">
                 <div>
                   <h3 className="text-xl font-semibold text-white">ScaleFlow Pro Monthly</h3>
@@ -726,7 +728,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 3. SCALE PLAN MONTHLY ($149/mo - Monthly) */}
+              {/* 3. SCALE PLAN MONTHLY ($249/mo - High Ticket Agency Positioning) */}
               <div className="relative overflow-hidden rounded-2xl border border-purple-500/60 shadow-purple-500/20 ring-1 ring-purple-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
                 <div className="absolute top-0 right-0">
                   <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
@@ -737,14 +739,14 @@ export function Hero() {
                 <div>
                   <h3 className="text-xl font-semibold text-white">Scale / Agency Plan</h3>
                   <div className="mt-4 flex items-baseline gap-1">
-                    <span className="font-serif text-5xl font-bold text-white">$149</span>
+                    <span className="font-serif text-5xl font-bold text-white">$249</span>
                     <span className="text-lg text-slate-400">/ mo</span>
                   </div>
                   <p className="mt-1 text-sm text-slate-500">Billed monthly</p>
                   
                   <ul className="mt-8 space-y-4">
                     {[
-                      "Full access to ROASify Enterprise Suite",
+                      "Full access to ScaleFlow Enterprise Suite",
                       "Up to 50 Active Ad Accounts & Client Stores",
                       "AI Creative Fatigue & Burnout Predictor",
                       "Interactive AI Verdict Logic & Deep Explanations",
@@ -785,7 +787,7 @@ export function Hero() {
             </>
           ) : (
             <>
-              {/* 1. PRO PLAN ANNUAL ($79/mo - Annual) */}
+              {/* 1. PRO PLAN ANNUAL ($79/mo) */}
               <div className="relative overflow-hidden rounded-2xl border border-blue-500/60 shadow-blue-500/20 ring-1 ring-blue-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
                 <div className="absolute top-0 right-0">
                   <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-blue-500 to-blue-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
@@ -844,7 +846,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 2. SCALE PLAN ANNUAL ($119/mo - Annual) */}
+              {/* 2. SCALE PLAN ANNUAL ($219/mo - High Ticket Agency Annual) */}
               <div className="relative overflow-hidden rounded-2xl border border-purple-500/60 shadow-purple-500/20 ring-1 ring-purple-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
                 <div className="absolute top-0 right-0">
                   <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
@@ -855,14 +857,14 @@ export function Hero() {
                 <div>
                   <h3 className="text-xl font-semibold text-white">Scale / Agency Plan</h3>
                   <div className="mt-4 flex items-baseline gap-1">
-                    <span className="font-serif text-5xl font-bold text-white">$119</span>
+                    <span className="font-serif text-5xl font-bold text-white">$219</span>
                     <span className="text-lg text-slate-400">/ mo</span>
                   </div>
-                  <p className="mt-1 text-sm text-slate-500">Billed annually at $1,428/year</p>
+                  <p className="mt-1 text-sm text-slate-500">Billed annually at $2,628/year</p>
                   
                   <ul className="mt-8 space-y-4">
                     {[
-                      "Full access to ROASify Enterprise Suite",
+                      "Full access to ScaleFlow Enterprise Suite",
                       "Up to 50 Active Ad Accounts & Client Stores",
                       "AI Creative Fatigue & Burnout Predictor",
                       "Interactive AI Verdict Logic & Deep Explanations",
@@ -873,7 +875,7 @@ export function Hero() {
                       "Executive PDF Report Customization & Printing",
                       "Unlimited CSV Data Exports",
                       "Full Team Access & Collaboration",
-                      "Save $360 compared with monthly billing",
+                      "Save $360+ compared with monthly billing",
                       "3-Year Data Archive Range",
                       "VIP Priority Support & Direct Assistance",
                     ].map((feature) => (
