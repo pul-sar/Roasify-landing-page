@@ -10,7 +10,7 @@ const fadeUp = {
 const testimonials = [
   {
     quote:
-      "Managing $1M+ ad spend across 12 clients was spreadsheet hell. ROASify's AI Net Margin dashboard gave our agency exact COGS clarity and automated verdicts to scale profitably.",
+      "Managing $1M+ ad spend across 12 clients was spreadsheet hell. ScaleFlow's AI Net Margin dashboard gave our agency exact COGS clarity and automated verdicts to scale profitably.",
     name: "Marcus Vance",
     title: "Lead Media Buyer at ScaleFlow Agency",
     image:
@@ -61,7 +61,7 @@ export function Testimonials() {
           Loved by performance marketers worldwide.
         </h2>
         <p className="mt-4 text-lg text-slate-400">
-          See how agencies and e-commerce founders are scaling Facebook Ads profitably with ROASify AI.
+          See how agencies and e-commerce founders are scaling Facebook Ads profitably with ScaleFlow.
         </p>
       </motion.div>
 
