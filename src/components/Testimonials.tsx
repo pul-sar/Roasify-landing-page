@@ -12,7 +12,7 @@ const testimonials = [
     quote:
       "Managing $1M+ ad spend across 12 clients was spreadsheet hell. ScaleFlow's AI Net Margin dashboard gave our agency exact COGS clarity and automated verdicts to scale profitably.",
     name: "Marcus Vance",
-    title: "Lead Media Buyer at ScaleFlow Agency",
+    title: "Media Buyer & Agency Founder",
     image:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=128&h=128&fit=crop&crop=faces&q=80",
     date: "Posted 5 days ago",
