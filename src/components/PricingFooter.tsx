@@ -11,7 +11,7 @@ export function PricingFooter() {
   const handleBuyNow = (e: React.MouseEvent) => {
     e.preventDefault();
     window.history.pushState({}, "", "/signup");
-    window.dispatchEvent(new PopStateEvent("popstate"));
+    window.dispatchEvent(new Event("popstate"));
   };
 
   return (
@@ -74,7 +74,7 @@ export function PricingFooter() {
               <Button
                 onClick={handleBuyNow}
                 className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
-                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)"}}
               >
                 Buy Now
                 <ArrowRight className="ml-2 h-4 w-4" />
