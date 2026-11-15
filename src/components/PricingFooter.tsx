@@ -11,7 +11,7 @@ export function PricingFooter() {
   const handleBuyNow = (e: React.MouseEvent) => {
     e.preventDefault();
     window.history.pushState({}, "", "/signup");
-    window.dispatchEvent(new Event("popstate"));
+    window.dispatchEvent(new PopStateEvent("popstate"));
   };
 
   return (
@@ -37,7 +37,7 @@ export function PricingFooter() {
         >
           <div className="relative overflow-hidden rounded-2xl border border-blue-500/30 bg-slate-900/60 p-8 text-center shadow-2xl shadow-blue-500/10 backdrop-blur-xl">
             <div className="relative">
-              <h3 className="text-xl font-semibold text-white">ScaleFlow Pro</h3>
+              <h3 className="text-xl font-semibold text-white">ROASify Pro</h3>
               <div className="mt-4 flex items-baseline justify-center gap-1">
                 <span className="font-serif text-5xl font-bold text-white">$99</span>
                 <span className="text-lg font-medium text-slate-400">/ month</span>
@@ -74,7 +74,7 @@ export function PricingFooter() {
               <Button
                 onClick={handleBuyNow}
                 className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
-                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)"}}
+                style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
                 Buy Now
                 <ArrowRight className="ml-2 h-4 w-4" />
@@ -97,7 +97,7 @@ export function PricingFooter() {
                   <TrendingUp className="h-5 w-5 text-white" strokeWidth={2.5} />
                 </div>
                 <span className="font-serif text-xl font-bold tracking-tight text-white">
-                  Scale<span className="text-blue-400">flow</span>
+                  ROAS<span className="text-blue-400">ify</span>
                 </span>
               </a>
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
@@ -132,7 +132,7 @@ export function PricingFooter() {
 
           <div className="mt-12 border-t border-white/5 pt-8 text-center">
             <p className="text-xs text-slate-500">
-              © {new Date().getFullYear()} ScaleFlow. All rights reserved.
+              © {new Date().getFullYear()} ROASify. All rights reserved.
             </p>
           </div>
         </div>
