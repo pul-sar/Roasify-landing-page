@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
@@ -21,6 +21,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Testimonials } from "@/components/Testimonials";
 
+// Define Paddle for TypeScript
+declare global {
+  interface Window {
+    Paddle?: any;
+  }
+}
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
@@ -30,14 +37,42 @@ export function Hero() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isAnnual, setIsAnnual] = useState(false); // Toggle for Monthly / Annual Plans
 
+  useEffect(() => {
+    // Initialize Paddle in sandbox mode
+    if (window.Paddle) {
+      window.Paddle.Environment.set("sandbox");
+      window.Paddle.Initialize({
+        token: import.meta.env.VITE_PADDLE_CLIENT_TOKEN,
+        eventCallback: function (data: any) {
+          if (data.name === "checkout.completed") {
+            const customerEmail = data.data?.customer?.email || "";
+            window.location.href = `/signup?email=${encodeURIComponent(customerEmail)}&paid=true`;
+          }
+        },
+      });
+    }
+  }, []);
+
   const handleStartTrial = () => {
     window.history.pushState({}, "", "/signup");
     window.dispatchEvent(new Event("popstate"));
   };
 
   const handleBuyNow = () => {
-    window.history.pushState({}, "", "/signup");
-    window.dispatchEvent(new Event("popstate"));
+    if (window.Paddle) {
+      window.Paddle.Checkout.open({
+        items: [
+          {
+            priceId: import.meta.env.VITE_PADDLE_PRICE_ID || "pri_01m7g7t5nd4z9r0vv62v97qgrx",
+            quantity: 1,
+          },
+        ],
+      });
+    } else {
+      console.error("Paddle script not loaded yet");
+      window.history.pushState({}, "", "/signup");
+      window.dispatchEvent(new Event("popstate"));
+    }
   };
 
   return (
@@ -681,7 +716,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 2. PRO PLAN MONTHLY ($99/mo) */}
+              {/* 2. PRO PLAN MONTHLY ($99/mo) - TRIGGERS PADDLE CHECKOUT */}
               <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-blue-500/30">
                 <div>
                   <h3 className="text-xl font-semibold text-white">ScaleFlow Pro Monthly</h3>
@@ -721,10 +756,14 @@ export function Hero() {
                   <Button
                     size="lg"
                     onClick={handleBuyNow}
-                    className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
+                    className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer shadow-lg shadow-blue-500/30"
                   >
                     Choose Monthly
                   </Button>
+                  <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
+                    <Lock className="h-3 w-3" />
+                    Secure checkout powered by Paddle
+                  </p>
                 </div>
               </div>
 
