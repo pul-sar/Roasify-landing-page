@@ -1,14 +1,6 @@
-import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Check, ArrowRight, TrendingUp, Sparkles, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-// تعريف Paddle لـ TypeScript
-declare global {
-  interface Window {
-    Paddle?: any;
-  }
-}
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -16,37 +8,10 @@ const fadeUp = {
 };
 
 export function PricingFooter() {
-  useEffect(() => {
-    // تهيئة Paddle في وضع التجربة (Sandbox)
-    if (window.Paddle) {
-      window.Paddle.Environment.set("sandbox");
-      window.Paddle.Initialize({
-        token: import.meta.env.VITE_PADDLE_CLIENT_TOKEN,
-        eventCallback: function (data: any) {
-          // فاش يكمل الدفع بنجاح، كيديه يصاوب الحساب أو يدخل للمنصة
-          if (data.name === "checkout.completed") {
-            const customerEmail = data.data?.customer?.email || "";
-            window.location.href = `/signup?email=${encodeURIComponent(customerEmail)}&paid=true`;
-          }
-        },
-      });
-    }
-  }, []);
-
   const handleBuyNow = (e: React.MouseEvent) => {
     e.preventDefault();
-    if (window.Paddle) {
-      window.Paddle.Checkout.open({
-        items: [
-          {
-            priceId: import.meta.env.VITE_PADDLE_PRICE_ID || "pri_01m7g7t5nd4z9r0vv62v97qgrx",
-            quantity: 1,
-          },
-        ],
-      });
-    } else {
-      console.error("Paddle script not loaded yet");
-    }
+    window.history.pushState({}, "", "/signup");
+    window.dispatchEvent(new PopStateEvent("popstate"));
   };
 
   return (
@@ -72,12 +37,13 @@ export function PricingFooter() {
         >
           <div className="relative overflow-hidden rounded-2xl border border-blue-500/30 bg-slate-900/60 p-8 text-center shadow-2xl shadow-blue-500/10 backdrop-blur-xl">
             <div className="relative">
-              <h3 className="text-xl font-semibold text-white">ROASify Pro</h3>
+              <h3 className="text-xl font-semibold text-white">ScaleFlow Pro</h3>
               <div className="mt-4 flex items-baseline justify-center gap-1">
                 <span className="font-serif text-5xl font-bold text-white">$99</span>
                 <span className="text-lg font-medium text-slate-400">/ month</span>
               </div>
-
+              
+              {/* Added 1 User indicator */}
               <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-slate-800/80 px-3 py-1 text-xs font-medium text-blue-300 border border-blue-500/20">
                 <User className="h-3.5 w-3.5 text-blue-400" />
                 <span>For 1 User / Seat</span>
@@ -131,7 +97,7 @@ export function PricingFooter() {
                   <TrendingUp className="h-5 w-5 text-white" strokeWidth={2.5} />
                 </div>
                 <span className="font-serif text-xl font-bold tracking-tight text-white">
-                  ROAS<span className="text-blue-400">ify</span>
+                  Scale<span className="text-blue-400">flow</span>
                 </span>
               </a>
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
@@ -166,7 +132,7 @@ export function PricingFooter() {
 
           <div className="mt-12 border-t border-white/5 pt-8 text-center">
             <p className="text-xs text-slate-500">
-              © {new Date().getFullYear()} ROASify. All rights reserved.
+              © {new Date().getFullYear()} ScaleFlow. All rights reserved.
             </p>
           </div>
         </div>
