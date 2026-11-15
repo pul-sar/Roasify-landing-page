@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Sparkles,
@@ -21,6 +21,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { Testimonials } from "@/components/Testimonials";
 
+// Define Paddle for TypeScript
+declare global {
+  interface Window {
+    Paddle?: any;
+  }
+}
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
@@ -30,15 +37,30 @@ export function Hero() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isAnnual, setIsAnnual] = useState(false); // Toggle for Monthly / Annual Plans
 
+  useEffect(() => {
+    // Initialize Paddle in sandbox mode and handle successful checkout callback
+    if (window.Paddle) {
+      window.Paddle.Environment.set("sandbox");
+      window.Paddle.Initialize({
+        token: import.meta.env.VITE_PADDLE_CLIENT_TOKEN,
+        eventCallback: function (data: any) {
+          if (data.name === "checkout.completed") {
+            const customerEmail = data.data?.customer?.email || "";
+            window.location.href = `/signup?email=${encodeURIComponent(customerEmail)}&paid=true`;
+          }
+        },
+      });
+    }
+  }, []);
+
   const handleStartTrial = () => {
     window.history.pushState({}, "", "/signup");
     window.dispatchEvent(new Event("popstate"));
   };
 
   const handleBuyNow = () => {
-    const paddle = (window as any).Paddle;
-    if (paddle) {
-      paddle.Checkout.open({
+    if (window.Paddle) {
+      window.Paddle.Checkout.open({
         items: [
           {
             priceId: import.meta.env.VITE_PADDLE_PRICE_ID || "pri_01m7g7t5nd4z9r0vv62v97qgrx",
