@@ -38,7 +38,7 @@ export function Hero() {
   const [isAnnual, setIsAnnual] = useState(false); // Toggle for Monthly / Annual Plans
 
   useEffect(() => {
-    // Initialize Paddle in sandbox mode
+    // Initialize Paddle in sandbox mode and handle successful checkout callback
     if (window.Paddle) {
       window.Paddle.Environment.set("sandbox");
       window.Paddle.Initialize({
@@ -756,14 +756,10 @@ export function Hero() {
                   <Button
                     size="lg"
                     onClick={handleBuyNow}
-                    className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer shadow-lg shadow-blue-500/30"
+                    className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
                   >
                     Choose Monthly
                   </Button>
-                  <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-slate-500">
-                    <Lock className="h-3 w-3" />
-                    Secure checkout powered by Paddle
-                  </p>
                 </div>
               </div>
 
