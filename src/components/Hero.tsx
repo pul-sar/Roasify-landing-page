@@ -30,6 +30,17 @@ export function Hero() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isAnnual, setIsAnnual] = useState(false); // Toggle for Monthly / Annual Plans
 
+  // التمرير السلس لقسم الأسعار باش يختار المستخدم الباقة ديالو
+  const handleScrollToPricing = () => {
+    const pricingEl = document.getElementById("pricing");
+    if (pricingEl) {
+      pricingEl.scrollIntoView({ behavior: "smooth" });
+    } else {
+      window.history.pushState({}, "", "/signup");
+      window.dispatchEvent(new Event("popstate"));
+    }
+  };
+
   const handleStartTrial = () => {
     window.history.pushState({}, "", "/signup");
     window.dispatchEvent(new Event("popstate"));
@@ -102,7 +113,7 @@ export function Hero() {
           >
             <Button
               size="lg"
-              onClick={handleStartTrial}
+              onClick={handleScrollToPricing}
               className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
               style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
             >
@@ -672,6 +683,7 @@ export function Hero() {
                     {[
                       "1 User Seat",
                       "Up to 5 Active Ad Accounts / Client Stores",
+                      "AI Media Buyer Copilot (20 Queries / month)",
                       "High-Speed CSV Engine",
                       "Budget Bleed Protection & Alerts",
                       "Automated Break-even ROAS & Net Margin Calculator",
@@ -715,6 +727,7 @@ export function Hero() {
                       "Everything included in Starter Plan",
                       "1 User Seat",
                       "Up to 25 Active Facebook Ad Accounts & Client Stores",
+                      "AI Media Buyer Copilot (600 Queries / month)",
                       "AI Creative Fatigue & Burnout Predictor",
                       "Interactive AI Verdict Logic & Deep Explanations",
                       "Smart Budget Reallocation & ROI Simulator",
@@ -767,6 +780,7 @@ export function Hero() {
                     {[
                       "Full access to ScaleFlow Enterprise Suite",
                       "Up to 50 Active Ad Accounts & Client Stores",
+                      "AI Media Buyer Copilot (3,000 Queries / month)",
                       "AI Creative Fatigue & Burnout Predictor",
                       "Interactive AI Verdict Logic & Deep Explanations",
                       "Smart Budget Reallocation & ROI Simulator",
@@ -827,6 +841,7 @@ export function Hero() {
                       "Everything included in Starter Plan",
                       "1 User Seat",
                       "Up to 25 Active Facebook Ad Accounts & Client Stores",
+                      "AI Media Buyer Copilot (1,200 Queries / month)",
                       "AI Creative Fatigue & Burnout Predictor",
                       "Interactive AI Verdict Logic & Deep Explanations",
                       "Smart Budget Reallocation & ROI Simulator",
@@ -885,6 +900,7 @@ export function Hero() {
                     {[
                       "Full access to ScaleFlow Enterprise Suite",
                       "Up to 50 Active Ad Accounts & Client Stores",
+                      "AI Media Buyer Copilot (6,000 Queries / month)",
                       "AI Creative Fatigue & Burnout Predictor",
                       "Interactive AI Verdict Logic & Deep Explanations",
                       "Smart Budget Reallocation & ROI Simulator",
@@ -993,7 +1009,7 @@ export function Hero() {
             <div className="mt-8 flex flex-col items-center justify-center gap-3">
               <Button
                 size="lg"
-                onClick={handleStartTrial}
+                onClick={handleScrollToPricing}
                 className="group bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
