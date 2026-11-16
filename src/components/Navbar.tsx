@@ -24,6 +24,19 @@ export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
     { label: "FAQ", href: "#faq" },
   ];
 
+  // دالة موحدة للتعامل مع زر التجربة المجانية (التمرير لقسم الأسعار أو فتح صفحة التسجيل)
+  const handleFreeTrialClick = () => {
+    const pricingEl = document.getElementById("pricing");
+    if (pricingEl) {
+      pricingEl.scrollIntoView({ behavior: "smooth" });
+    } else if (onOpenSignUp) {
+      onOpenSignUp();
+    } else {
+      window.history.pushState({}, "", "/signup");
+      window.dispatchEvent(new Event("popstate"));
+    }
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
@@ -67,7 +80,7 @@ export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
           </button>
 
           <Button
-            onClick={onOpenSignUp}
+            onClick={handleFreeTrialClick}
             className="group relative overflow-hidden bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
             style={{ boxShadow: "0 0 20px rgba(59,130,246,0.4)" }}
           >
@@ -122,7 +135,7 @@ export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
                 <Button
                   onClick={() => {
                     setMobileOpen(false);
-                    onOpenSignUp?.();
+                    handleFreeTrialClick();
                   }}
                   className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                   style={{ boxShadow: "0 0 20px rgba(59,130,246,0.4)" }}
