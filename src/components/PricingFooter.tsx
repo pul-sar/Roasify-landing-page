@@ -52,6 +52,7 @@ export function PricingFooter() {
               <div className="mt-8 space-y-3 text-left">
                 {[
                   "Unlimited Facebook Ad Accounts & Client Stores",
+                  "AI Media Buyer Copilot (600 Queries / month)",
                   "AI-Powered Facebook Ads analysis",
                   "Smart data parsing & quarantine",
                   "True ROAS & COGS tracking",
@@ -73,7 +74,7 @@ export function PricingFooter() {
 
               <Button
                 onClick={handleBuyNow}
-                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500"
+                className="mt-8 w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                 style={{ boxShadow: "0 0 30px rgba(59,130,246,0.4)" }}
               >
                 Buy Now
