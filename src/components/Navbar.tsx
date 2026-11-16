@@ -24,6 +24,7 @@ export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
     { label: "FAQ", href: "#faq" },
   ];
 
+  // دالة موحدة للتعامل مع زر التجربة المجانية (التمرير لقسم الأسعار أو فتح صفحة التسجيل)
   const handleFreeTrialClick = () => {
     const pricingEl = document.getElementById("pricing");
     if (pricingEl) {
@@ -40,8 +41,8 @@ export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/5 bg-slate-950/90 backdrop-blur-xl shadow-lg"
-          : "border-b border-white/10 bg-slate-950/80 backdrop-blur-md"
+          ? "border-b border-white/5 bg-slate-950/80 backdrop-blur-xl shadow-lg"
+          : "border-b border-white/5 bg-slate-950/60 backdrop-blur-md"
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-8">
