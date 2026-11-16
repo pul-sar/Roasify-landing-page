@@ -84,8 +84,8 @@ export function Hero() {
 
   return (
     <>
-      {/* HERO SECTION - Adjusted pt-36 lg:pt-44 to perfectly clear the fixed navbar */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-36 pb-12 lg:px-8 lg:pt-44">
+      {/* HERO SECTION - Optimized with High-Volume & High-Intent Keywords + Added pt-32 lg:pt-40 to fix navbar overlap */}
+      <section className="relative mx-auto max-w-7xl px-6 pt-32 pb-12 lg:px-8 lg:pt-40">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
@@ -638,7 +638,7 @@ export function Hero() {
       {/* TESTIMONIALS SECTION */}
       <Testimonials />
 
-      {/* PRICING SECTION */}
+      {/* PRICING SECTION - Updated with Clean ScaleFlow Branding & High-Ticket Positioning */}
       <section id="pricing" className="relative mx-auto max-w-7xl px-6 py-24 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
@@ -772,7 +772,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 3. SCALE PLAN MONTHLY ($249/mo) */}
+              {/* 3. SCALE PLAN MONTHLY ($249/mo - High Ticket Agency Positioning) */}
               <div className="relative overflow-hidden rounded-2xl border border-purple-500/60 shadow-purple-500/20 ring-1 ring-purple-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
                 <div className="absolute top-0 right-0">
                   <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
@@ -881,7 +881,7 @@ export function Hero() {
                   <Button
                     size="lg"
                     onClick={() => handleBuyNow()}
-                    className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-indigo-500 cursor-pointer shadow-lg shadow-blue-500/40"
+                    className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer shadow-lg shadow-blue-500/40"
                   >
                     Claim Annual Discount
                   </Button>
@@ -892,7 +892,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 2. SCALE PLAN ANNUAL ($219/mo) */}
+              {/* 2. SCALE PLAN ANNUAL ($219/mo - High Ticket Agency Annual) */}
               <div className="relative overflow-hidden rounded-2xl border border-purple-500/60 shadow-purple-500/20 ring-1 ring-purple-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
                 <div className="absolute top-0 right-0">
                   <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
