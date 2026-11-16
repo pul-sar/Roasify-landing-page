@@ -49,11 +49,12 @@ export function Hero() {
     try {
       const paddle = (window as any).Paddle;
       const targetPriceId = priceIdParam || import.meta.env.VITE_PADDLE_PRICE_ID || "pri_01m7g7t5nd4z9r0vv62v97qgrx";
+      const clientToken = import.meta.env.VITE_PADDLE_CLIENT_TOKEN || "test_446bc857e179319135e2364d159";
       
       if (paddle) {
         if (typeof paddle.Initialize === "function" && !(window as any).hasPaddleInitialized) {
           paddle.Initialize({
-            token: import.meta.env.VITE_PADDLE_CLIENT_TOKEN || "test_1234567890abcdef",
+            token: clientToken,
           });
           (window as any).hasPaddleInitialized = true;
         }
@@ -763,7 +764,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={() => handleBuyNow()}
+                    onClick={() => handleBuyNow("pri_01m7g7t5nd4z9r0vv62v97qgrx")}
                     className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
                   >
                     Choose Monthly
