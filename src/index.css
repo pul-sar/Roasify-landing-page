@@ -4,6 +4,5 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem; /* كيهبط الصفحة بواحد المساحة كافية باش النافبار ما تغطيش العناصر فاش تضغط على الروابط */
+  scroll-padding-top: 5rem; /* Ensures smooth scrolling stops below the fixed navbar */
 }
-
