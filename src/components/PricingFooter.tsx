@@ -10,8 +10,38 @@ const fadeUp = {
 export function PricingFooter() {
   const handleBuyNow = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.history.pushState({}, "", "/signup");
-    window.dispatchEvent(new PopStateEvent("popstate"));
+    try {
+      const paddle = (window as any).Paddle;
+      const targetPriceId = import.meta.env.VITE_PADDLE_PRICE_ID || "pri_01m7g7t5nd4z9r0vv62v97qgrx";
+      
+      if (paddle) {
+        if (typeof paddle.Initialize === "function" && !(window as any).hasPaddleInitialized) {
+          paddle.Initialize({
+            token: import.meta.env.VITE_PADDLE_CLIENT_TOKEN || "test_1234567890abcdef",
+          });
+          (window as any).hasPaddleInitialized = true;
+        }
+
+        if (typeof paddle.Checkout?.open === "function") {
+          paddle.Checkout.open({
+            items: [
+              {
+                priceId: targetPriceId,
+                quantity: 1,
+              },
+            ],
+          });
+          return;
+        }
+      }
+
+      window.history.pushState({}, "", "/signup");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    } catch (error) {
+      console.error("Paddle checkout error:", error);
+      window.history.pushState({}, "", "/signup");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
   };
 
   return (
@@ -37,7 +67,7 @@ export function PricingFooter() {
         >
           <div className="relative overflow-hidden rounded-2xl border border-blue-500/30 bg-slate-900/60 p-8 text-center shadow-2xl shadow-blue-500/10 backdrop-blur-xl">
             <div className="relative">
-              <h3 className="text-xl font-semibold text-white">ROASify Pro</h3>
+              <h3 className="text-xl font-semibold text-white">ScaleFlow Pro</h3>
               <div className="mt-4 flex items-baseline justify-center gap-1">
                 <span className="font-serif text-5xl font-bold text-white">$99</span>
                 <span className="text-lg font-medium text-slate-400">/ month</span>
@@ -98,7 +128,7 @@ export function PricingFooter() {
                   <TrendingUp className="h-5 w-5 text-white" strokeWidth={2.5} />
                 </div>
                 <span className="font-serif text-xl font-bold tracking-tight text-white">
-                  ROAS<span className="text-blue-400">ify</span>
+                  Scale<span className="text-blue-400">flow</span>
                 </span>
               </a>
               <p className="mt-4 text-sm leading-relaxed text-slate-400">
@@ -133,7 +163,7 @@ export function PricingFooter() {
 
           <div className="mt-12 border-t border-white/5 pt-8 text-center">
             <p className="text-xs text-slate-500">
-              © {new Date().getFullYear()} ROASify. All rights reserved.
+              © {new Date().getFullYear()} ScaleFlow. All rights reserved.
             </p>
           </div>
         </div>
