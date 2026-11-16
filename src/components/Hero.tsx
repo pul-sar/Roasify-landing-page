@@ -84,8 +84,8 @@ export function Hero() {
 
   return (
     <>
-      {/* HERO SECTION - Optimized with High-Volume & High-Intent Keywords + Added pt-32 lg:pt-40 to fix navbar overlap */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-32 pb-12 lg:px-8 lg:pt-40">
+      {/* HERO SECTION - Updated pt-52 lg:pt-60 to safely clear the fixed navbar */}
+      <section className="relative mx-auto max-w-7xl px-6 pt-52 pb-12 lg:px-8 lg:pt-60">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
