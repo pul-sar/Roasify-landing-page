@@ -39,7 +39,7 @@ export function Navbar({ onOpenSignIn, onOpenSignUp }: NavbarProps) {
 
   return (
     <header
-      className={`sticky inset-x-0 top-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
           ? "border-b border-white/5 bg-slate-950/90 backdrop-blur-xl shadow-lg"
           : "border-b border-white/10 bg-slate-950 backdrop-blur-md"
