@@ -45,41 +45,10 @@ export function Hero() {
     window.dispatchEvent(new Event("popstate"));
   };
 
-  const handleBuyNow = (priceIdParam?: string) => {
-    try {
-      const paddle = (window as any).Paddle;
-      const targetPriceId = priceIdParam || import.meta.env.VITE_PADDLE_PRICE_ID || "pri_01m7g7t5nd4z9r0vv62v97qgrx";
-      const clientToken = import.meta.env.VITE_PADDLE_CLIENT_TOKEN || "test_446bc857e179319135e2364d159";
-      
-      if (paddle) {
-        if (typeof paddle.Initialize === "function" && !(window as any).hasPaddleInitialized) {
-          paddle.Initialize({
-            token: clientToken,
-          });
-          (window as any).hasPaddleInitialized = true;
-        }
-
-        if (typeof paddle.Checkout?.open === "function") {
-          paddle.Checkout.open({
-            items: [
-              {
-                priceId: targetPriceId,
-                quantity: 1,
-              },
-            ],
-          });
-          return;
-        }
-      }
-
-      // Fallback safely if Paddle isn't loaded yet
-      window.history.pushState({}, "", "/signup");
-      window.dispatchEvent(new Event("popstate"));
-    } catch (error) {
-      console.error("Paddle checkout error:", error);
-      window.history.pushState({}, "", "/signup");
-      window.dispatchEvent(new Event("popstate"));
-    }
+  const handleBuyNow = (_priceIdParam?: string) => {
+    // Redirects securely to /signup while waiting for Paddle account approval
+    window.history.pushState({}, "", "/signup");
+    window.dispatchEvent(new Event("popstate"));
   };
 
   return (
@@ -724,7 +693,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 2. PRO PLAN MONTHLY ($99/mo) - TRIGGERS PADDLE CHECKOUT */}
+              {/* 2. PRO PLAN MONTHLY ($99/mo) */}
               <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300 hover:border-blue-500/30">
                 <div>
                   <h3 className="text-xl font-semibold text-white">ScaleFlow Pro Monthly</h3>
@@ -772,7 +741,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 3. SCALE PLAN MONTHLY ($249/mo - High Ticket Agency Positioning) */}
+              {/* 3. SCALE PLAN MONTHLY ($249/mo) */}
               <div className="relative overflow-hidden rounded-2xl border border-purple-500/60 shadow-purple-500/20 ring-1 ring-purple-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
                 <div className="absolute top-0 right-0">
                   <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
@@ -892,7 +861,7 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* 2. SCALE PLAN ANNUAL ($219/mo - High Ticket Agency Annual) */}
+              {/* 2. SCALE PLAN ANNUAL ($219/mo) */}
               <div className="relative overflow-hidden rounded-2xl border border-purple-500/60 shadow-purple-500/20 ring-1 ring-purple-500/50 bg-slate-900 p-8 shadow-2xl backdrop-blur-sm flex flex-col justify-between transition-all duration-300">
                 <div className="absolute top-0 right-0">
                   <span className="inline-flex items-center gap-1 rounded-bl-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-md">
