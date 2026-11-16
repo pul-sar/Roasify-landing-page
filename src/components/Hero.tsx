@@ -84,8 +84,8 @@ export function Hero() {
 
   return (
     <>
-      {/* HERO SECTION - Increased pt-44 lg:pt-52 to completely clear the fixed navbar */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-44 pb-12 lg:px-8 lg:pt-52">
+      {/* HERO SECTION - Adjusted pt-36 lg:pt-44 to perfectly clear the fixed navbar */}
+      <section className="relative mx-auto max-w-7xl px-6 pt-36 pb-12 lg:px-8 lg:pt-44">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
@@ -881,7 +881,7 @@ export function Hero() {
                   <Button
                     size="lg"
                     onClick={() => handleBuyNow()}
-                    className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer shadow-lg shadow-blue-500/40"
+                    className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-indigo-500 cursor-pointer shadow-lg shadow-blue-500/40"
                   >
                     Claim Annual Discount
                   </Button>
