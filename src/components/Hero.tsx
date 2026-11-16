@@ -84,8 +84,8 @@ export function Hero() {
 
   return (
     <>
-      {/* HERO SECTION - Updated pt-52 lg:pt-60 to safely clear the fixed navbar */}
-      <section className="relative mx-auto max-w-7xl px-6 pt-52 pb-12 lg:px-8 lg:pt-60">
+      {/* HERO SECTION - Increased top padding to pt-60 lg:pt-72 to create a larger safe gap below the fixed navbar */}
+      <section className="relative mx-auto max-w-7xl px-6 pt-60 pb-12 lg:px-8 lg:pt-72">
         <div className="mx-auto max-w-4xl text-center">
           <motion.div variants={fadeUp} initial="hidden" animate="visible">
             <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
