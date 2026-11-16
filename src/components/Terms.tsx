@@ -94,8 +94,23 @@ export function Terms() {
         We may modify or improve features from time to time, subject to applicable law and any commitments that apply to your subscription.
       </p>
 
-      {/* 5. User-Provided Campaign Data */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">5. User-Provided Campaign Data</h2>
+      {/* 5. AI Media Buyer Copilot & Query Limits (NEW ADDITION) */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">5. AI Media Buyer Copilot & Usage Limits</h2>
+      <p className="text-slate-300 text-sm mb-3">
+        ScaleFlow includes an AI-powered feature known as the &ldquo;AI Media Buyer Copilot&rdquo; designed to assist users by answering questions and analyzing performance metrics.
+      </p>
+      <p className="text-slate-300 text-sm mb-3">
+        Access to the AI Media Buyer Copilot is subject to specific monthly query limits based on your active subscription plan or trial status (e.g., 20 queries during free trials, and scaled tiers ranging from 600 to 6,000 queries per month for paid plans).
+      </p>
+      <p className="text-slate-300 text-sm mb-3">
+        You agree not to abuse, automate, or exploit the AI Copilot features through unauthorized scripts, bots, or excessive automated requests.
+      </p>
+      <p className="text-slate-300 text-sm mb-6">
+        Data transmitted to the AI Copilot for analysis is processed securely to provide real-time responses and is not sold or utilized for third-party commercial advertising training.
+      </p>
+
+      {/* 6. User-Provided Campaign Data */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">6. User-Provided Campaign Data</h2>
       <p className="text-slate-300 text-sm mb-3">
         You are responsible for the data you provide to ScaleFlow and for ensuring that you have the necessary rights, permissions, and legal basis to use that data.
       </p>
@@ -115,8 +130,8 @@ export function Terms() {
         <li>You must not submit data that you are not authorized to use or use the Service in a way that violates privacy, confidentiality, intellectual property, or other applicable rights.</li>
       </ul>
 
-      {/* 6. Analytical Results and No Guarantee of Performance */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">6. Analytical Results and No Guarantee of Performance</h2>
+      {/* 7. Analytical Results and No Guarantee of Performance */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">7. Analytical Results and No Guarantee of Performance</h2>
       <p className="text-slate-300 text-sm mb-3">
         ScaleFlow analyzes user-provided Meta advertising campaign data using built-in calculations, analytical rules, and performance indicators. It provides insights, identifies potential performance issues, and offers recommendations to help users make informed advertising decisions.
       </p>
@@ -142,8 +157,8 @@ export function Terms() {
         You should independently verify important calculations and recommendations before making material decisions.
       </p>
 
-      {/* 7. No Affiliation with Meta */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">7. No Affiliation with Meta</h2>
+      {/* 8. No Affiliation with Meta */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. No Affiliation with Meta</h2>
       <p className="text-slate-300 text-sm mb-3">
         ScaleFlow is an independent third-party software service.
       </p>
@@ -154,8 +169,8 @@ export function Terms() {
         All relevant third-party names and trademarks belong to their respective owners. References to Meta advertising products describe the intended use of ScaleFlow only.
       </p>
 
-      {/* 8. Free Trial */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">8. Free Trial</h2>
+      {/* 9. Free Trial */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">9. Free Trial</h2>
       <p className="text-slate-300 text-sm mb-3">
         ScaleFlow may offer a 3-day free trial to eligible users.
       </p>
@@ -181,16 +196,15 @@ export function Terms() {
         We may limit free-trial eligibility where reasonably necessary to prevent fraud, repeated trial abuse, or circumvention of subscription limits, subject to applicable law.
       </p>
 
-      {/* 9. Subscription Plans and Pricing */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">9. Subscription Plans and Pricing</h2>
+      {/* 10. Subscription Plans and Pricing */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">10. Subscription Plans and Pricing</h2>
       <p className="text-slate-300 text-sm mb-2">ScaleFlow offers the following subscription plans, subject to availability and the prices displayed at checkout:</p>
       <ul className="list-disc pl-5 text-slate-300 text-sm mb-3 space-y-1">
-        <li>Monthly Plan: US$99 per month.</li>
-        <li>Annual Plan: US$948 per year.</li>
+        <li>Starter Media Buyer: US$59 per month.</li>
+        <li>Monthly Pro Plan: US$99 per month.</li>
+        <li>Annual Pro Plan: US$948 per year.</li>
+        <li>Scale / Agency Plan: US$249 per month (or annual equivalent).</li>
       </ul>
-      <p className="text-slate-300 text-sm mb-3">
-        The monthly plan is billed monthly, and the annual plan is billed annually.
-      </p>
       <p className="text-slate-300 text-sm mb-3">
         Applicable taxes or currency conversions may affect the final amount displayed at checkout.
       </p>
@@ -204,8 +218,8 @@ export function Terms() {
         We may change subscription prices for future purchases or renewals, subject to applicable law and any required notice or consent.
       </p>
 
-      {/* 10. Billing and Automatic Renewal */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">10. Billing and Automatic Renewal</h2>
+      {/* 11. Billing and Automatic Renewal */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">11. Billing and Automatic Renewal</h2>
       <p className="text-slate-300 text-sm mb-3">
         Subscriptions are billed in advance for the applicable billing period.
       </p>
@@ -225,8 +239,8 @@ export function Terms() {
         If a payment fails, the payment provider may retry the charge or apply its own payment procedures. ScaleFlow may restrict access to paid features while a subscription is unpaid or inactive.
       </p>
 
-      {/* 11. Cancellation */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">11. Cancellation</h2>
+      {/* 12. Cancellation */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">12. Cancellation</h2>
       <p className="text-slate-300 text-sm mb-3">
         You may cancel your subscription using the available subscription management options provided through Paddle or by contacting the appropriate support channel.
       </p>
@@ -246,8 +260,8 @@ export function Terms() {
         You are responsible for confirming that your cancellation has been completed successfully.
       </p>
 
-      {/* 12. Refunds */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">12. Refunds</h2>
+      {/* 13. Refunds */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">13. Refunds</h2>
       <p className="text-slate-300 text-sm mb-3">
         Refund requests are handled in accordance with our separate Refund & Cancellation Policy, applicable Paddle terms, and applicable law.
       </p>
@@ -264,8 +278,8 @@ export function Terms() {
         Please review our Refund & Cancellation Policy for further information.
       </p>
 
-      {/* 13. Acceptable Use */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">13. Acceptable Use</h2>
+      {/* 14. Acceptable Use */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">14. Acceptable Use</h2>
       <p className="text-slate-300 text-sm mb-3">
         You agree to use ScaleFlow only for lawful purposes and in accordance with these Terms.
       </p>
@@ -287,8 +301,8 @@ export function Terms() {
         We may investigate suspected violations and take appropriate action, including restricting or suspending access where reasonably necessary and legally permitted.
       </p>
 
-      {/* 14. Intellectual Property */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">14. Intellectual Property</h2>
+      {/* 15. Intellectual Property */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">15. Intellectual Property</h2>
       <p className="text-slate-300 text-sm mb-3">
         ScaleFlow and its underlying software, design, branding, interface, documentation, and original content are owned by or licensed to the relevant rights holders and are protected by applicable intellectual property laws.
       </p>
@@ -305,8 +319,8 @@ export function Terms() {
         You must not reproduce or distribute ScaleFlow&apos;s proprietary materials except as expressly permitted by us or applicable law.
       </p>
 
-      {/* 15. Third-Party Services */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">15. Third-Party Services</h2>
+      {/* 16. Third-Party Services */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">16. Third-Party Services</h2>
       <p className="text-slate-300 text-sm mb-3">
         ScaleFlow may rely on third-party providers for functions such as account authentication, Google sign-in, payment processing, subscription management, and website hosting.
       </p>
@@ -320,8 +334,8 @@ export function Terms() {
         ScaleFlow is not responsible for independent third-party services to the extent permitted by applicable law, including outages or changes outside our reasonable control.
       </p>
 
-      {/* 16. Availability and Changes to the Service */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">16. Availability and Changes to the Service</h2>
+      {/* 17. Availability and Changes to the Service */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">17. Availability and Changes to the Service</h2>
       <p className="text-slate-300 text-sm mb-3">
         We aim to make ScaleFlow available and functional, but we do not guarantee that the Service will always be uninterrupted, error-free, or available at every time or in every location.
       </p>
@@ -335,8 +349,8 @@ export function Terms() {
         Where required by applicable law or a specific contractual commitment, we will provide any required notice or remedy.
       </p>
 
-      {/* 17. Disclaimer of Warranties */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">17. Disclaimer of Warranties</h2>
+      {/* 18. Disclaimer of Warranties */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">18. Disclaimer of Warranties</h2>
       <p className="text-slate-300 text-sm mb-3">
         To the maximum extent permitted by applicable law, ScaleFlow is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis.
       </p>
@@ -350,8 +364,8 @@ export function Terms() {
         Nothing in these Terms excludes a warranty, guarantee, or consumer right that cannot lawfully be excluded or limited under applicable law.
       </p>
 
-      {/* 18. Limitation of Liability */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">18. Limitation of Liability</h2>
+      {/* 19. Limitation of Liability */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">19. Limitation of Liability</h2>
       <p className="text-slate-300 text-sm mb-3">
         To the maximum extent permitted by applicable law, ScaleFlow and EPRENEUR LTD will not be liable for indirect, incidental, special, consequential, or punitive damages, or for loss of profits, revenue, business opportunities, goodwill, or data arising from or related to your use of the Service.
       </p>
@@ -365,8 +379,8 @@ export function Terms() {
         Nothing in this section excludes or limits liability where such exclusion or limitation is prohibited by law, including liability that cannot lawfully be excluded for fraud, intentional misconduct, or other legally protected claims.
       </p>
 
-      {/* 19. Suspension and Termination */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">19. Suspension and Termination</h2>
+      {/* 20. Suspension and Termination */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">20. Suspension and Termination</h2>
       <p className="text-slate-300 text-sm mb-3">
         You may stop using ScaleFlow at any time and may cancel your subscription in accordance with these Terms.
       </p>
@@ -388,8 +402,8 @@ export function Terms() {
         Any refund or remaining access entitlement will be handled in accordance with applicable law, our refund policy, and the circumstances of termination.
       </p>
 
-      {/* 20. Privacy */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">20. Privacy</h2>
+      {/* 21. Privacy */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">21. Privacy</h2>
       <p className="text-slate-300 text-sm mb-3">
         Your use of ScaleFlow is also governed by our Privacy Policy, which explains how information is handled.
       </p>
@@ -403,8 +417,8 @@ export function Terms() {
         Please review our Privacy Policy for further information.
       </p>
 
-      {/* 21. Changes to These Terms */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">21. Changes to These Terms</h2>
+      {/* 22. Changes to These Terms */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">22. Changes to These Terms</h2>
       <p className="text-slate-300 text-sm mb-3">
         We may update these Terms from time to time to reflect changes in the Service, our operations, legal requirements, or other relevant circumstances.
       </p>
@@ -418,8 +432,8 @@ export function Terms() {
         If you do not agree with revised Terms, you should stop using the Service and cancel any subscription you no longer wish to maintain.
       </p>
 
-      {/* 22. Governing Law and Disputes */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">22. Governing Law and Disputes</h2>
+      {/* 23. Governing Law and Disputes */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">23. Governing Law and Disputes</h2>
       <p className="text-slate-300 text-sm mb-3">
         These Terms are subject to the laws applicable to EPRENEUR LTD and the operation of ScaleFlow, without prejudice to mandatory legal protections that apply to you under applicable law.
       </p>
@@ -430,8 +444,8 @@ export function Terms() {
         Nothing in this section limits mandatory consumer rights or legal protections that cannot be waived by agreement.
       </p>
 
-      {/* 23. Severability and No Waiver */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">23. Severability and No Waiver</h2>
+      {/* 24. Severability and No Waiver */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">24. Severability and No Waiver</h2>
       <p className="text-slate-300 text-sm mb-3">
         If any provision of these Terms is found to be invalid or unenforceable, the remaining provisions will remain in effect to the extent permitted by law.
       </p>
@@ -439,8 +453,8 @@ export function Terms() {
         Our failure to enforce any provision does not constitute a waiver of our right to enforce that provision later.
       </p>
 
-      {/* 24. Entire Agreement */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">24. Entire Agreement</h2>
+      {/* 25. Entire Agreement */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">25. Entire Agreement</h2>
       <p className="text-slate-300 text-sm mb-3">
         These Terms, together with the Privacy Policy, Refund & Cancellation Policy, and any additional terms expressly presented for specific features or purchases, form the agreement governing your use of ScaleFlow, subject to applicable law.
       </p>
@@ -448,8 +462,8 @@ export function Terms() {
         If a specific checkout term or mandatory Paddle transaction term governs a payment or subscription matter, that term will apply to the extent relevant and legally controlling.
       </p>
 
-      {/* 25. Contact Information */}
-      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">25. Contact Information</h2>
+      {/* 26. Contact Information */}
+      <h2 className="text-xl font-semibold mt-6 mb-2 text-blue-400">26. Contact Information</h2>
       <p className="text-slate-300 text-sm mb-3">
         If you have questions about these Terms or need assistance with ScaleFlow, contact us at:
       </p>
