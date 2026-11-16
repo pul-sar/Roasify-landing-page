@@ -30,7 +30,6 @@ export function Hero() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isAnnual, setIsAnnual] = useState(false); // Toggle for Monthly / Annual Plans
 
-  // التمرير السلس لقسم الأسعار باش يختار المستخدم الباقة ديالو
   const handleScrollToPricing = () => {
     const pricingEl = document.getElementById("pricing");
     if (pricingEl) {
@@ -46,23 +45,35 @@ export function Hero() {
     window.dispatchEvent(new Event("popstate"));
   };
 
-  const handleBuyNow = () => {
+  const handleBuyNow = (priceIdParam?: string) => {
     try {
       const paddle = (window as any).Paddle;
-      if (paddle && typeof paddle.Checkout?.open === "function") {
-        paddle.Checkout.open({
-          items: [
-            {
-              priceId: import.meta.env.VITE_PADDLE_PRICE_ID || "pri_01m7g7t5nd4z9r0vv62v97qgrx",
-              quantity: 1,
-            },
-          ],
-        });
-      } else {
-        // Fallback safely if Paddle isn't loaded yet
-        window.history.pushState({}, "", "/signup");
-        window.dispatchEvent(new Event("popstate"));
+      const targetPriceId = priceIdParam || import.meta.env.VITE_PADDLE_PRICE_ID || "pri_01m7g7t5nd4z9r0vv62v97qgrx";
+      
+      if (paddle) {
+        if (typeof paddle.Initialize === "function" && !(window as any).hasPaddleInitialized) {
+          paddle.Initialize({
+            token: import.meta.env.VITE_PADDLE_CLIENT_TOKEN || "test_1234567890abcdef",
+          });
+          (window as any).hasPaddleInitialized = true;
+        }
+
+        if (typeof paddle.Checkout?.open === "function") {
+          paddle.Checkout.open({
+            items: [
+              {
+                priceId: targetPriceId,
+                quantity: 1,
+              },
+            ],
+          });
+          return;
+        }
       }
+
+      // Fallback safely if Paddle isn't loaded yet
+      window.history.pushState({}, "", "/signup");
+      window.dispatchEvent(new Event("popstate"));
     } catch (error) {
       console.error("Paddle checkout error:", error);
       window.history.pushState({}, "", "/signup");
@@ -752,7 +763,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={handleBuyNow}
+                    onClick={() => handleBuyNow()}
                     className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
                   >
                     Choose Monthly
@@ -806,7 +817,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={handleBuyNow}
+                    onClick={() => handleBuyNow()}
                     className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white hover:from-purple-400 hover:to-indigo-500 cursor-pointer shadow-lg shadow-purple-500/30"
                   >
                     Get Scale Plan
@@ -868,7 +879,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={handleBuyNow}
+                    onClick={() => handleBuyNow()}
                     className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer shadow-lg shadow-blue-500/40"
                   >
                     Claim Annual Discount
@@ -927,7 +938,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={handleBuyNow}
+                    onClick={() => handleBuyNow()}
                     className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white hover:from-purple-400 hover:to-indigo-500 cursor-pointer shadow-lg shadow-purple-500/30"
                   >
                     Get Annual Scale Plan
