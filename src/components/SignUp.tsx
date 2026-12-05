@@ -12,11 +12,13 @@ export function SignUp() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState(""); // Professional error state
+  const [infoMessage, setInfoMessage] = useState(""); // Email confirmation info state
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setErrorMessage("");
+    setInfoMessage("");
 
     try {
       const cleanedEmail = email.trim().toLowerCase();
@@ -28,10 +30,19 @@ export function SignUp() {
           data: {
             full_name: name,
           },
+          emailRedirectTo: "https://platform.scaleflow.site/",
         },
       });
 
       if (error) throw error;
+
+      // If email confirmation is enabled and no active session is returned yet
+      if (!data.session) {
+        setInfoMessage(
+          "Account created! Please check your email to confirm your account, then sign in."
+        );
+        return;
+      }
 
       // Check if the email has a pending invitation in an agency (Scale Plan)
       const { data: pendingInvite, error: inviteError } = await supabase
@@ -46,6 +57,20 @@ export function SignUp() {
       }
 
       if (pendingInvite) {
+        if (data.user?.id) {
+          const { error: linkError } = await supabase
+            .from("agency_members")
+            .update({
+              member_user_id: data.user.id,
+              status: "active",
+            })
+            .eq("id", pendingInvite.id);
+
+          if (linkError) {
+            console.error("Error linking invited member:", linkError);
+          }
+        }
+
         // Invited member: go straight to the dashboard without a credit card
         window.location.href = "https://platform.scaleflow.site/";
       } else {
@@ -54,10 +79,10 @@ export function SignUp() {
       }
     } catch (error: any) {
       // Map message to a clear error when the email is already registered
-      if (error.message.includes("already registered")) {
+      if (error?.message?.includes("already registered")) {
         setErrorMessage("This email is already associated with an account. Please sign in instead.");
       } else {
-        setErrorMessage(error.message || "Failed to sign up");
+        setErrorMessage(error?.message || "Failed to sign up");
       }
     } finally {
       setLoading(false);
@@ -65,6 +90,7 @@ export function SignUp() {
   };
 
   const handleGoogleSignIn = async () => {
+    setErrorMessage("");
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -75,7 +101,7 @@ export function SignUp() {
 
       if (error) throw error;
     } catch (error: any) {
-      setErrorMessage(error.message || "Failed to sign in with Google");
+      setErrorMessage(error?.message || "Failed to sign in with Google");
     }
   };
 
@@ -94,6 +120,13 @@ export function SignUp() {
       {errorMessage && (
         <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-sm text-red-400 text-center">
           {errorMessage}
+        </div>
+      )}
+
+      {/* Render info banner when email confirmation is required */}
+      {infoMessage && (
+        <div className="mb-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-3 text-sm text-emerald-400 text-center">
+          {infoMessage}
         </div>
       )}
 
