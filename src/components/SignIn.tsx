@@ -21,30 +21,48 @@ export function SignIn() {
     setSuccessMessage("");
 
     try {
+      const cleanedEmail = email.trim().toLowerCase();
+
       if (resetMode) {
-        // Envoi des instructions de réinitialisation vers la page ResetPassword du Landing Page
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        // Send password recovery instructions to the landing page reset route
+        const { error } = await supabase.auth.resetPasswordForEmail(cleanedEmail, {
           redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) throw error;
         setSuccessMessage("Password reset instructions have been sent to your email.");
       } else {
-        // Connexion standard
+        // Standard email/password sign in
         const { data, error } = await supabase.auth.signInWithPassword({
-          email,
+          email: cleanedEmail,
           password,
         });
 
         if (error) throw error;
 
-        // Redirection vers le dashboard sur le nouveau domaine
+        // Link any pending agency invitation for this signed-in user
+        if (data.user?.id) {
+          const { error: inviteUpdateError } = await supabase
+            .from("agency_members")
+            .update({
+              member_user_id: data.user.id,
+              status: "active",
+            })
+            .ilike("member_email", cleanedEmail)
+            .eq("status", "invited");
+
+          if (inviteUpdateError) {
+            console.error("Error activating team invitation:", inviteUpdateError);
+          }
+        }
+
+        // Redirect to the dashboard on the platform subdomain
         window.location.href = "https://platform.scaleflow.site/";
       }
     } catch (error: any) {
-      if (error.message.includes("Invalid login credentials")) {
+      if (error?.message?.includes("Invalid login credentials")) {
         setErrorMessage("Invalid email or password. Please try again.");
       } else {
-        setErrorMessage(error.message || "An error occurred");
+        setErrorMessage(error?.message || "An error occurred");
       }
     } finally {
       setLoading(false);
@@ -52,17 +70,18 @@ export function SignIn() {
   };
 
   const handleGoogleSignIn = async () => {
+    setErrorMessage("");
     try {
       const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
+        provider: "google",
         options: {
-          redirectTo: 'https://platform.scaleflow.site/',
+          redirectTo: "https://platform.scaleflow.site/",
         },
       });
 
       if (error) throw error;
     } catch (error: any) {
-      setErrorMessage(error.message || "Failed to sign in with Google");
+      setErrorMessage(error?.message || "Failed to sign in with Google");
     }
   };
 
@@ -73,22 +92,22 @@ export function SignIn() {
           {resetMode ? "Reset Password" : "Welcome back"}
         </h1>
         <p className="mt-2 text-sm text-slate-400">
-          {resetMode 
-            ? "Enter your email to receive recovery instructions" 
+          {resetMode
+            ? "Enter your email to receive recovery instructions"
             : "Sign in to access your ROASify dashboard"}
         </p>
       </div>
 
-      {/* Message d'erreur professionnel */}
+      {/* Professional error banner */}
       {errorMessage && (
-        <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-sm text-red-400 text-center">
+        <div className="mb-4 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-center text-sm text-red-400">
           {errorMessage}
         </div>
       )}
 
-      {/* Message de succès (utilisé pour la réinitialisation) */}
+      {/* Success banner (used for password reset) */}
       {successMessage && (
-        <div className="mb-4 rounded-lg bg-emerald-500/10 border border-emerald-500/20 p-3 text-sm text-emerald-400 text-center">
+        <div className="mb-4 rounded-lg border border-emerald-500/20 bg-emerald-500/10 p-3 text-center text-sm text-emerald-400">
           {successMessage}
         </div>
       )}
@@ -122,7 +141,7 @@ export function SignIn() {
                   setErrorMessage("");
                   setSuccessMessage("");
                 }}
-                className="text-xs font-medium text-blue-400 hover:text-blue-300 bg-transparent border-none cursor-pointer p-0"
+                className="cursor-pointer border-none bg-transparent p-0 text-xs font-medium text-blue-400 hover:text-blue-300"
               >
                 Forgot password?
               </button>
@@ -162,7 +181,7 @@ export function SignIn() {
                 setErrorMessage("");
                 setSuccessMessage("");
               }}
-              className="text-xs text-slate-400 hover:text-white bg-transparent border-none cursor-pointer"
+              className="cursor-pointer border-none bg-transparent text-xs text-slate-400 hover:text-white"
             >
               Back to Sign In
             </button>
