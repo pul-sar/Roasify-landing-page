@@ -11,7 +11,7 @@ export function SignUp() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [errorMessage, setErrorMessage] = useState(""); // متغير للخطأ الاحترافي
+  const [errorMessage, setErrorMessage] = useState(""); // Professional error state
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -19,8 +19,10 @@ export function SignUp() {
     setErrorMessage("");
 
     try {
+      const cleanedEmail = email.trim().toLowerCase();
+
       const { data, error } = await supabase.auth.signUp({
-        email,
+        email: cleanedEmail,
         password,
         options: {
           data: {
@@ -31,9 +33,27 @@ export function SignUp() {
 
       if (error) throw error;
 
-      window.location.href = "https://platform.scaleflow.site/";
+      // Check if the email has a pending invitation in an agency (Scale Plan)
+      const { data: pendingInvite, error: inviteError } = await supabase
+        .from("agency_members")
+        .select("id, agency_owner_id, role")
+        .ilike("member_email", cleanedEmail)
+        .eq("status", "invited")
+        .maybeSingle();
+
+      if (inviteError) {
+        console.error("Error checking team invitation:", inviteError);
+      }
+
+      if (pendingInvite) {
+        // Invited member: go straight to the dashboard without a credit card
+        window.location.href = "https://platform.scaleflow.site/";
+      } else {
+        // Regular new user: go to checkout / free trial requiring a credit card
+        window.location.href = "/checkout";
+      }
     } catch (error: any) {
-      // تحويل الرسالة إلى نص احترافي إذا كان الإيميل مستخدماً من قبل
+      // Map message to a clear error when the email is already registered
       if (error.message.includes("already registered")) {
         setErrorMessage("This email is already associated with an account. Please sign in instead.");
       } else {
@@ -66,11 +86,11 @@ export function SignUp() {
           Create your account
         </h1>
         <p className="mt-2 text-sm text-slate-400">
-          Start your platform access. No credit card required.
+          Start your 3-day free trial. Credit card required.
         </p>
       </div>
 
-      {/* عرض الخطأ بشكل أنيق واحترافي */}
+      {/* Render error banner cleanly */}
       {errorMessage && (
         <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-sm text-red-400 text-center">
           {errorMessage}
