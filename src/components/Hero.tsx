@@ -772,7 +772,7 @@ export function Hero() {
                       "Real-Time AI Budget Bleed Protection & Alerts",
                       "Custom Agency-Branded PDF Report Customization & Printing",
                       "Unlimited CSV Data Exports",
-                      "Full Team Access & Collaboration",
+                      "Team Collaboration (Up to 5 Team Members)",
                       "3-Year Data Archive Range",
                       "VIP Priority Support & Direct Assistance",
                     ].map((feature) => (
@@ -892,7 +892,7 @@ export function Hero() {
                       "Real-Time AI Budget Bleed Protection & Alerts",
                       "Custom Agency-Branded PDF Report Customization & Printing",
                       "Unlimited CSV Data Exports",
-                      "Full Team Access & Collaboration",
+                      "Team Collaboration (Up to 10 Team Members)",
                       "Save $360+ compared with monthly billing",
                       "3-Year Data Archive Range",
                       "VIP Priority Support & Direct Assistance",
