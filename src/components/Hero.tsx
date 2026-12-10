@@ -669,6 +669,8 @@ export function Hero() {
                       "Budget Bleed Protection & Alerts",
                       "Automated Break-even ROAS & Net Margin Calculator",
                       "Core AI Scale, Optimize & Kill Verdicts",
+                      "Up to 5 CSV / PDF Exports per month",
+                      "Executive PDF Reports (ScaleFlow Branded Header)",
                       "30-Day Rolling Data History Range",
                       "Standard Email Support",
                     ].map((feature) => (
@@ -715,7 +717,7 @@ export function Hero() {
                       "Multi-Campaign Comparative Matrix",
                       "True Net Margin & Product COGS Analysis",
                       "Real-Time AI Budget Bleed Protection & Alerts",
-                      "Executive PDF Report Customization & Printing",
+                      "Custom Agency-Branded PDF Report Customization & Printing",
                       "Unlimited CSV Data Exports",
                       "1-Year Data History Range",
                       "Priority Email Support",
@@ -768,7 +770,7 @@ export function Hero() {
                       "Multi-Campaign Comparative Matrix",
                       "True Net Margin & Multi-Store COGS Management",
                       "Real-Time AI Budget Bleed Protection & Alerts",
-                      "Executive PDF Report Customization & Printing",
+                      "Custom Agency-Branded PDF Report Customization & Printing",
                       "Unlimited CSV Data Exports",
                       "Full Team Access & Collaboration",
                       "3-Year Data Archive Range",
@@ -829,7 +831,7 @@ export function Hero() {
                       "Multi-Campaign Comparative Matrix",
                       "True Net Margin & Product COGS Analysis",
                       "Real-Time AI Budget Bleed Protection & Alerts",
-                      "Executive PDF Report Customization & Printing",
+                      "Custom Agency-Branded PDF Report Customization & Printing",
                       "Unlimited CSV Data Exports",
                       "Save $240 compared with monthly billing",
                       "One annual payment instead of 12 monthly payments",
@@ -888,7 +890,7 @@ export function Hero() {
                       "Multi-Campaign Comparative Matrix",
                       "True Net Margin & Multi-Store COGS Management",
                       "Real-Time AI Budget Bleed Protection & Alerts",
-                      "Executive PDF Report Customization & Printing",
+                      "Custom Agency-Branded PDF Report Customization & Printing",
                       "Unlimited CSV Data Exports",
                       "Full Team Access & Collaboration",
                       "Save $360+ compared with monthly billing",
@@ -937,7 +939,7 @@ export function Hero() {
             { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
             { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
             { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
-            { q: "Can I use ScaleFlow for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports from unlimited Facebook ad accounts and client stores under your Pro subscription." },
+            { q: "Can I use ScaleFlow for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports across multiple Facebook ad accounts and client stores depending on your plan (up to 5 on Starter, 25 on Pro, and 50 on Scale)." },
           ].map((item, i) => (
             <div
               key={i}
