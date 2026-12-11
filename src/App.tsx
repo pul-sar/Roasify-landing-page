@@ -8,27 +8,68 @@ import { Privacy } from "@/components/Privacy";
 import { Terms } from "@/components/Terms";
 import { Refund } from "@/components/Refund";
 import { Contact } from "@/components/Contact";
-import AppSumoLanding from "@/components/AppSumoLanding";
-import AppSumoTerms from "@/components/AppSumoTerms";
-import AppSumoPrivacy from "@/components/AppSumoPrivacy";
-import AppSumoRefund from "@/components/AppSumoRefund";
 // Note: Replace the path below if your redemption page component is located elsewhere
-// import RedeemPage from "@/components/RedeemPage"; 
+// import RedeemPage from "@/components/RedeemPage";
+
+const NOINDEX_ROUTES = new Set([
+  "/signin",
+  "/login",
+  "/signup",
+  "/reset-password",
+  "/privacy",
+  "/terms",
+  "/refund",
+  "/contact",
+  "/support",
+  "/redeem",
+]);
+
+function normalizePath(pathname: string): string {
+  if (!pathname) return "/";
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return pathname.slice(0, -1);
+  }
+  return pathname;
+}
 
 export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
-    typeof window !== "undefined" ? window.location.pathname : "/"
+    typeof window !== "undefined" ? normalizePath(window.location.pathname) : "/"
   );
 
   useEffect(() => {
-    const handlePopState = () => setCurrentRoute(window.location.pathname);
+    const handlePopState = () => setCurrentRoute(normalizePath(window.location.pathname));
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    const shouldNoIndex = NOINDEX_ROUTES.has(currentRoute);
+    let robotsTag = document.querySelector('meta[name="robots"]');
+    if (!robotsTag) {
+      robotsTag = document.createElement("meta");
+      robotsTag.setAttribute("name", "robots");
+      document.head.appendChild(robotsTag);
+    }
+    robotsTag.setAttribute("content", shouldNoIndex ? "noindex, nofollow" : "index, follow");
+
+    const origin = typeof window !== "undefined" ? window.location.origin : "https://scaleflow.site";
+    const canonicalHref = currentRoute === "/" ? `${origin}/` : `${origin}${currentRoute}`;
+    let canonicalTag = document.querySelector('link[rel="canonical"]');
+    if (!canonicalTag) {
+      canonicalTag = document.createElement("link");
+      canonicalTag.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalTag);
+    }
+    canonicalTag.setAttribute("href", canonicalHref);
+  }, [currentRoute]);
+
   const navigateTo = (path: string) => {
-    window.history.pushState({}, "", path);
-    setCurrentRoute(path);
+    const normalized = normalizePath(path);
+    window.history.pushState({}, "", normalized);
+    setCurrentRoute(normalized);
   };
 
   // 1. Sign In Page
@@ -60,28 +101,14 @@ export default function App() {
     return <Contact />;
   }
 
-  // 5. AppSumo Landing Page & Standalone AppSumo Legal Pages
-  if (currentRoute === "/appsumo") {
-    return <AppSumoLanding />;
-  }
-  if (currentRoute === "/appsumo/terms") {
-    return <AppSumoTerms />;
-  }
-  if (currentRoute === "/appsumo/privacy") {
-    return <AppSumoPrivacy />;
-  }
-  if (currentRoute === "/appsumo/refund") {
-    return <AppSumoRefund />;
-  }
-
-  // 6. Redeem Page
+  // 5. Redeem Page
   /* 
   if (currentRoute === "/redeem") {
     return <RedeemPage />;
   } 
   */
 
-  // 7. Default Landing Page
+  // 6. Default Landing Page
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
