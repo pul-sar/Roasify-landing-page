@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Canonical Link -->
+    <!-- Canonical & Robots Link -->
     <link rel="canonical" href="https://scaleflow.site/" />
+    <meta name="robots" content="index, follow" />
 
     <!-- SEO Meta Tags -->
-    <title>ScaleFlow™ | #1 Facebook Ads Analytics Software & Profit Tracker</title>
-    <meta name="title" content="ScaleFlow™ | #1 Facebook Ads Analytics Software & Profit Tracker" />
-    <meta name="description" content="[Verified] The ultimate Facebook Ads Analytics Software and E-commerce Profit Tracker. Stop ad spend bleed and calculate true net margins instantly with AI." />
-    <meta name="keywords" content="Facebook Ads Analytics Software, E-commerce Profit Tracker, ROAS Tracking Software for Agencies, ad fatigue detection tool, facebook ads cogs calculator, stop ad spending bleeding tool" />
+    <title>ScaleFlow — Facebook Ads Analytics Software & Profit Tracker</title>
+    <meta name="title" content="ScaleFlow — Facebook Ads Analytics Software & Profit Tracker" />
+    <meta name="description" content="The ultimate Facebook Ads Analytics Software and E-commerce Profit Tracker. Stop ad spend bleed and calculate true net margins instantly with AI." />
 
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website" />
@@ -28,15 +28,15 @@
     <meta name="twitter:image" content="https://scaleflow.site/og-image.png" />
 
     <!-- Performance Preconnect & Zero-Latency -->
-    <meta http-equiv="x-dns-prefetch-control" content="on">
-    <link rel="dns-prefetch" href="//fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta http-equiv="x-dns-prefetch-control" content="on" />
+    <link rel="dns-prefetch" href="//fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <!-- Paddle Checkout Script v2 -->
     <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 
-    <!-- Advanced SaaS, FAQ & Breadcrumb Schema Markup -->
+    <!-- SaaS, FAQ & Breadcrumb Schema Markup -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -48,18 +48,13 @@
           "operatingSystem": "All",
           "applicationCategory": "BusinessApplication",
           "offers": {
-            "@type": "Offer",
-            "price": "79.00",
-            "priceCurrency": "USD"
+            "@type": "AggregateOffer",
+            "lowPrice": "59.00",
+            "highPrice": "249.00",
+            "priceCurrency": "USD",
+            "offerCount": "3"
           },
-          "description": "AI-powered Facebook Ads profitability analysis and net margin tracker for performance marketers.",
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "ratingCount": "128",
-            "bestRating": "5",
-            "worstRating": "1"
-          }
+          "description": "AI-powered Facebook Ads profitability analysis and net margin tracker for performance marketers."
         },
         {
           "@type": "FAQPage",
@@ -77,15 +72,23 @@
               "name": "Do I need to connect Facebook API or grant account access?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "No, you can simply upload your CSV export file to get instant AI verdicts without granting API access."
+                "text": "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required."
               }
             },
             {
               "@type": "Question",
-              "name": "How does ScaleFlow detect ad fatigue?",
+              "name": "How does Budget Bleed Protection work?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Our AI audit tool analyzes frequency spikes, CTR decay curves, and cost-per-acquisition trends to flag fatigued ad creatives before they drain your budget."
+                "text": "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I use ScaleFlow for multiple clients or ad accounts?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! You can upload and analyze exports across multiple Facebook ad accounts and client stores depending on your plan (up to 5 on Starter, 25 on Pro, and 50 on Scale)."
               }
             }
           ]
