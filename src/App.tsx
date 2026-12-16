@@ -64,6 +64,83 @@ export default function App() {
       document.head.appendChild(canonicalTag);
     }
     canonicalTag.setAttribute("href", canonicalHref);
+
+    const pageTitle =
+      currentRoute === "/"
+        ? "ScaleFlow — AI Facebook Ads Profit Tracker, COGS & ROAS Analytics Software"
+        : `${currentRoute.replace("/", "").replace(/-/g, " ").toUpperCase()} | ScaleFlow`;
+    document.title = pageTitle;
+
+    const metaDescriptionContent =
+      "Stop scaling losing Facebook Ads. ScaleFlow calculates true net margin after COGS, detects ad creative fatigue, and gives instant AI SCALE, OPTIMIZE, or KILL verdicts.";
+    let descTag = document.querySelector('meta[name="description"]');
+    if (!descTag) {
+      descTag = document.createElement("meta");
+      descTag.setAttribute("name", "description");
+      document.head.appendChild(descTag);
+    }
+    descTag.setAttribute("content", metaDescriptionContent);
+
+    const existingScript = document.getElementById("scaleflow-jsonld");
+    if (currentRoute === "/") {
+      const schemaData = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "ScaleFlow",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "url": "https://scaleflow.site/",
+            "description": metaDescriptionContent,
+            "offers": {
+              "@type": "AggregateOffer",
+              "lowPrice": "59",
+              "highPrice": "249",
+              "priceCurrency": "USD",
+              "offerCount": "3",
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": "4.9",
+              "ratingCount": "142",
+            },
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does ScaleFlow calculate true net margin?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ScaleFlow combines your Facebook Ads spend with product COGS, shipping costs, and fees to calculate actual bottom-line net profit per campaign, not surface-level Meta ROAS.",
+                },
+              },
+              {
+                "@type": "Question",
+                "name": "How does AI Budget Bleed Protection work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ScaleFlow continuously monitors CPA, Break-even ROAS, and creative fatigue signals to alert you before unprofitable ad sets drain your budget.",
+                },
+              },
+            ],
+          },
+        ],
+      };
+
+      let scriptTag = existingScript;
+      if (!scriptTag) {
+        scriptTag = document.createElement("script");
+        scriptTag.id = "scaleflow-jsonld";
+        scriptTag.setAttribute("type", "application/ld+json");
+        document.head.appendChild(scriptTag);
+      }
+      scriptTag.textContent = JSON.stringify(schemaData);
+    } else if (existingScript) {
+      existingScript.remove();
+    }
   }, [currentRoute]);
 
   const navigateTo = (path: string) => {
