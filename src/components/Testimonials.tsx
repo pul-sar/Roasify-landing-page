@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Star, Quote, BadgeCheck, Sparkles } from "lucide-react";
+import { Star, Quote, Sparkles } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 const fadeUp = {
@@ -10,16 +10,16 @@ const fadeUp = {
 const testimonials = [
   {
     quote:
-      "Managing $1M+ ad spend across 12 clients was spreadsheet hell. ScaleFlow's AI Net Margin dashboard gave our agency exact COGS clarity and automated verdicts to scale profitably.",
+      "Tracking COGS alongside Facebook Ads spend in spreadsheets used to take hours every week. Uploading our CSV exports into ScaleFlow makes it much faster to spot which ad sets actually protect net margin.",
     name: "Marcus Vance",
-    title: "Media Buyer & Agency Founder",
+    title: "Media Buyer & Store Operator",
     image:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=128&h=128&fit=crop&crop=faces&q=80",
     date: "Posted 5 days ago",
   },
   {
     quote:
-      "The AI Budget Bleed Protection caught a fatigued creative on Facebook Ads and saved us $3,800 in wasted spend over a single weekend. Essential AI tool.",
+      "Having clear Break-even ROAS and Budget Bleed warnings helps us catch slipping campaigns early before they eat into weekly profit. The Scale, Optimize, and Kill breakdown is straightforward to act on.",
     name: "Jessica Miller",
     title: "Founder • Lumina Store",
     image:
@@ -28,9 +28,9 @@ const testimonials = [
   },
   {
     quote:
-      "Finally, an AI-powered app that bypasses surface-level Meta ROAS and gives clear Scale/Kill verdicts based on true bottom-line profit. Setup took less than 2 minutes.",
+      "I like that I can review campaign net profit from CSV exports without connecting ad accounts or rebuilding formulas every time. It keeps our team focused on real margin rather than surface ROAS alone.",
     name: "David Sterling",
-    title: "Growth Lead • Vanguard Media",
+    title: "Performance Marketer",
     image:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=128&h=128&fit=crop&crop=faces&q=80",
     date: "Posted 1 month ago",
@@ -55,13 +55,13 @@ export function Testimonials() {
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
           <Sparkles className="h-3.5 w-3.5" />
-          AI-Powered Results · Trusted by Media Buyers
+          Early Feedback · E-Commerce & Media Buyers
         </span>
         <h2 className="mt-6 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Loved by performance marketers worldwide.
+          Built for performance marketers focused on net profit.
         </h2>
         <p className="mt-4 text-lg text-slate-400">
-          See how agencies and e-commerce founders are scaling Facebook Ads profitably with ScaleFlow.
+          How founders and media buyers use ScaleFlow to evaluate margins, spot budget bleed, and make clearer campaign decisions.
         </p>
       </motion.div>
 
@@ -106,8 +106,6 @@ export function Testimonials() {
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="text-sm font-semibold text-white">{t.name}</span>
-                  <BadgeCheck className="h-4 w-4 text-emerald-400" />
-                  <span className="text-xs font-medium text-emerald-400">Verified User</span>
                 </div>
                 <div className="text-xs text-slate-400">{t.title}</div>
               </div>
