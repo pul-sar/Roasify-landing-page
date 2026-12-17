@@ -940,6 +940,8 @@ export function Hero() {
             { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
             { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
             { q: "Can I use ScaleFlow for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports across multiple Facebook ad accounts and client stores depending on your plan (up to 5 on Starter, 25 on Pro, and 50 on Scale)." },
+            { q: "How does the 3-day free trial work and can I cancel anytime?", a: "You get full access to your chosen plan for 3 days. A credit card is required to start the trial, and you can cancel anytime from your account settings before the trial ends to avoid being charged." },
+            { q: "Is my uploaded Facebook Ads CSV data safe and private?", a: "Yes. Your CSV exports are strictly used to generate your profitability reports and AI verdicts. We never share, sell, or expose your campaign or store data to third parties." },
           ].map((item, i) => (
             <div
               key={i}
