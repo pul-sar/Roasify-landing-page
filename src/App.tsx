@@ -8,8 +8,12 @@ import { Privacy } from "@/components/Privacy";
 import { Terms } from "@/components/Terms";
 import { Refund } from "@/components/Refund";
 import { Contact } from "@/components/Contact";
-// Note: Replace the path below if your redemption page component is located elsewhere
-// import RedeemPage from "@/components/RedeemPage";
+
+export interface CheckoutPlanSelection {
+  planKey?: "starter" | "pro" | "scale";
+  priceId?: string;
+  mode?: "direct" | "trial";
+}
 
 const NOINDEX_ROUTES = new Set([
   "/signin",
@@ -21,7 +25,6 @@ const NOINDEX_ROUTES = new Set([
   "/refund",
   "/contact",
   "/support",
-  "/redeem",
 ]);
 
 function normalizePath(pathname: string): string {
@@ -36,6 +39,7 @@ export default function App() {
   const [currentRoute, setCurrentRoute] = useState(
     typeof window !== "undefined" ? normalizePath(window.location.pathname) : "/"
   );
+  const [selectedPlan, setSelectedPlan] = useState<CheckoutPlanSelection | null>(null);
 
   useEffect(() => {
     const handlePopState = () => setCurrentRoute(normalizePath(window.location.pathname));
@@ -149,6 +153,14 @@ export default function App() {
     setCurrentRoute(normalized);
   };
 
+  const handleSelectPlan = (plan: CheckoutPlanSelection) => {
+    setSelectedPlan(plan);
+    if (typeof window !== "undefined" && plan.priceId) {
+      sessionStorage.setItem("scaleflow_selected_checkout", JSON.stringify(plan));
+    }
+    navigateTo("/signup");
+  };
+
   // 1. Sign In Page
   if (currentRoute === "/signin" || currentRoute === "/login") {
     return <SignIn />;
@@ -156,7 +168,7 @@ export default function App() {
 
   // 2. Sign Up Page
   if (currentRoute === "/signup") {
-    return <SignUp />;
+    return <SignUp selectedPlan={selectedPlan} />;
   }
 
   // 3. Reset Password Page
@@ -178,14 +190,7 @@ export default function App() {
     return <Contact />;
   }
 
-  // 5. Redeem Page
-  /* 
-  if (currentRoute === "/redeem") {
-    return <RedeemPage />;
-  } 
-  */
-
-  // 6. Default Landing Page
+  // 5. Default Landing Page
   return (
     <div className="relative min-h-screen overflow-hidden bg-slate-950 text-white antialiased">
       <div
@@ -199,11 +204,14 @@ export default function App() {
 
       <Navbar
         onOpenSignIn={() => navigateTo("/signin")}
-        onOpenSignUp={() => navigateTo("/signup")}
+        onOpenSignUp={() => {
+          setSelectedPlan(null);
+          navigateTo("/signup");
+        }}
       />
-      
+
       <main className="relative z-10">
-        <Hero />
+        <Hero onSelectPlan={handleSelectPlan} />
       </main>
     </div>
   );
