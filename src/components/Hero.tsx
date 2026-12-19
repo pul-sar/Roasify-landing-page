@@ -20,35 +20,75 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Testimonials } from "@/components/Testimonials";
+import type { CheckoutPlanSelection } from "@/App";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
-export function Hero() {
+const PRICE_IDS = {
+  starterMonthly: import.meta.env.VITE_PADDLE_PRICE_STARTER_MONTHLY || "",
+  proMonthly:
+    import.meta.env.VITE_PADDLE_PRICE_PRO_MONTHLY ||
+    "pri_01m7g7t5nd4z9r0vv62v97qgrx",
+  scaleMonthly: import.meta.env.VITE_PADDLE_PRICE_SCALE_MONTHLY || "",
+  proAnnual: import.meta.env.VITE_PADDLE_PRICE_PRO_ANNUAL || "",
+  scaleAnnual: import.meta.env.VITE_PADDLE_PRICE_SCALE_ANNUAL || "",
+};
+
+const CHECKOUT_STORAGE_KEY = "scaleflow_selected_checkout";
+
+interface HeroProps {
+  onSelectPlan?: (plan: CheckoutPlanSelection) => void;
+}
+
+export function Hero({ onSelectPlan }: HeroProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isAnnual, setIsAnnual] = useState(false); // Toggle for Monthly / Annual Plans
+
+  const persistAndNavigateToSignUp = (selection: CheckoutPlanSelection) => {
+    if (typeof window !== "undefined") {
+      sessionStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify(selection));
+    }
+    if (onSelectPlan) {
+      onSelectPlan(selection);
+      return;
+    }
+    window.history.pushState({}, "", "/signup");
+    window.dispatchEvent(new Event("popstate"));
+  };
 
   const handleScrollToPricing = () => {
     const pricingEl = document.getElementById("pricing");
     if (pricingEl) {
       pricingEl.scrollIntoView({ behavior: "smooth" });
     } else {
-      window.history.pushState({}, "", "/signup");
-      window.dispatchEvent(new Event("popstate"));
+      persistAndNavigateToSignUp({ mode: "trial" });
     }
   };
 
-  const handleStartTrial = () => {
-    window.history.pushState({}, "", "/signup");
-    window.dispatchEvent(new Event("popstate"));
+  const handleStartTrial = (
+    planKey: CheckoutPlanSelection["planKey"] = "starter",
+    priceId?: string
+  ) => {
+    persistAndNavigateToSignUp({
+      planKey,
+      priceId: priceId || PRICE_IDS.starterMonthly || undefined,
+      mode: "trial",
+    });
   };
 
-  const handleBuyNow = (_priceIdParam?: string) => {
-    // Redirects securely to /signup while waiting for Paddle account approval
-    window.history.pushState({}, "", "/signup");
-    window.dispatchEvent(new Event("popstate"));
+  const handleBuyNow = (
+    priceIdParam?: string,
+    planKey?: CheckoutPlanSelection["planKey"]
+  ) => {
+    const resolvedPriceId = priceIdParam || undefined;
+    persistAndNavigateToSignUp({
+      planKey,
+      priceId: resolvedPriceId,
+      mode: resolvedPriceId ? "direct" : "trial",
+    });
   };
 
   return (
@@ -71,7 +111,10 @@ export function Hero() {
             transition={{ delay: 0.1 }}
             className="mt-6 font-serif text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl"
           >
-            The Ultimate <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">Facebook Ads Analytics Software</span>
+            The Ultimate{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+              Facebook Ads Analytics Software
+            </span>
           </motion.h1>
 
           {/* H2 - Secondary High-Intent Keywords */}
@@ -82,7 +125,9 @@ export function Hero() {
             transition={{ delay: 0.2 }}
             className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-400"
           >
-            ScaleFlow is the powerful <strong>E-commerce Profit Tracker</strong> and <strong>ROAS Tracking Software</strong> built to stop ad spend bleed, automate true net margins, and scale your brand.
+            ScaleFlow is the powerful <strong>E-commerce Profit Tracker</strong> and{" "}
+            <strong>ROAS Tracking Software</strong> built to stop ad spend bleed, automate true net
+            margins, and scale your brand.
           </motion.p>
 
           <motion.div
@@ -141,26 +186,32 @@ export function Hero() {
 
             <div className="grid grid-cols-1 gap-4 mb-8 md:grid-cols-3">
               <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Net Profit</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Net Profit
+                </div>
                 <div className="mt-2 text-3xl font-extrabold text-white tracking-tight">$48,915</div>
                 <div className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
                   ↑ +18.2% vs prev
                 </div>
               </div>
               <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">Break-even ROAS</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Break-even ROAS
+                </div>
                 <div className="mt-2 text-3xl font-extrabold text-blue-400 tracking-tight">2.14x</div>
                 <div className="mt-1.5 text-xs text-slate-400 font-medium">Target: 3.00x</div>
               </div>
               <div className="rounded-xl border border-white/5 bg-slate-950/50 p-5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">AI Verdict</div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  AI Verdict
+                </div>
                 <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 px-3 py-1 text-sm font-bold text-emerald-300 border border-emerald-500/30">
                   <TrendingUp className="h-4 w-4" /> SCALE
                 </div>
                 <div className="mt-1.5 text-xs text-slate-400 font-medium">Lookalike · Warm</div>
               </div>
             </div>
-            
+
             <div className="overflow-hidden rounded-xl border border-white/5 bg-slate-950/40">
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-900/60 text-xs uppercase tracking-wider text-slate-400 border-b border-white/5">
@@ -237,9 +288,21 @@ export function Hero() {
         </div>
         <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
           {[
-            { icon: DollarSign, title: "True Net Margin", desc: "Calculate your actual bottom-line profit by factoring in product COGS, shipping, and ad spend using intelligent algorithms." },
-            { icon: Target, title: "Break-even & MAAC Targets", desc: "Set automatic AI targets for Break-even ROAS and Maximum Allowable Acquisition Cost without manual math." },
-            { icon: ShieldAlert, title: "AI Budget Bleed Protection", desc: "Spot underperforming ad sets draining your margin before they waste your weekly budget with automated AI detection." },
+            {
+              icon: DollarSign,
+              title: "True Net Margin",
+              desc: "Calculate your actual bottom-line profit by factoring in product COGS, shipping, and ad spend using intelligent algorithms.",
+            },
+            {
+              icon: Target,
+              title: "Break-even & MAAC Targets",
+              desc: "Set automatic AI targets for Break-even ROAS and Maximum Allowable Acquisition Cost without manual math.",
+            },
+            {
+              icon: ShieldAlert,
+              title: "AI Budget Bleed Protection",
+              desc: "Spot underperforming ad sets draining your margin before they waste your weekly budget with automated AI detection.",
+            },
           ].map((card, i) => (
             <motion.div
               key={card.title}
@@ -273,9 +336,30 @@ export function Hero() {
           </div>
           <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
             {[
-              { name: "Ad #412 - Video A", status: "Fatigue", color: "rose", cpa: "$24.80", trueRoas: "0.9x", fatigueScore: "High" },
-              { name: "Ad #418 - Static B", status: "Optimize", color: "amber", cpa: "$18.50", trueRoas: "2.4x", fatigueScore: "Medium" },
-              { name: "Ad #421 - Video C", status: "Healthy", color: "blue", cpa: "$12.10", trueRoas: "4.2x", fatigueScore: "Low" },
+              {
+                name: "Ad #412 - Video A",
+                status: "Fatigue",
+                color: "rose",
+                cpa: "$24.80",
+                trueRoas: "0.9x",
+                fatigueScore: "High",
+              },
+              {
+                name: "Ad #418 - Static B",
+                status: "Optimize",
+                color: "amber",
+                cpa: "$18.50",
+                trueRoas: "2.4x",
+                fatigueScore: "Medium",
+              },
+              {
+                name: "Ad #421 - Video C",
+                status: "Healthy",
+                color: "blue",
+                cpa: "$12.10",
+                trueRoas: "4.2x",
+                fatigueScore: "Low",
+              },
             ].map((ad) => (
               <div key={ad.name} className="rounded-xl border border-white/5 bg-slate-950/40 p-4">
                 <div className="flex items-center justify-between">
@@ -356,7 +440,9 @@ export function Hero() {
           <div className="p-6">
             <div className="mb-6">
               <h3 className="text-lg font-semibold text-white">AI Budget Bleed Protection</h3>
-              <p className="mt-1 text-sm text-slate-400">Detect ad spend draining your net profit before it scales with AI intelligence.</p>
+              <p className="mt-1 text-sm text-slate-400">
+                Detect ad spend draining your net profit before it scales with AI intelligence.
+              </p>
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-6">
@@ -371,7 +457,9 @@ export function Hero() {
                 </div>
                 <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
                   <DollarSign className="h-4 w-4 text-rose-300" />
-                  <span className="text-sm font-medium text-rose-300">Loss: -$1,420 Net Profit (COGS Exceeded)</span>
+                  <span className="text-sm font-medium text-rose-300">
+                    Loss: -$1,420 Net Profit (COGS Exceeded)
+                  </span>
                 </div>
               </div>
               <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-6">
@@ -386,7 +474,9 @@ export function Hero() {
                 </div>
                 <div className="mt-4 flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2.5">
                   <AlertCircle className="h-4 w-4 text-amber-300" />
-                  <span className="text-sm font-medium text-amber-300">Warning: CPA approaching Break-even ROAS</span>
+                  <span className="text-sm font-medium text-amber-300">
+                    Warning: CPA approaching Break-even ROAS
+                  </span>
                 </div>
               </div>
             </div>
@@ -428,7 +518,7 @@ export function Hero() {
                       <Upload className="h-6 w-6" />
                     </div>
                     <Button
-                      onClick={handleStartTrial}
+                      onClick={() => handleStartTrial("starter", PRICE_IDS.starterMonthly)}
                       className="bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer"
                     >
                       Upload CSV
@@ -436,7 +526,10 @@ export function Hero() {
                   </div>
                   <div className="space-y-2 p-4">
                     {["facebook_ads_export_oct.csv", "campaign_data_q3.csv"].map((file) => (
-                      <div key={file} className="flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2 text-xs text-slate-300">
+                      <div
+                        key={file}
+                        className="flex items-center gap-2 rounded-lg bg-slate-950/40 px-3 py-2 text-xs text-slate-300"
+                      >
                         <FileText className="h-4 w-4 text-blue-400" />
                         {file}
                         <Check className="ml-auto h-3.5 w-3.5 text-blue-300" />
@@ -456,7 +549,9 @@ export function Hero() {
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">
                       <BadgeCheck className="h-7 w-7" />
                     </div>
-                    <span className="text-sm font-semibold text-blue-300">AI Net Margin Calculated</span>
+                    <span className="text-sm font-semibold text-blue-300">
+                      AI Net Margin Calculated
+                    </span>
                   </div>
                   <div className="space-y-2 p-4 text-xs">
                     <div className="flex items-center justify-between rounded-lg bg-slate-950/40 px-3 py-2 text-slate-300">
@@ -487,15 +582,21 @@ export function Hero() {
                 <div className="mt-6 space-y-2 rounded-xl border border-white/10 bg-slate-900/60 p-4 shadow-lg">
                   <div className="flex items-center justify-between rounded-lg bg-blue-500/10 px-3 py-3">
                     <span className="text-sm font-medium text-white">Q4 Retargeting</span>
-                    <span className="rounded-md bg-blue-500/20 px-2 py-1 text-xs font-bold text-blue-300">SCALE</span>
+                    <span className="rounded-md bg-blue-500/20 px-2 py-1 text-xs font-bold text-blue-300">
+                      SCALE
+                    </span>
                   </div>
                   <div className="flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-3">
                     <span className="text-sm font-medium text-white">Cart Abandonment</span>
-                    <span className="rounded-md bg-amber-500/20 px-2 py-1 text-xs font-bold text-amber-300">OPTIMIZE</span>
+                    <span className="rounded-md bg-amber-500/20 px-2 py-1 text-xs font-bold text-amber-300">
+                      OPTIMIZE
+                    </span>
                   </div>
                   <div className="flex items-center justify-between rounded-lg bg-rose-500/10 px-3 py-3">
                     <span className="text-sm font-medium text-white">Broad Audience</span>
-                    <span className="rounded-md bg-rose-500/20 px-2 py-1 text-xs font-bold text-rose-300">KILL</span>
+                    <span className="rounded-md bg-rose-500/20 px-2 py-1 text-xs font-bold text-rose-300">
+                      KILL
+                    </span>
                   </div>
                 </div>
               ),
@@ -549,7 +650,11 @@ export function Hero() {
               title: "KILL",
               desc: "For campaigns destroying net profit after accounting for COGS.",
               color: "rose",
-              points: ["Negative Net Profit", "Ad Spend > MAAC (Max Acquisition Cost)", "Unsustainable ROAS"],
+              points: [
+                "Negative Net Profit",
+                "Ad Spend > MAAC (Max Acquisition Cost)",
+                "Unsustainable ROAS",
+              ],
             },
           ].map((card, i) => (
             <motion.div
@@ -580,7 +685,7 @@ export function Hero() {
               </div>
               <h3 className="mt-6 text-xl font-bold text-white tracking-wide">{card.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-400">{card.desc}</p>
-              
+
               <div className="mt-8 space-y-3 border-t border-white/5 pt-6">
                 {card.points.map((point) => (
                   <div key={point} className="flex items-center gap-3">
@@ -646,8 +751,11 @@ export function Hero() {
         </div>
 
         {/* PLANS GRID */}
-        <div className={`mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl items-stretch ${isAnnual ? 'lg:grid-cols-2 max-w-5xl' : 'lg:grid-cols-3'}`}>
-          
+        <div
+          className={`mx-auto mt-16 grid grid-cols-1 gap-8 max-w-7xl items-stretch ${
+            isAnnual ? "lg:grid-cols-2 max-w-5xl" : "lg:grid-cols-3"
+          }`}
+        >
           {!isAnnual ? (
             <>
               {/* 1. STARTER PLAN ($59/mo) */}
@@ -659,7 +767,7 @@ export function Hero() {
                     <span className="text-lg text-slate-400">/ month</span>
                   </div>
                   <p className="mt-1 text-sm text-slate-500">Billed monthly</p>
-                  
+
                   <ul className="mt-8 space-y-4">
                     {[
                       "1 User Seat",
@@ -687,7 +795,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={handleStartTrial}
+                    onClick={() => handleStartTrial("starter", PRICE_IDS.starterMonthly)}
                     className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
                   >
                     Get Started Basic
@@ -704,7 +812,7 @@ export function Hero() {
                     <span className="text-lg text-slate-400">/ month</span>
                   </div>
                   <p className="mt-1 text-sm text-slate-500">Billed monthly</p>
-                  
+
                   <ul className="mt-8 space-y-4">
                     {[
                       "Everything included in Starter Plan",
@@ -735,7 +843,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={() => handleBuyNow("pri_01m7g7t5nd4z9r0vv62v97qgrx")}
+                    onClick={() => handleBuyNow(PRICE_IDS.proMonthly, "pro")}
                     className="w-full bg-slate-800 text-white hover:bg-slate-700 border border-slate-700 cursor-pointer"
                   >
                     Choose Monthly
@@ -758,7 +866,7 @@ export function Hero() {
                     <span className="text-lg text-slate-400">/ mo</span>
                   </div>
                   <p className="mt-1 text-sm text-slate-500">Billed monthly</p>
-                  
+
                   <ul className="mt-8 space-y-4">
                     {[
                       "Full access to ScaleFlow Enterprise Suite",
@@ -789,7 +897,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={() => handleBuyNow()}
+                    onClick={() => handleBuyNow(PRICE_IDS.scaleMonthly, "scale")}
                     className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white hover:from-purple-400 hover:to-indigo-500 cursor-pointer shadow-lg shadow-purple-500/30"
                   >
                     Get Scale Plan
@@ -818,7 +926,7 @@ export function Hero() {
                     <span className="text-lg text-slate-400">/ month</span>
                   </div>
                   <p className="mt-1 text-sm text-slate-500">Billed annually at $948/year</p>
-                  
+
                   <ul className="mt-8 space-y-4">
                     {[
                       "Everything included in Starter Plan",
@@ -851,7 +959,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={() => handleBuyNow()}
+                    onClick={() => handleBuyNow(PRICE_IDS.proAnnual, "pro")}
                     className="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white hover:from-blue-400 hover:to-blue-500 cursor-pointer shadow-lg shadow-blue-500/40"
                   >
                     Claim Annual Discount
@@ -878,7 +986,7 @@ export function Hero() {
                     <span className="text-lg text-slate-400">/ mo</span>
                   </div>
                   <p className="mt-1 text-sm text-slate-500">Billed annually at $2,628/year</p>
-                  
+
                   <ul className="mt-8 space-y-4">
                     {[
                       "Full access to ScaleFlow Enterprise Suite",
@@ -893,7 +1001,6 @@ export function Hero() {
                       "Custom Agency-Branded PDF Report Customization & Printing",
                       "Unlimited CSV Data Exports",
                       "Team Collaboration (Up to 10 Team Members)",
-                      "Save $360+ compared with monthly billing",
                       "3-Year Data Archive Range",
                       "VIP Priority Support & Direct Assistance",
                     ].map((feature) => (
@@ -910,7 +1017,7 @@ export function Hero() {
                 <div className="mt-8">
                   <Button
                     size="lg"
-                    onClick={() => handleBuyNow()}
+                    onClick={() => handleBuyNow(PRICE_IDS.scaleAnnual, "scale")}
                     className="w-full bg-gradient-to-r from-purple-500 to-indigo-600 text-white hover:from-purple-400 hover:to-indigo-500 cursor-pointer shadow-lg shadow-purple-500/30"
                   >
                     Get Annual Scale Plan
@@ -923,7 +1030,6 @@ export function Hero() {
               </div>
             </>
           )}
-
         </div>
       </section>
 
@@ -936,12 +1042,30 @@ export function Hero() {
         </div>
         <div className="mt-12 space-y-4">
           {[
-            { q: "How does ScaleFlow calculate true net margin?", a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS." },
-            { q: "Do I need to connect Facebook API or grant account access?", a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required." },
-            { q: "How does Budget Bleed Protection work?", a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC)." },
-            { q: "Can I use ScaleFlow for multiple clients or ad accounts?", a: "Yes! You can upload and analyze exports across multiple Facebook ad accounts and client stores depending on your plan (up to 5 on Starter, 25 on Pro, and 50 on Scale)." },
-            { q: "How does the 3-day free trial work and can I cancel anytime?", a: "You get full access to your chosen plan for 3 days. A credit card is required to start the trial, and you can cancel anytime from your account settings before the trial ends to avoid being charged." },
-            { q: "Is my uploaded Facebook Ads CSV data safe and private?", a: "Yes. Your CSV exports are strictly used to generate your profitability reports and AI verdicts. We never share, sell, or expose your campaign or store data to third parties." },
+            {
+              q: "How does ScaleFlow calculate true net margin?",
+              a: "We combine your Facebook Ads spend with your product COGS and shipping costs to calculate actual bottom-line net profit per campaign, not surface-level ROAS.",
+            },
+            {
+              q: "Do I need to connect Facebook API or grant account access?",
+              a: "No. ScaleFlow works directly with Facebook Ads CSV exports. No complex API integrations, pixel setups, or client account permissions required.",
+            },
+            {
+              q: "How does Budget Bleed Protection work?",
+              a: "Our AI automatically flags campaigns where your Cost Per Acquisition (CPA) exceeds your Break-even ROAS or Max Allowable Acquisition Cost (MAAC).",
+            },
+            {
+              q: "Can I use ScaleFlow for multiple clients or ad accounts?",
+              a: "Yes! You can upload and analyze exports across multiple Facebook ad accounts and client stores depending on your plan (up to 5 on Starter, 25 on Pro, and 50 on Scale).",
+            },
+            {
+              q: "How does the 3-day free trial work and can I cancel anytime?",
+              a: "You get full access to your chosen plan for 3 days. A credit card is required to start the trial, and you can cancel anytime from your account settings before the trial ends to avoid being charged.",
+            },
+            {
+              q: "Is my uploaded Facebook Ads CSV data safe and private?",
+              a: "Yes. Your CSV exports are strictly used to generate your profitability reports and AI verdicts. We never share, sell, or expose your campaign or store data to third parties.",
+            },
           ].map((item, i) => (
             <div
               key={i}
@@ -952,7 +1076,11 @@ export function Hero() {
                 className="flex w-full items-center justify-between px-6 py-5 text-left cursor-pointer"
               >
                 <h3 className="text-lg font-semibold text-white">{item.q}</h3>
-                <ChevronDown className={`h-5 w-5 shrink-0 text-blue-400 transition-transform duration-300 ${openFaq === i ? "rotate-180" : ""}`} />
+                <ChevronDown
+                  className={`h-5 w-5 shrink-0 text-blue-400 transition-transform duration-300 ${
+                    openFaq === i ? "rotate-180" : ""
+                  }`}
+                />
               </button>
               <AnimatePresence initial={false}>
                 {openFaq === i && (
@@ -972,7 +1100,10 @@ export function Hero() {
 
         <div className="mt-8 text-center">
           <p className="text-sm text-slate-400">
-            Have a specific question? Contact our priority support at <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">support@scaleflow.site</a>
+            Have a specific question? Contact our priority support at{" "}
+            <a href="mailto:support@scaleflow.site" className="text-blue-400 hover:underline">
+              support@scaleflow.site
+            </a>
           </p>
         </div>
       </section>
@@ -989,7 +1120,8 @@ export function Hero() {
               Ready to see your true AI profitability?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-slate-400">
-              Join media buyers and agencies who stopped guessing and started scaling with AI precision.
+              Join media buyers and agencies who stopped guessing and started scaling with AI
+              precision.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3">
               <Button
@@ -1023,30 +1155,60 @@ export function Hero() {
                 </span>
               </div>
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-                AI-powered Facebook Ads profitability analysis for performance marketers and agencies.
+                AI-powered Facebook Ads profitability analysis for performance marketers and
+                agencies.
               </p>
             </div>
             <div>
               <h4 className="text-sm font-semibold text-white">Product</h4>
               <ul className="mt-4 space-y-3">
-                <li><a href="#features" className="text-sm text-slate-400 hover:text-blue-300">Features</a></li>
-                <li><a href="#pricing" className="text-sm text-slate-400 hover:text-blue-300">Pricing</a></li>
-                <li><a href="#faq" className="text-sm text-slate-400 hover:text-blue-300">FAQ</a></li>
+                <li>
+                  <a href="#features" className="text-sm text-slate-400 hover:text-blue-300">
+                    Features
+                  </a>
+                </li>
+                <li>
+                  <a href="#pricing" className="text-sm text-slate-400 hover:text-blue-300">
+                    Pricing
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="text-sm text-slate-400 hover:text-blue-300">
+                    FAQ
+                  </a>
+                </li>
               </ul>
             </div>
             <div>
               <h4 className="text-sm font-semibold text-white">Legal</h4>
               <ul className="mt-4 space-y-3">
-                <li><a href="/terms" className="text-sm text-slate-400 hover:text-blue-300">Terms of Service</a></li>
-                <li><a href="/privacy" className="text-sm text-slate-400 hover:text-blue-300">Privacy Policy</a></li>
-                <li><a href="/refund" className="text-sm text-slate-400 hover:text-blue-300">Refund Policy</a></li>
-                <li><a href="/contact" className="text-sm text-slate-400 hover:text-blue-300">Contact</a></li>
+                <li>
+                  <a href="/terms" className="text-sm text-slate-400 hover:text-blue-300">
+                    Terms of Service
+                  </a>
+                </li>
+                <li>
+                  <a href="/privacy" className="text-sm text-slate-400 hover:text-blue-300">
+                    Privacy Policy
+                  </a>
+                </li>
+                <li>
+                  <a href="/refund" className="text-sm text-slate-400 hover:text-blue-300">
+                    Refund Policy
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" className="text-sm text-slate-400 hover:text-blue-300">
+                    Contact
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
           <div className="mt-12 border-t border-white/5 pt-8 text-center">
             <p className="text-sm text-slate-500">
-              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Payments securely processed by Paddle.
+              © {new Date().getFullYear()} ScaleFlow. All rights reserved. Payments securely
+              processed by Paddle.
             </p>
           </div>
         </div>
