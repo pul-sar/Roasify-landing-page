@@ -1,12 +1,52 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Loader2, UserPlus, Check } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { AuthLayout } from "./AuthLayout";
 import { supabase } from "../lib/supabase";
+import type { CheckoutPlanSelection } from "../App";
 
-export function SignUp() {
+const CHECKOUT_STORAGE_KEY = "scaleflow_selected_checkout";
+const PLATFORM_ORIGIN = "https://platform.scaleflow.site";
+
+interface SignUpProps {
+  selectedPlan?: CheckoutPlanSelection | null;
+}
+
+function readStoredPlan(): CheckoutPlanSelection | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(CHECKOUT_STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw) as CheckoutPlanSelection;
+  } catch {
+    return null;
+  }
+}
+
+function buildPostSignupUrl(
+  plan: CheckoutPlanSelection | null,
+  email: string,
+  userId?: string
+): string {
+  const params = new URLSearchParams();
+  if (email) params.set("email", email);
+  if (userId) params.set("uid", userId);
+
+  if (plan?.mode === "direct" && plan.priceId) {
+    params.set("mode", "direct");
+    params.set("priceId", plan.priceId);
+    if (plan.planKey) params.set("plan", plan.planKey);
+    return `${PLATFORM_ORIGIN}/checkout?${params.toString()}`;
+  }
+
+  if (plan?.planKey) params.set("plan", plan.planKey);
+  const query = params.toString();
+  return query ? `${PLATFORM_ORIGIN}/checkout?${query}` : `${PLATFORM_ORIGIN}/checkout`;
+}
+
+export function SignUp({ selectedPlan }: SignUpProps) {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [name, setName] = useState("");
@@ -14,6 +54,11 @@ export function SignUp() {
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState(""); // Professional error state
   const [infoMessage, setInfoMessage] = useState(""); // Email confirmation info state
+
+  const activePlan = useMemo<CheckoutPlanSelection | null>(
+    () => selectedPlan ?? readStoredPlan(),
+    [selectedPlan]
+  );
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,6 +68,7 @@ export function SignUp() {
 
     try {
       const cleanedEmail = email.trim().toLowerCase();
+      const emailRedirectTo = buildPostSignupUrl(activePlan, cleanedEmail);
 
       const { data, error } = await supabase.auth.signUp({
         email: cleanedEmail,
@@ -30,8 +76,11 @@ export function SignUp() {
         options: {
           data: {
             full_name: name,
+            selected_plan: activePlan?.planKey || null,
+            selected_price_id: activePlan?.priceId || null,
+            checkout_mode: activePlan?.mode || "trial",
           },
-          emailRedirectTo: "https://platform.scaleflow.site/",
+          emailRedirectTo,
         },
       });
 
@@ -72,16 +121,21 @@ export function SignUp() {
           }
         }
 
+        if (typeof window !== "undefined") {
+          sessionStorage.removeItem(CHECKOUT_STORAGE_KEY);
+        }
         // Invited member: go straight to the dashboard without a credit card
-        window.location.href = "https://platform.scaleflow.site/";
+        window.location.href = `${PLATFORM_ORIGIN}/`;
       } else {
-        // Regular new user: go to checkout / free trial requiring a credit card
-        window.location.href = "/checkout";
+        // Regular new user: go to platform checkout with selected priceId (direct) or trial
+        window.location.href = buildPostSignupUrl(activePlan, cleanedEmail, data.user?.id);
       }
     } catch (error: any) {
       // Map message to a clear error when the email is already registered
       if (error?.message?.includes("already registered")) {
-        setErrorMessage("This email is already associated with an account. Please sign in instead.");
+        setErrorMessage(
+          "This email is already associated with an account. Please sign in instead."
+        );
       } else {
         setErrorMessage(error?.message || "Failed to sign up");
       }
@@ -94,10 +148,13 @@ export function SignUp() {
     setErrorMessage("");
     setGoogleLoading(true);
     try {
+      const cleanedEmail = email.trim().toLowerCase();
+      const redirectTo = buildPostSignupUrl(activePlan, cleanedEmail);
+
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: "https://platform.scaleflow.site/",
+          redirectTo,
         },
       });
 
@@ -115,7 +172,9 @@ export function SignUp() {
           Create your account
         </h1>
         <p className="mt-2 text-sm text-slate-400">
-          Start your 3-day free trial. Credit card required.
+          {activePlan?.mode === "direct" && activePlan.priceId
+            ? `Continue to direct checkout (${activePlan.planKey || "selected plan"}).`
+            : "Start your 3-day free trial. Credit card required."}
         </p>
       </div>
 
